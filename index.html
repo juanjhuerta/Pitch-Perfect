@@ -734,6 +734,26 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 #editPlayer .identity small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
 @media(max-width:370px){.campNav button{font-size:13px}.zoneRow{font-size:13px}.campHero h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.weather *,.petFly,.legend .foe:before,.boss .foe:before{animation:none!important}}
+.huntStage.boss .foe{left:33%;width:64%;height:81%;bottom:6%}
+.huntStage.boss .foe:after{display:none}
+.huntStage.boss .foe .monarch{width:100%;height:100%;inset:0;filter:drop-shadow(0 2px 5px #160b3d)}
+.boss #foeName{font-size:clamp(11px,3.2vw,14px);color:#ffeb9e;padding:3px 9px}
+.monarch .core{filter:drop-shadow(0 0 5px currentColor)}
+.huntStage .pinion,.huntStage .core{transform-origin:50% 80%;animation:fan 2.4s ease-in-out infinite alternate}
+.huntStage .core{animation:heartBeat 1s ease-in-out infinite alternate}
+@keyframes fan{to{transform:scale(.93,.90)}}
+@keyframes heartBeat{to{transform:scale(1.14);filter:drop-shadow(0 0 10px currentColor) brightness(1.25)}}
+.medal{width:34px;height:34px;vertical-align:middle;flex:none;filter:drop-shadow(0 1px 4px #ffcd4655)}
+#playerName.shining{display:flex;align-items:center;gap:4px}
+#playerName span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ascend .medal{width:126px;height:126px;margin:10px}
+#prestige{width:100%;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(120deg,#482563,#332344);border:1px solid #a77b59;color:#ffdf88}
+#prestige.ready{box-shadow:0 0 12px #ffac4b55;border-color:#ffdc7a}
+#bossTabs{display:flex;gap:6px;margin:12px 0}
+#bossTabs button{flex:1;font-size:15px}
+#bossTabs [aria-pressed=true]{background:#553780;border-color:#cdaaff;color:#ffedab}
+#catalog .spec small{white-space:normal}
+@media(prefers-reduced-motion:reduce){.huntStage .monarch *{animation:none}}
 </style>
 <main><header><h1><span>♫</span>Pitch <em>Perfect</em></h1><small id="tag">Ear training</small><button id="gear" aria-label="Settings"><svg width="23" height="23" viewBox="0 0 24 24" stroke="#c4baff" stroke-width="2" stroke-linecap="round" fill="#10111b"><path d="M3 7H21M3 17H21"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
 <p id="alert" role="alert"></p><nav id="dock" aria-label="Main navigation"><button>Games</button><button>Daily</button><button>Stats</button><button>Learn</button><button>Save</button><button>Home</button></nav><div id="page"></div>
@@ -1829,7 +1849,7 @@ function hub(){
  <div class="steps" aria-label="Module progress">${groups[m].map(j=>'<i class="'+(done(j)?'complete':next===j?'upnext':'')+'"></i>').join('')}</div>
  <button id="resume">${next<0?'Take the quiz':doneCount?'Continue lesson':'Start lesson'} <span>→</span></button></div>
  <div class="playRow"><button id="challenge"><b>${glyph('Daily')}</b><span>Daily mix<em>${daily===undefined?'10 rounds':'✓ '+daily+'/10 today'}</em></span></button><button id="sprint"><b>${glyph('Sprint')}</b><span>Ear sprint<em>3 questions</em></span></button></div></div>`);
- stageDepth();$('playerName').textContent=player().name;if(db.quest?.title>=0)$('playerName').nextElementSibling.textContent=honors[db.quest.title][0];$('editPlayer').onclick=editPlayer;
+ stageDepth();$('playerName').textContent=player().name;if(db.quest?.prestige){const node=$('playerName');node.classList.add('shining');node.innerHTML='<span></span>'+medal(db.quest.prestige);node.firstChild.textContent=player().name}if(db.quest?.title>=0)$('playerName').nextElementSibling.textContent=honors[db.quest.title][0];$('editPlayer').onclick=editPlayer;
  $('rank').onclick=()=>openSheet('Your progress','<div class="big">'+xp+' XP</div><p>20 XP per completed lesson, 1 XP per correct drill or arcade hit and 3 XP per point in your best final quiz.</p><p>Warmups and daily replays are for practice. Your existing backup includes everything used to calculate XP.</p><button id="xpStats" class="main">See stats</button>');
  $('rank').addEventListener('click',()=>{$('xpStats').onclick=()=>{closeSheet();menu(2)}});
  $('pathView').onclick=()=>menu(3);
@@ -1919,7 +1939,7 @@ function nextEncounter(stage,code,score,after){
  const foe=stage.querySelector('.foe');
  stage.classList.remove('quietWin','won');
  stage.querySelector('.burst')?.remove();
- foe.innerHTML=beast(code);
+ foe.innerHTML=score%10===9?royalArt(code):beast(code);
  $('gemCount').parentElement.classList.remove('banked');
  const title=monsterLabel(code,score);
  const finishWalk=()=>{
@@ -2028,6 +2048,65 @@ function beast(code){
  return '<svg class="beast" viewBox="0 0 240 180" aria-label="A music monster" role="img"><defs><linearGradient id="skin" x2="0" y2="1"><stop stop-color="'+color+'"/><stop offset="1" stop-color="'+color+'" stop-opacity=".55"/></linearGradient></defs><ellipse cx="120" cy="161" rx="72" ry="9" fill="#100d27"/><g stroke="#160f38" stroke-width="4" stroke-linejoin="round" fill="'+color+'">'+pair('<path d="'+head+'" fill="#ffe497"/><ellipse cx="83" cy="146" rx="23" ry="12"/>')+'<path d="'+shell+'" fill="#2a2547"/><path d="'+shell+'" fill="url(#skin)"/><path d="M85 59Q102 47 125 49" stroke="white" stroke-opacity=".42" stroke-linecap="round" stroke-width="7"/>'+ (eyes===0?'<g transform="translate(120 88) scale(1.4)">'+eye+'</g>':pair('<g transform="translate('+(eyes===1?97:89)+' 88)">'+eye+'</g>'+(eyes===2?'<path d="M70 66L102 76" fill="none"/>':eyes===3?'<circle cx="89" cy="88" r="22" fill="none"/>':eyes===4?'<path d="M72 76L67 67M82 70L80 61"/>':'')))+pair('<ellipse cx="75" cy="111" rx="10" ry="5" fill="#ffb1c9" stroke="none"/>')+'<path d="'+['M105 119Q120 142 135 119Z','M100 120L110 129L120 120L130 129L140 120','M113 125A7 8 0 1 0 127 125A7 8 0 1 0 113 125','M104 126Q120 110 136 126','M100 119Q120 136 140 119L132 134L126 125L113 125L108 134Z'][mark]+'" fill="#fff6d7" stroke-linecap="round"/></g></svg>'
 }
 // Monster Hunt • all progression is local and travels with the normal backup.
+const regalia=[
+ ['Ember','Frost','Eclipse','Jade','Solar'],
+ ['Drake','Owl','Jackal','Wraith','Oni'],
+ ['Dragon wings','Sun feathers','Crystal blades','Spirit flames','Astral rings'],
+ ['Forked horns','Dawn crown','Crescent','Ice spires','Temple helm'],
+ ['Diamond','Star','Moon','Blazing eye','Heart']
+];
+function royalTraits(n){return regalia.map((v,i)=>Math.floor(n/5**i)%5)}
+function royalName(n){return royalTraits(n).slice(0,2).map((v,i)=>regalia[i][v]).join(' ')}
+function royalArt(n){
+ const [p,f,w,c,r]=royalTraits(n),[deep,mid,light,gem]=[
+ ['#681e44','#e13d52','#ff9060','#ffed73'],['#19387a','#297fce','#62d6ff','#a6fffa'],
+ ['#40167c','#8a38ce','#d797ff','#ff78cb'],['#064657','#009784','#52efbb','#c6ff73'],['#803016','#f6751d','#ffcf56','#fff7c0']][p];
+ const ink='#160f32',gold='#ffc454',shine='#fff5bd';
+ const path=(d,a,b=ink,t=3)=>'<path d="'+d+'" fill="'+a+'" stroke="'+b+'" stroke-width="'+t+'"/>';
+ const mirror=a=>a+'<g transform="translate(260 0) scale(-1 1)">'+a+'</g>';
+ const wing=[
+ path('M94 111Q72 33 4 20Q26 45 9 96Q44 81 39 125Q60 113 77 151Z',deep)+path('M76 96Q59 57 23 38L28 78L45 70L55 103Z',mid)+path('M88 95Q59 41 7 22L44 38L78 58Z',light),
+ [0,1,2,3].map(i=>'<g transform="rotate('+(-19*i)+' 98 122)">'+path('M89 133Q29 115 38 10L60 54L64 40L97 112Z',i%2?light:mid)+path('M84 111L48 48L67 100Z',shine,'none')+'</g>').join(''),
+ [0,1,2].map(i=>'<g transform="rotate('+(-31*i)+' 87 121)">'+path('M80 126L40 65L53 9L78 52Z',mid)+path('M53 13L54 63L78 113L42 65Z',light,'none')+path('M53 13L54 63L73 53Z',shine,'none')+'</g>').join(''),
+ path('M90 150Q22 158 10 91L35 108Q-3 47 48 11Q25 66 65 72L53 41Q110 69 90 150Z',mid)+path('M82 142Q51 139 35 85L69 111L65 84Z',gem,'none'),
+ '<ellipse cx="51" cy="83" rx="35" ry="61" transform="rotate(-25 51 83)" fill="'+deep+'" stroke="'+gold+'" stroke-width="5"/>'+path('M50 24L61 70L94 82L62 94L50 142L36 94L5 82L36 70Z',light)+path('M50 54L62 82L50 110L37 82Z',gem)
+ ][w];
+ const helm=[
+ mirror(path('M109 58L65 42L52 4L79 29L77 9L107 34Z',gold)),
+ path('M85 55L74 7L109 32L130 2L151 32L186 7L175 55Z',gold)+path('M130 11L141 30L130 43L119 30Z',gem),
+ path('M87 7Q130 68 173 7Q171 63 130 68Q89 63 87 7',gold)+path('M130 3L141 21L130 34L119 21Z',light),
+ mirror(path('M91 56L70 19L101 32L108 3L130 54Z',light))+path('M130 1L144 29L130 59L116 29Z',gem),
+ mirror(path('M130 52L79 49L62 21L103 29L130 4Z',mid)+path('M130 35L84 28L95 39Z',gold,'none'))][c];
+ const face=[
+ path('M130 37L188 57L174 82L194 93L151 114L130 133L109 114L66 93L86 82L72 57Z',mid)+mirror(path('M80 75L59 51L104 67Z',gold)+path('M100 96L109 119L117 102Z',shine))+path('M130 89L151 104L130 115L109 104Z',deep),
+ path('M130 49L189 32Q176 52 188 81Q191 119 130 132Q69 119 72 81Q84 52 71 32Z',mid)+mirror(path('M130 71Q76 38 81 82Q87 113 130 109Z',shine))+path('M130 85L142 98L130 120L118 98Z',gold),
+ path('M130 43L158 47L198 13L175 94L130 134L85 94L62 13L102 47Z',deep)+mirror(path('M78 40L110 64L91 78Z',light)+path('M85 95L119 100L130 126Z',gold))+path('M130 90L150 108L130 122L110 108Z',ink),
+ path('M130 25Q189 42 194 119L161 108L130 139L99 108L66 119Q71 42 130 25Z',mid)+path('M130 47Q174 56 167 98L130 123L93 98Q86 56 130 47Z',ink)+mirror(path('M101 83L109 111L113 83Z',light,'none')),
+ path('M130 35L179 52L186 100L160 98L158 123L102 123L100 98L74 100L81 52Z',mid)+path('M96 99Q130 108 164 99L144 119L116 119Z',ink)+mirror(path('M111 112Q93 110 89 84L118 101Z',shine))][f];
+ const heart=[
+ 'M130 133L145 151L130 171L115 151Z','M130 131L136 144L150 146L139 156L142 170L130 163L118 170L121 156L110 146L124 144Z','M140 134A18 18 0 1 0 147 161Q119 158 140 134Z','M106 151Q130 124 154 151Q130 178 106 151ZM130 141L125 151L130 161L135 151Z','M130 169L111 150C102 134 121 127 130 141C139 127 158 134 149 150Z'][r];
+ return '<svg class="beast monarch" viewBox="0 0 260 190" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><ellipse cx="130" cy="178" rx="77" ry="9" fill="#160f3277"/><g class="pinion">'+mirror(wing)+'</g>'+
+ path('M130 95L204 161L159 158L130 183L101 158L56 161Z',deep)+mirror(path('M114 119L70 94L46 134L65 127L60 152L108 164Z',mid)+path('M105 122L73 102L55 126L75 116Z',gold)+path('M130 159L65 129L89 157L130 179Z',gold))+
+ face+helm+mirror(path('M89 69L124 79Q115 100 89 69Z',gem,ink,5)+path('M89 69L124 79Q115 100 89 69Z',gem,'none')+path('M87 55L123 73L116 61Z',light,'none'))+
+ path('M130 40L139 55L130 70L121 55Z',gem)+path('M130 120L161 149L130 182L99 149Z',ink,gold)+'<g class="core" style="color:'+gem+'">'+path(heart,gem,shine,1.7)+'</g></svg>'
+}
+function medal(level){
+ const color=['#ffc43f','#56e6ff','#d996ff','#ff839e','#81ffb9'][Math.floor(Math.max(level-1,0)/3)%5];
+ return '<svg class="medal" viewBox="0 0 80 80" role="img" aria-label="Prestige '+level+'" style="color:'+color+'"><path d="M40 4L51 25L76 30L58 48L62 73L40 62L18 73L22 48L4 30L29 25Z" stroke="#9b512a" stroke-width="6" stroke-linejoin="round" fill="currentColor"/><path d="M40 4L51 25L76 30L58 48L62 73L40 62L18 73L22 48L4 30L29 25Z" stroke="#fffaab" stroke-width="3" stroke-linejoin="round" fill="none"/><path fill="#ffffffaa" d="M40 9L40 39L10 31L31 27Z"/><path fill="#51106544" d="M40 40L58 68L40 59L22 68Z"/><text x="40" y="53" text-anchor="middle" fill="#301640" style="font:900 '+(level<10?34:level<100?27:20)+'px var(--round)">'+level+'</text></svg>'
+}
+function prestigeRoom(){
+ const x=hunter(),v=x.prestige,need=3*(v+1),ready=x.bosses>=need;
+ openSheet('Hunter prestige','<section class="ascend center">'+medal(v)+'<h2>Prestige '+v+'</h2><p>'+x.bosses+' bosses defeated · '+need+' for level '+(v+1)+'</p>'+bar(Math.min(3,x.bosses-v*3),3)+'<p>Every 3 boss wins earns a star level. Extra wins carry over. You keep all your gems, records, gear and lessons.</p><button class="main" id="rise" '+(ready?'':'disabled')+'>'+(ready?'Claim prestige '+(v+1):need-x.bosses+' more to go')+'</button><button class="ghost" id="dismissRank">Back to camp</button></section>');
+ $('dismissRank').onclick=closeSheet;
+ $('rise').onclick=()=>{
+ if(x.prestige!==v||x.bosses<need)return;
+ x.prestige++;save();closeSheet();lodge();prestigeRoom();
+ const panel=modal.querySelector('.ascend');panel.querySelector('h2').textContent='★ Prestige '+x.prestige+' earned!';
+ if(!reduce())panel.querySelector('svg').animate([{transform:'scale(.45) rotate(-65deg)'},{transform:'scale(1.24) rotate(8deg)'},{transform:'none'}],{duration:620});
+ tryFeedback(true)
+ }
+}
+
 const biomes=['Moonlight Forest','Mushroom Grove','Cherry Blossom Valley','Frozen Mountains','Volcanic Caverns','Floating Kingdom','Celestial Realm'];
 const hunts=['Pitch','Interval','Chord','Rhythm','Melody','Chaos'];
 const rarity=['Common','Uncommon','Rare','Epic','Legendary'],odds=[60,25,10,4,1],drops=[1,2,3,5,10],tints=['#ede9ff','#90ffae','#75dbff','#d69aff','#ffe073'];
@@ -2047,19 +2126,31 @@ const honors=[
  ['Golden Ear','Defeat 50 in one run.',x=>longest(x)>=50],
  ['The Maestro','Reach 10 in Pitch Hunt in each major key.',x=>Array.from({length:12},(_,j)=>[0,1,2].some(l=>db.records?.['hunt-'+l+'-'+(j+1)]>=10)).every(Boolean)],
  ['Crown Breaker','Defeat a three-heart boss.',x=>x.bosses>0],
- ['Stargazer','Discover 25 different monsters.',x=>Object.keys(x.seen).length>=25]
+ ['Stargazer','Discover 25 different monsters.',x=>Object.keys(x.seen).length>=25],
+ ['Dragon Tamer','Defeat a Drake.',x=>Object.keys(x.royals).some(n=>royalTraits(n)[1]===0&&x.royals[n][1])],
+ ['Royal Archivist','Discover 10 different bosses.',x=>Object.keys(x.royals).length>=10],
+ ['Five Thrones','Defeat one boss from each family.',x=>new Set(Object.keys(x.royals).filter(n=>x.royals[n][1]).map(n=>royalTraits(n)[1])).size===5],
+ ['Starborn','Reach Prestige 1.',x=>x.prestige>=1],
+ ['Crown Collector','Defeat 10 bosses.',x=>x.bosses>=10],
+ ['Celestial Sovereign','Reach Prestige 5.',x=>x.prestige>=5],
+ ['Chaos Conductor','Slay 10 in a Chaos run.',x=>Object.entries(x.best).some(([k,v])=>k.startsWith('5-')&&v>=10)],
+ ['Myth Chaser','Defeat a legendary boss.',x=>Object.keys(x.royals).some(n=>rankOf(+n)===4&&x.royals[n][1])]
 ];
 function longest(x){return Math.max(0,...Object.entries(db.records||{}).filter(([k])=>k.startsWith('hunt-')).map(e=>e[1]),...Object.values(x.best))}
 function hunter(){
  if(!db.quest){
   const prior=db.arcade?.hunt?.[0]||0;
-  db.quest={wallet:prior,kills:prior,bosses:0,first:0,sharps:0,seen:{},best:{},owned:[],wear:[],title:-1,errors:{},practice:{},recent:[],auto:false}
+  db.quest={wallet:prior,kills:prior,bosses:0,royals:{},prestige:0,first:0,sharps:0,seen:{},best:{},owned:[],wear:[],title:-1,errors:{},practice:{},recent:[],auto:false}
  }
  return db.quest
 }
 function verifyHunter(x,map,int,check){
  check(map(x)&&['wallet','kills','bosses','first','sharps'].every(k=>int(x[k]))&&typeof x.auto==='boolean');
  check(map(x.seen)&&Object.entries(x.seen).every(([k,v])=>/^\d{1,4}$/.test(k)&&+k<3125&&Array.isArray(v)&&v.length===3&&/^\d{4}-\d\d-\d\d$/.test(v[0])&&int(v[1])&&int(v[2])&&v[1]<=v[2]));
+ if(!('royals' in x))x.royals={};
+ if(!('prestige' in x))x.prestige=0;
+ check(int(x.prestige,Math.floor(x.bosses/3)));
+ check(map(x.royals)&&Object.entries(x.royals).every(([k,v])=>/^\d{1,4}$/.test(k)&&+k<3125&&Array.isArray(v)&&v.length===3&&/^\d{4}-\d\d-\d\d$/.test(v[0])&&int(v[1])&&int(v[2])&&v[1]<=v[2]));
  check(map(x.best)&&Object.entries(x.best).every(([k,v])=>/^[1-5]-[0-2]-(?:[0-9]|1\d|2[0-4])$/.test(k)&&int(v)));
  x.practice??={};
  check(map(x.practice)&&Object.entries(x.practice).every(([k,v])=>Object.hasOwn(x.errors,k)&&int(v)));
@@ -2079,7 +2170,7 @@ function foeName(code){
  return syll[Math.floor(code/125)]+syll[Math.floor(code/5)%25].toLowerCase()+['puff','pip','ling','bun','wisp'][code%5]
 }
 function foeLabel(code,score){
- return (score%10===9?'♛ Boss · ':'')+foeName(code)+' · '+rarity[rankOf(code)]
+ return (score%10===9?'♛ '+royalName(code):foeName(code))+' · '+rarity[rankOf(code)]
 }
 function beastIcon(n){return beast(n).replaceAll('id="skin"','id="skin'+n+'"').replaceAll('url(#skin)','url(#skin'+n+')')}
 function equipClass(){return hunter().wear.map(i=>'wear-'+goods[i][4]).join(' ')}
@@ -2088,7 +2179,7 @@ function loadout(){
 }
 function lodge(){
  const x=hunter();
- renderLearn(lessonBar('Monster Hunt')+'<div class="lodge"><section class="campHero '+equipClass()+'">'+loadout()+'<small>HUNTER CAMP</small><h2>Monster Hunt</h2><p>'+crystal+' '+x.wallet+' gems · '+x.kills+' slain</p></section><div class="campNav"><button id="dex">▤ Bestiary</button><button id="store">✦ Shop</button><button id="badges">♛ Titles</button></div><div class="campBox"><label>Hunt<select id="huntMode">'+hunts.map((n,j)=>'<option value="'+j+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><p id="scorePreview"></p><button class="main" id="begin">Start hunt →</button><button id="trainer" class="ghost">♫ Practice weak notes</button></div><details class="campBox"><summary>Trail map &amp; drop rates</summary><p>One miss ends a run. Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest. Only defeated monsters count toward your best.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+rarity.map((r,j)=>'<div class="line flex" style="color:'+tints[j]+'"><span>'+r+' · '+odds[j]+'%</span><small>'+drops[j]+' gems</small></div>').join('')+'</details></div>');
+ renderLearn(lessonBar('Monster Hunt')+'<div class="lodge"><section class="campHero '+equipClass()+'">'+loadout()+'<small>HUNTER CAMP</small><h2>Monster Hunt</h2><p>'+crystal+' '+x.wallet+' gems · '+x.kills+' slain</p></section><div class="campNav"><button id="dex">▤ Bestiary</button><button id="store">✦ Shop</button><button id="badges">♛ Titles</button></div><button id="prestige" class="'+(x.bosses>=3*(x.prestige+1)?'ready':'')+'">'+medal(x.prestige)+' Prestige '+x.prestige+' · '+(x.bosses>=3*(x.prestige+1)?'Claim level '+(x.prestige+1):(x.bosses-x.prestige*3)+'/3 bosses')+' ›</button><div class="campBox"><label>Hunt<select id="huntMode">'+hunts.map((n,j)=>'<option value="'+j+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><p id="scorePreview"></p><button class="main" id="begin">Start hunt →</button><button id="trainer" class="ghost">♫ Practice weak notes</button></div><details class="campBox"><summary>Trail map &amp; drop rates</summary><p>One miss ends a run. Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest. Only defeated monsters count toward your best.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+rarity.map((r,j)=>'<div class="line flex" style="color:'+tints[j]+'"><span>'+r+' · '+odds[j]+'%</span><small>'+drops[j]+' gems</small></div>').join('')+'</details></div>');
  $('tag').textContent='Arcade';$('prev').onclick=()=>menu(0);
  const mode=()=>+$('huntMode').value,level=()=>$('difficulty').selectedIndex,key=()=>+($('keyChoice')?.value||0);
  const preview=()=>$('scorePreview').textContent='Best · '+huntBest(mode(),level(),key())+' slain';
@@ -2097,22 +2188,24 @@ function lodge(){
  $('huntKey').innerHTML=m===3?'':chooseKey([0,1,2,0,4,4][m]);if($('keyChoice'))$('keyChoice').onchange=preview;preview()
  }
  $('huntMode').onchange=change;$('difficulty').onchange=preview;change();
- $('begin').onclick=()=>huntRun(mode(),key(),level());$('dex').onclick=()=>bestiary();$('store').onclick=()=>shop();$('badges').onclick=()=>titleRoom();$('trainer').onclick=()=>training()
+ $('begin').onclick=()=>huntRun(mode(),key(),level());$('prestige').onclick=prestigeRoom;$('dex').onclick=()=>bestiary();$('store').onclick=()=>shop();$('badges').onclick=()=>titleRoom();$('trainer').onclick=()=>training()
 }
-function bestiary(){
- const x=hunter(),seen=Object.keys(x.seen).length;
- renderLearn(lessonBar('Bestiary')+'<section class="campBox"><h2>Field journal</h2><p>'+seen+' / 3,125 discovered · '+(seen/31.25).toFixed(2)+'%</p>'+bar(seen,3125)+'<div class="duo"><select aria-label="Show monsters" id="filter"><option>Discovered</option><option>All monsters</option><option>Undiscovered</option></select><select aria-label="Rarity" id="tier"><option>All rarities</option>'+rarity.map(s=>'<option>'+s+'</option>').join('')+'</select></div></section><div id="catalog"></div><div class="flex"><button id="older">‹</button><small id="folio"></small><button id="newer">›</button></div>');
+function bestiary(royal=false){
+ const data=hunter(),x=royal?{seen:data.royals,recent:[]}:data,seen=Object.keys(x.seen).length;
+ const iconFor=royal?royalArt:beastIcon,nameFor=royal?royalName:foeName;
+ renderLearn(lessonBar('Bestiary')+'<section class="campBox"><div id="bossTabs"><button id="normals" aria-pressed="'+!royal+'">Monsters</button><button id="royals" aria-pressed="'+royal+'">♛ Bosses</button></div><h2>'+(royal?'Boss archive':'Field journal')+'</h2><p>'+seen+' / 3,125 discovered · '+(seen/31.25).toFixed(2)+'%</p>'+bar(seen,3125)+'<div class="duo"><select aria-label="Show monsters" id="filter"><option>Discovered</option><option>All entries</option><option>Undiscovered</option></select><select aria-label="Rarity" id="tier"><option>All rarities</option>'+rarity.map(s=>'<option>'+s+'</option>').join('')+'</select></div></section><div id="catalog"></div><div class="flex"><button id="older">‹</button><small id="folio"></small><button id="newer">›</button></div>');
  $('tag').textContent='Hunter Camp';$('prev').onclick=lodge;
+ $('normals').onclick=()=>bestiary();$('royals').onclick=()=>bestiary(true);
  let pg=0;
  function display(){
  const filter=$('filter').selectedIndex,r=$('tier').selectedIndex-1;
  const pool=filter===0?[...new Set([...x.recent,...Object.keys(x.seen).map(Number)])]:Array.from({length:3125},(_,j)=>j);
  const items=pool.filter(n=>(filter!==2||!x.seen[n])&&(r<0||rankOf(n)===r)),slice=items.slice(pg*9,pg*9+9);
- $('catalog').innerHTML=slice.map(n=>'<button class="spec '+(x.seen[n]?'':'unseen')+'" style="--tier:'+tints[rankOf(n)]+'">'+beastIcon(n)+'<small>'+(x.seen[n]?foeName(n):'#'+(n+1))+'</small></button>').join('')||'<p>No matches yet. Explore the trail to find new faces.</p>';
+ $('catalog').innerHTML=slice.map(n=>'<button class="spec '+(x.seen[n]?'':'unseen')+'" style="--tier:'+tints[rankOf(n)]+'">'+iconFor(n)+'<small>'+(x.seen[n]?nameFor(n):'#'+(n+1))+'</small></button>').join('')||'<p>No matches yet. Explore the trail to find new faces.</p>';
  $('folio').textContent=(pg+1)+' / '+Math.max(1,Math.ceil(items.length/9));$('older').disabled=!pg;$('newer').disabled=(pg+1)*9>=items.length;
  page.querySelectorAll('.spec').forEach((b,j)=>b.onclick=()=>{
  const n=slice[j],row=x.seen[n];
- openSheet('Entry #'+(n+1),'<div class="bio '+(row?'':'unseen')+'">'+beastIcon(n)+'<h2>'+(row?foeName(n):'Unknown')+'</h2><strong style="color:'+tints[rankOf(n)]+'">'+rarity[rankOf(n)]+' · '+biomes[n%7]+'</strong>'+(row?'<p>'+['Shy','Mischievous','Bold','Drowsy','Curious'][n%5]+' · '+['hums in fifths','sleeps in a drum','hoards lost picks','dances in the rain','collects echoes'][Math.floor(n/25)%5]+'</p><p>First sighting · '+row[0]+'<br>Seen '+row[2]+' times · '+row[1]+' defeated</p>':'<p>Look for this silhouette on the trail.</p>')+'</div>')
+ openSheet('Entry #'+(n+1),'<div class="bio '+(row?'':'unseen')+'">'+iconFor(n)+'<h2>'+(row?nameFor(n):'Unknown')+'</h2><strong style="color:'+tints[rankOf(n)]+'">'+rarity[rankOf(n)]+' · '+biomes[n%7]+'</strong>'+(row?'<p>'+(royal?royalTraits(n).map((v,i)=>regalia[i][v]).join(' · '):['Shy','Mischievous','Bold','Drowsy','Curious'][n%5]+' · '+['hums in fifths','sleeps in a drum','hoards lost picks','dances in the rain','collects echoes'][Math.floor(n/25)%5])+'</p><p>First sighting · '+row[0]+'<br>Seen '+row[2]+' times · '+row[1]+' defeated</p>':'<p>'+(royal?'Bosses appear every 10th encounter.':'Look for this silhouette on the trail.')+'</p>')+'</div>')
  })
  }
  $('older').onclick=()=>{pg--;display()};$('newer').onclick=()=>{pg++;display()};$('filter').onchange=$('tier').onchange=()=>{pg=0;display()};if(!seen)$('filter').selectedIndex=1;display()
@@ -2196,7 +2289,7 @@ function huntRun(mode,key,l){
  function encounter(oldStage){
   zone=Math.min(6,Math.floor(score/5));rank=drawRarity();boss=(score+1)%10===0;hp=boss?3:1;
   const pool=habitats[zone][rank];let next=pool[random(pool.length)];if(next===code)next=pool[(pool.indexOf(next)+1)%pool.length];code=next;
-  const fresh=!x.seen[code];x.seen[code]??=[today(),0,0];x.seen[code][2]++;x.recent=[code,...x.recent.filter(n=>n!==code)].slice(0,30);save();
+  const log=boss?x.royals:x.seen,fresh=!log[code];log[code]??=[today(),0,0];log[code][2]++;if(!boss)x.recent=[code,...x.recent.filter(n=>n!==code)].slice(0,30);save();
   if(!oldStage){
    renderLearn(lessonBar(hunts[mode]+' Hunt')+'<div class="huntHud"><span class="bank">'+crystal+'<strong id="gemCount">0</strong></span><span id="kills">0 slain</span><span>Best <strong id="gemBest">'+before+'</strong></span></div><section class="ask center huntStage '+equipClass()+'">'+huntPanel(code,score)+'</section><div class="flex zoneRow"><strong id="locationName"></strong><span id="hearts"></span></div><div id="questionBox"><p id="challengeText"></p><button class="main" id="listen">▷ Play sound</button><div id="lineUp"></div><div id="pickNotes"></div></div><div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
    stage=page.querySelector('.huntStage');$('gear').hidden=false;$('tag').textContent='Hunt settings';
@@ -2249,7 +2342,7 @@ function huntRun(mode,key,l){
     if(note!==undefined){miss=[note,answer];const key=miss.join('-');x.errors[key]=(x.errors[key]||0)+1}
    }
    const slain=ok&&!hp,prize=slain?drops[rank]+(boss?5:0):0;
-   if(slain){score++;earned+=prize;x.wallet+=prize;x.kills++;x.seen[code][1]++;if(boss)x.bosses++}
+   if(slain){score++;earned+=prize;x.wallet+=prize;x.kills++;(boss?x.royals:x.seen)[code][1]++;if(boss)x.bosses++}
    if(mode)x.best[rk]=Math.max(x.best[rk]||0,score);
    record('hunt-'+l+'-'+(mode?0:key),score,+ok,1,note,mode!==0);
    const newly=honors.filter((row,j)=>!previous[j]&&row[2](x)).map(a=>a[0]);
@@ -2262,7 +2355,7 @@ function huntRun(mode,key,l){
    if(!ok||slain){stage.querySelector('.loot strong').textContent='+'+prize;strike(stage,ok,earned,best)}
    if(slain)$('kills').textContent=score+' slain';
    let solution=mel?item.target.map(n=>names[n]).join(' '):note!==undefined?letter(item.seq[0][0]):item.label(item.target);
-   $('review').innerHTML='<strong>'+(!ok?'Run over':!slain?'Boss hit · '+hp+' hearts left':(boss?'Boss chest · +':'Victory · +')+prize+' gems')+'</strong><p>'+solution+(ok?' · '+streak+' combo':' · You picked '+(mel?answer.map(n=>names[n]).join(' '):item.label(answer)))+'</p>'+(newly.length?'<p class="mint">Title unlocked · '+newly.join(' · ')+'</p>':'')+'<div class="duo"><button id="rightSound">▷ Answer</button>'+(ok?'':'<button id="mySound">▷ Your pick</button>')+'</div>';
+   $('review').innerHTML='<strong>'+(!ok?'Run over':!slain?'Boss hit · '+hp+' hearts left':(boss?'Boss chest · +':'Victory · +')+prize+' gems')+'</strong><p>'+solution+(ok?' · '+streak+' combo':' · You picked '+(mel?answer.map(n=>names[n]).join(' '):item.label(answer)))+'</p>'+(boss&&slain&&x.bosses%3===0?'<p style="color:#ffde77">★ Prestige ready in Hunter Camp!</p>':'')+(newly.length?'<p class="mint">Title unlocked · '+newly.join(' · ')+'</p>':'')+'<div class="duo"><button id="rightSound">▷ Answer</button>'+(ok?'':'<button id="mySound">▷ Your pick</button>')+'</div>';
    $('rightSound').onclick=()=>sound(item.seq,item.step);if(!ok)$('mySound').onclick=()=>sound(...item.alternative(answer));
    const adv=$('advance');adv.hidden=false;adv.textContent=!ok?'See results →':slain?'Next monster →':'Next heart →';
    if(!reduce()&&!slain){adv.disabled=true;setTimeout(()=>{if(adv.isConnected)adv.disabled=false},ok?550:1250)}
