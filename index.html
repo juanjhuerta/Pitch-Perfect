@@ -578,6 +578,60 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .mixTests{display:grid;grid-template-columns:.75fr 1fr 1fr;gap:7px;margin:6px 0}
 .mixTests button{min-height:44px;font-size:14px;padding:5px;border:1px solid #7369a8;border-radius:14px}
 #tryYes{color:#9bffda}#tryNo{color:#ffb6ce}
+.huntHud{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:5px;color:#d8ceff;font:16px var(--round)}
+.huntHud span{display:inline-flex;align-items:center;gap:6px}
+.huntHud .bank{min-width:68px;background:#302043;color:#ffdf73;border:1px solid #745379;border-radius:18px;padding:2px 11px 2px 5px;font-size:19px}
+.crystal{width:26px;height:29px;vertical-align:middle}
+#page .ask.center.huntStage{height:clamp(194px,30dvh,268px);padding:10px 0 0;background:radial-gradient(ellipse at 60% 70%,#d88d99,#6b558f 47%,#302857 90%);overflow:visible}
+.huntStage:before,.huntStage:after{display:none}
+.huntStage svg.trail{position:absolute;inset:0;width:100%;height:100%;border-radius:23px;z-index:-1;overflow:hidden}
+#foeName{display:inline-block;padding:4px 12px;border-radius:16px;background:#211940cf;position:relative;z-index:4}
+.foe{position:absolute;left:38%;width:54%;height:70%;bottom:13%;display:grid;place-items:center}
+.foe .beast{height:100%;width:100%;position:absolute;inset:0}
+.traveler{position:absolute;left:10%;width:24%;height:50%;bottom:17%;z-index:2}
+.traveler:before{position:absolute;content:'';left:8%;bottom:-3%;width:84%;height:12%;border-radius:50%;background:#19152fb5}
+.walker{position:absolute;bottom:0;width:100%;height:100%}
+.walker .kitty{position:absolute!important;width:100%!important;height:70%!important;object-fit:contain;top:0;left:3%;animation:none!important;transform:rotate(6deg)}
+.walker b,.walker i,.walker em{position:absolute;border:3px solid #1a1534}
+.walker b{bottom:9%;height:36%;left:26%;width:49%;border-radius:50% 50% 35% 35%;background:linear-gradient(90deg,#5855a2,#a995f5)}
+.walker i{width:24%;height:19%;bottom:0;background:#ffb868;border-radius:48% 65% 36% 28%;left:27%;transform-origin:50% 0}
+.walker i+i{left:53%}
+.walker em{left:18%;top:58%;width:60%;height:12%;border-radius:80px;transform:rotate(-6deg);background:#f96070}
+.walker em:after{content:'';position:absolute;right:85%;top:-4px;width:54%;height:10px;background:#ff5365;clip-path:polygon(0 0,100% 10%,98% 100%,0 82%,15% 50%)}
+.burst,.loot{position:absolute;left:65%;top:50%;z-index:5;pointer-events:none}
+.cut{position:absolute;width:min(270px,68vw);aspect-ratio:3.33;left:0;top:0;translate:-50% -50%}
+.cut svg{width:100%;filter:drop-shadow(0 0 6px #ff3047);animation:sliceTrail .36s both}
+.burst i{position:absolute;width:var(--size);height:var(--size);animation:flyBits .68s var(--wait) both}
+.burst .drop{border-radius:90% 20% 70% 60%;height:calc(var(--size)*1.6)}
+.loot{opacity:0;margin:-26px 0 0 -24px;display:flex;align-items:center;color:#ffef90;font:25px var(--round);text-shadow:0 2px #281b39}
+.loot .crystal{width:48px;height:52px;filter:drop-shadow(0 0 10px #ffc84d)}
+.won .foe{animation:dissipate .89s ease-out both}
+.won .loot{animation:takeGem 1.18s ease-in-out both}
+.huntHud .banked{animation:gemPop .36s both}
+.quietWin .foe{visibility:hidden}.quietWin .loot{opacity:1}
+.walking .traveler{animation:stride 1s ease-in-out both}
+.walking .walker{animation:bob .22s infinite}
+.walking .walker i{animation:foot .29s infinite alternate}
+.walking .walker i+i{animation-direction:alternate-reverse}
+.walking .farPines{animation:pineMove 1s ease-in-out both}
+.walking .nearGrass{animation:grassMove 1s ease-in-out both}
+.arrive{animation:arrive .34s ease-out both}
+.huntStage.lost{animation:shudder .38s both}
+.lossTint{position:fixed;inset:0;pointer-events:none;z-index:9999;background:radial-gradient(ellipse,#fb364615,#e60a2d50);animation:ouch .8s both}
+@keyframes sliceTrail{0%{clip-path:inset(0 100% 0 0)}38%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0 0 0 90%);opacity:0}}
+@keyframes flyBits{0%{opacity:0;transform:scale(.4)}12%{opacity:1}55%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 45px)) rotate(270deg) scale(.18)}}
+@keyframes dissipate{0%,7%{opacity:1}18%{transform:translate(5px,-4px) rotate(7deg);filter:sepia(.9) saturate(5) hue-rotate(306deg)}44%{opacity:.85;transform:translate(9px,9px) rotate(26deg)}100%{opacity:0;transform:translate(10px,27px) rotate(62deg) scale(.8)}}
+@keyframes takeGem{0%,32%{opacity:0;transform:scale(0)}50%{opacity:1;transform:translateY(-34px) scale(1.12)}65%,73%{opacity:1;transform:translateY(7px)}96%{opacity:1}100%{opacity:0;transform:translate(var(--gx),var(--gy)) scale(.28)}}
+@keyframes gemPop{50%{transform:scale(1.12);box-shadow:0 0 15px #ffca6a77}}
+@keyframes stride{0%,100%{transform:translateX(0)}50%{transform:translateX(86%)}}
+@keyframes foot{from{transform:translateY(-4px) rotate(39deg)}to{transform:rotate(-41deg)}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+@keyframes pineMove{to{transform:translateX(-105px)}}
+@keyframes grassMove{to{transform:translateX(-335px)}}
+@keyframes arrive{from{opacity:0;transform:translateX(50%)}}
+@keyframes shudder{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(1px)}}
+@keyframes ouch{0%,100%{opacity:0}23%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lossTint{display:none}}
 </style>
 <main><header><h1><span>♫</span>Pitch <em>Perfect</em></h1><small id="tag">Ear training</small><button id="gear" aria-label="Settings"><svg width="23" height="23" viewBox="0 0 24 24" stroke="#c4baff" stroke-width="2" stroke-linecap="round" fill="#10111b"><path d="M3 7H21M3 17H21"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
 <p id="alert" role="alert"></p><nav id="dock" aria-label="Main navigation"><button>Games</button><button>Daily</button><button>Stats</button><button>Learn</button><button>Save</button><button>Home</button></nav><div id="page"></div>
@@ -726,7 +780,7 @@ const garden=(()=>{
   },0)
  }
  document.addEventListener('click',e=>{
-  if(!e.isTrusted||e.target.closest('.answer,#options,#pad,#audition,.soundTest'))return;
+  if(!e.isTrusted||e.target.closest('.answer,#options,#pad,#audition,.soundTest,#pickNotes'))return;
   unlock();
   const el=e.target.closest('button,select,input,summary,a');
   if(el&&!el.disabled&&!el.matches('[type=range],#perform,#play,#listen,#pair,.sample'))press(el);
@@ -851,7 +905,7 @@ function extraStats(){
  let records=Object.entries(db.records||{}).map(([key,value])=>{
  const [a,l,k]=key.split('-');
  const title=a==='beat'?'Rhythm ID':a==='click'?'Click Hero · '+trackNames[l]:((modes[+a]||games[keysGame.indexOf(a)])+' · '+levels[l]+' · '+([1,2,3].includes(+a)&&+k?names[k-1]:keyLabels[k]));
- return '<div class="line flex"><div>'+title+'</div><strong>'+value+(a==='click'?'%':'')+'</strong></div>'
+ return '<div class="line flex"><div>'+title+'</div><strong>'+(a==='hunt'?crystal:'')+value+(a==='click'?'%':'')+'</strong></div>'
  }).join('');
  return '<h2>Arcade accuracy</h2>'+games.map((x,i)=>{const [h,n]=db.arcade?.[keysGame[i]]||[0,0];return '<div class="line flex"><div>'+x+'</div><strong>'+h+'/'+n+'</strong></div>'}).join('')+'<h2>Personal bests</h2>'+(records||'<p>Play a round to set a record.</p>')
 }
@@ -1174,12 +1228,12 @@ function fxAudio(ctx,out,ok){
  osc.connect(amp);amp.connect(out);osc.start(t);osc.stop(t+len+.01)
  }
 }
-async function cue(ok){
- stop();reaction(ok);if(!mixValue('fx'))return;garden.focus();garden.free(580);
+async function cue(ok,hunt=false){
+ stop();reaction(ok);if(!mixValue('fx'))return;garden.focus();garden.free(hunt&&ok?1120:580);
  const token=serial;
  try{const AC=window.AudioContext||window.webkitAudioContext;if(!ac||ac.state==='closed')ac=new AC();
  if(ac.state!=='running')await ac.resume();if(token!==serial||ac.state!=='running')return;
- bus=ac.createGain();bus.gain.value=mixValue('fx')/100;bus.connect(ac.destination);fxAudio(ac,bus,ok)
+ bus=ac.createGain();bus.gain.value=mixValue('fx')/100;bus.connect(ac.destination);if(hunt&&ok)huntSound(ac,bus);else fxAudio(ac,bus,ok)
  }catch{$('alert').textContent='Sound unavailable. Check your device audio.'}
 }
 function explain(k,ok){
@@ -1647,6 +1701,76 @@ function sprint(){
  run()
 }
 const monsterColors=['#9d82ff','#49d9d1','#ffa557','#f47fb2','#a5e476'];
+// A note crystal is worth one point, so older streak records also count.
+const crystal='<svg aria-hidden="true" viewBox="0 0 64 70" class="crystal"><path d="M32 3 57 16 61 38 32 67 3 38 7 16Z" fill="#ffbb3b" stroke="#251438" stroke-width="5" stroke-linejoin="round"/><path d="M32 4 56 17 43 22 18 21 7 17Z" fill="#fffab1"/><path d="M7 17 18 21 16 39 4 37Z" fill="#ffef64"/><path d="M4 37 16 39 32 65Z" fill="#ff9b31"/><path d="M32 65 47 38 59 37Z" fill="#c5542a"/><path d="M43 22 56 17 59 37 47 38Z" fill="#ff8624"/><path d="M16 39 18 21 43 22 47 38 32 59Z" fill="#ffdf49"/><path d="M32 23V40Q23 38 23 45C23 52 37 50 37 42V31L44 33V27Z" fill="#9e431a"/><path d="M14 9 16 16 24 19 16 21 14 30 12 21 5 19 12 16Z" fill="white"/></svg>';
+function huntPanel(code,score){
+ const title=['Dusk','Reef','Amber','Rose','Moss'][code%5]+' '+['Puff','Imp','Sprite','Kit','Wisp'][Math.floor(code/5)%5];
+ const trees=Array.from({length:22},(_,i)=>'<path transform="translate('+i*35+' 178) scale('+(0.42+(i*13%9)/11)+')" d="M0 -95L-16 -62H-9L-26 -33H-16L-31 -5H-5V15H6V-5H30L16 -33H25L9 -62H16Z"/>').join('');
+ const grass=Array.from({length:38},(_,i)=>'<path transform="translate('+i*21+' '+(184+i*23%35)+')" d="M0 0l-5 -6 7 3 4 -9 1 9 7 -4 -5 7Z" fill="'+['#658298','#467881','#3e486d'][i%3]+'"/>').join('');
+ const stars=Array.from({length:40},(_,i)=>'<circle cx="'+(23+i*107%365)+'" cy="'+(12+i*31%108)+'" r="'+(.55+i%3*.42)+'" fill="#fff2bd"/>').join('');
+ return '<small id="foeName">✦ '+title+' · Lv. '+(score+1)+' ✦</small>'+
+ '<svg class="trail" aria-hidden="true" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">'+stars+'<circle cx="57" cy="50" r="32" fill="#ffffda" opacity=".12"/><circle cx="57" cy="50" r="22" fill="#fff2ba"/><circle cx="65" cy="43" r="20" fill="#4b437f"/>'+
+ '<g class="farPines" fill="#312e5e">'+trees+'</g><path d="M0 160Q90 151 192 158T400 157V220H0Z" fill="#242446"/><path d="M0 161Q90 155 192 160T400 160L400 190Q300 182 110 189L0 192Z" fill="#586490"/><path d="M0 164Q130 159 300 165L400 163" fill="none" stroke="#949ad5" stroke-width="3"/><g class="nearGrass">'+grass+'</g></svg>'+
+ '<div class="traveler" aria-hidden="true"><div class="walker"><i></i><i></i><b></b><em></em>'+portrait(player().avatar)+'</div></div>'+
+ '<div class="foe">'+beast(code)+'</div><div class="loot" aria-hidden="true">'+crystal+'<strong>+1</strong></div>'
+}
+function huntSound(ctx,out){
+ const start=ctx.currentTime+.01, size=Math.ceil(.21*ctx.sampleRate);
+ const noise=ctx.createBuffer(1,size,ctx.sampleRate),a=noise.getChannelData(0);
+ for(let k=0;k<size;k++)a[k]=Math.random()*2-1;
+ const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),env=ctx.createGain();
+ src.buffer=noise;filter.type='bandpass';filter.Q.value=.85;
+ filter.frequency.setValueAtTime(360,start);filter.frequency.linearRampToValueAtTime(950+random(300),start+.06);filter.frequency.exponentialRampToValueAtTime(130,start+.19);
+ env.gain.setValueAtTime(0,start);env.gain.linearRampToValueAtTime(.19,start+.055);env.gain.linearRampToValueAtTime(0,start+.205);
+ src.connect(filter);filter.connect(env);env.connect(out);src.start(start);
+ const thump=ctx.createOscillator(),amp=ctx.createGain();
+ thump.frequency.setValueAtTime(165,start+.07);thump.frequency.exponentialRampToValueAtTime(54,start+.26);
+ amp.gain.setValueAtTime(0,start+.07);amp.gain.linearRampToValueAtTime(.09,start+.085);amp.gain.exponentialRampToValueAtTime(.0001,start+.3);
+ thump.connect(amp);amp.connect(out);thump.start(start+.07);thump.stop(start+.31);
+ [55,62,67].forEach((n,i)=>voice(ctx,out,n,start+(reduce()?.21:.52)+i*.085,.34,.055,1,100))
+}
+function strike(stage,ok,score,best){
+ const count=$('gemCount'),peak=$('gemBest');
+ const award=()=>{count.textContent=score;peak.textContent=best;count.parentElement.classList.add('banked')};
+ if(!ok){
+  stage.classList.add('lost');
+  if(!reduce()){
+   const veil=document.createElement('div');veil.className='lossTint';veil.setAttribute('aria-hidden','true');page.append(veil);
+   setTimeout(()=>veil.remove(),820)
+  }
+  return
+ }
+ if(reduce()){stage.classList.add('quietWin');award();return}
+ const angle=(random(2)?1:-1)*(15+random(53)),flip=random(2)?1:-1;
+ const burst=document.createElement('div');burst.className='burst';burst.setAttribute('aria-hidden','true');
+ burst.innerHTML='<div class="cut" style="transform:rotate('+angle+'deg) scaleX('+flip+')"><svg viewBox="0 0 300 90"><path d="M2 72Q94 -18 298 29Q127 9 2 72Z" fill="#ff4160"/><path d="M0 78Q128 -18 300 30Q136 5 0 78Z" fill="#fffbe0"/><path d="M40 68Q170 10 267 33Q138 22 40 68Z" fill="#ffbd68"/></svg></div>';
+ for(let j=0;j<25;j++){
+  const bit=document.createElement('i'),red=j<15,t=Math.random()*6.28,d=35+random(65);
+  bit.className=red?'drop':'dust';
+  bit.style.cssText='--dx:'+Math.round(Math.cos(t)*d)+'px;--dy:'+Math.round(Math.sin(t)*d*.76)+'px;--size:'+(3+random(8))+'px;--rot:'+random(360)+'deg;--wait:'+((red?65:280)+random(110))+'ms;background:'+ (red?['#de1739','#900d2c','#ff4553'][j%3]:['#fff6ce','#eedcff','#ad98ff'][j%3]);
+  burst.append(bit)
+ }
+ stage.append(burst);
+ const src=stage.querySelector('.loot').getBoundingClientRect(),dest=count.getBoundingClientRect();
+ stage.style.setProperty('--gx',dest.x-src.x-34+'px');stage.style.setProperty('--gy',dest.y-src.y-18+'px');
+ stage.classList.add('won');
+ setTimeout(()=>{if(stage.isConnected)award()},1130);
+ setTimeout(()=>burst.remove(),1200)
+}
+function travel(next,ready){
+ const stage=page.querySelector('.huntStage'),advance=$('advance');
+ if(!stage||advance.disabled)return;
+ if(reduce()){next();return}
+ advance.disabled=true;advance.textContent='On the trail…';
+ const walk=()=>{
+  if(!stage.isConnected)return;
+  stop();stage.classList.add('walking');$('foeName').textContent='✦ Into the woods… ✦';$('rightSound').disabled=true;
+  stage.scrollIntoView({block:'nearest'});
+  setTimeout(()=>{if(stage.isConnected){next();page.querySelector('.foe')?.classList.add('arrive')}},980)
+ };
+ setTimeout(walk,Math.max(0,ready-performance.now()))
+}
+
 function beast(code){
  const roll=()=>{let x=code%5;code=Math.floor(code/5);return x};
  const color=monsterColors[roll()],shape=roll(),ears=roll(),eyes=roll(),mark=roll();
@@ -1662,7 +1786,7 @@ function arcadeMenu(){
  page.querySelectorAll('.arc').forEach((b,i)=>b.onclick=()=>i===3?clickSetup():arcSetup(i))
 }
 function arcSetup(i){
- openSheet('Arcade','<h2>'+games[i]+'</h2><p>'+['Beat one monster for each note you identify. Your first miss ends the run. Every guess counts in note accuracy.','Hear a phrase. Enter each pitch in order, then identify the rhythm. You can replay or audition your answer.','Compare four beats. Identify the attacks and holds. A tie carries a note through a beat without another tap.'][i]+'</p>'+(i<2?chooseKey(i?4:0)+'<label>Difficulty<select id="difficulty">'+levels.map((x,j)=>'<option '+(db.level===j?'selected':'')+'>'+x+'</option>').join('')+'</select></label>':'')+'<p id="scorePreview"></p><button class="main" id="begin">Play →</button>');
+ openSheet('Arcade','<h2>'+games[i]+'</h2><p>'+['Each correct note defeats a monster and earns one Echo Gem. Collect as many as you can. Your first miss ends the run. Every guess counts in note accuracy.','Hear a phrase. Enter each pitch in order, then identify the rhythm. You can replay or audition your answer.','Compare four beats. Identify the attacks and holds. A tie carries a note through a beat without another tap.'][i]+'</p>'+(i<2?chooseKey(i?4:0)+'<label>Difficulty<select id="difficulty">'+levels.map((x,j)=>'<option '+(db.level===j?'selected':'')+'>'+x+'</option>').join('')+'</select></label>':'')+'<p id="scorePreview"></p><button class="main" id="begin">Play →</button>');
  const settingsNow=()=>[+($('keyChoice')?.value||0),$('difficulty')?.selectedIndex??0];
  function preview(){const [key,l]=settingsNow();$('scorePreview').textContent='Personal best · '+(db.records?.[i===2?'beat':keysGame[i]+'-'+l+'-'+key]??'—')}
  modal.querySelectorAll('select').forEach(b=>b.onchange=preview);preview();
@@ -1679,7 +1803,7 @@ function arcRun(i,key,l){
  let score=0,roundNo=0,previous=-1;
  const beats=mix(patterns).slice(0,8);
  function finish(){
-  renderLearn('<section class="road">'+cat+'<div><small>'+games[i]+'</small><h2>'+(i===0?score+' slain':score+'/8')+'</h2><p>Best · '+db.records[recordKey]+(i<2?' · '+keyLabels[key]:'')+'</p></div></section><button class="main" id="retry">Play again</button><button class="ghost" id="leave">All games</button>');
+  renderLearn('<section class="road">'+cat+'<div><small>'+games[i]+'</small><h2>'+(i===0?crystal+' '+score+' Echo Gem'+(score===1?'':'s'):score+'/8')+'</h2><p>Best · '+db.records[recordKey]+(i<2?' · '+keyLabels[key]:'')+'</p></div></section><button class="main" id="retry">Play again</button><button class="ghost" id="leave">All games</button>');
   $('retry').onclick=()=>arcRun(i,key,l);$('leave').onclick=()=>menu(0)
  }
  function run(){
@@ -1690,7 +1814,7 @@ function arcRun(i,key,l){
   const pattern=beats[roundNo],answers=i===2?mix([pattern,...mix(patterns.filter(x=>x!==pattern)).slice(0,3)]):opts;
   const [seq,step]=i===2?rhythmClip(pattern):i===0?[[[pitch]],.5]:[write(phrase),.41];
   let entry=[],rhChoice=-1,locked=false,played=false;
-  renderLearn(lessonBar(games[i])+'<div class="flex"><small class="mint">'+(i===0?score+' slain · '+keyLabels[key]:'Round '+(roundNo+1)+'/8 · '+score+' right')+'</small><small>Best '+(db.records?.[recordKey]??'—')+'</small></div><section class="ask center '+(i===0?'huntStage':'')+'">'+(i===0?'<small>✦ '+['Dusk','Reef','Amber','Rose','Moss'][code%5]+' '+['Puff','Imp','Sprite','Kit','Wisp'][Math.floor(code/5)%5]+' · Lv. '+(score+1)+' ✦</small>'+beast(code):i===1?'<h2>Write the phrase</h2><p>First note '+names[phrase[0]]+' · '+phrase.length+' notes</p>':'<h2>Which rhythm?</h2><p>4 beats · Count the attacks</p>')+'</section><button class="main" id="listen">▷ Play sound</button>'+(i===1?'<div class="flex"><strong id="entry"></strong><button id="erase">Undo</button></div>':'')+'<div class="'+(i===2?'two':'four')+'" id="pickNotes">'+answers.map(a=>'<button disabled>'+(i===2?a[0]:names[a])+'</button>').join('')+'</div>'+(i===1?'<div class="three">'+rhythms.map(r=>'<button disabled>'+r+'</button>').join('')+'</div><div class="duo"><button id="myTune" disabled>▷ My take</button><button id="gradeMe" disabled>Check</button></div>':'')+'<div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
+  renderLearn(lessonBar(games[i])+(i===0?'<div class="huntHud"><span class="bank">'+crystal+'<strong id="gemCount">'+score+'</strong></span><span>'+keyLabels[key]+'</span><span>Best <strong id="gemBest">'+(db.records?.[recordKey]??0)+'</strong></span></div>':'<div class="flex"><small class="mint">Round '+(roundNo+1)+'/8 · '+score+' right</small><small>Best '+(db.records?.[recordKey]??'—')+'</small></div>')+'<section class="ask center '+(i===0?'huntStage':'')+'">'+(i===0?huntPanel(code,score):i===1?'<h2>Write the phrase</h2><p>First note '+names[phrase[0]]+' · '+phrase.length+' notes</p>':'<h2>Which rhythm?</h2><p>4 beats · Count the attacks</p>')+'</section><button class="main" id="listen">▷ Play sound</button>'+(i===1?'<div class="flex"><strong id="entry"></strong><button id="erase">Undo</button></div>':'')+'<div class="'+(i===2?'two':'four')+'" id="pickNotes">'+answers.map(a=>'<button disabled>'+(i===2?a[0]:names[a])+'</button>').join('')+'</div>'+(i===1?'<div class="three">'+rhythms.map(r=>'<button disabled>'+r+'</button>').join('')+'</div><div class="duo"><button id="myTune" disabled>▷ My take</button><button id="gradeMe" disabled>Check</button></div>':'')+'<div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
   $('tag').textContent='Arcade';
   if(i>0){
    const panel=page.querySelector('.ask');
@@ -1718,14 +1842,15 @@ function arcRun(i,key,l){
   function check(answer){
    if(locked||!played)return;locked=true;
    const ok=i===0?answer===target:i===1?entry.join()===phrase.join()&&rhChoice===rh:answer===pattern;
-   if(ok)score++;roundNo++;record(recordKey,score,+ok,1,i===0?target:undefined);cue(ok);update();
-   if(i===0)page.querySelector('.beast').classList.add(ok?'slain':'growl');
+   if(ok)score++;roundNo++;record(recordKey,score,+ok,1,i===0?target:undefined);cue(ok,i===0);update();
+   const ready=performance.now()+1200;
+   if(i===0){strike(page.querySelector('.huntStage'),ok,score,db.records[recordKey]);$('listen').hidden=true;$('pickNotes').hidden=true}
    if(i!==1)picks.forEach((x,j)=>{if(answers[j]===(i===0?target:pattern))x.classList.add('ok');else if(answer===answers[j])x.classList.add('no')});
    const last=i===0?!ok:roundNo===8;
-   $('review').innerHTML='<strong>'+(ok?i===0?'Monster defeated!':'Correct!':i===0?'Run over':'Answer')+'</strong><p>'+(i===0?letter(pitch)+' · '+score+' slain · Best '+db.records[recordKey]:i===1?phrase.map(x=>names[x]).join(' · ')+' · '+rhythms[rh]:pattern[0]+' · '+pattern[1].replaceAll('x','●').replaceAll('-','·'))+'</p><button class="ghost" id="rightSound">▷ Hear answer</button>';
+   $('review').innerHTML='<strong>'+(ok?i===0?'Monster defeated · +1 Echo Gem':'Correct!':i===0?'Run over':'Answer')+'</strong><p>'+(i===0?letter(pitch)+' · '+score+' gem'+(score===1?'':'s')+' · Best '+db.records[recordKey]:i===1?phrase.map(x=>names[x]).join(' · ')+' · '+rhythms[rh]:pattern[0]+' · '+pattern[1].replaceAll('x','●').replaceAll('-','·'))+'</p><button class="ghost" id="rightSound">▷ Hear answer</button>';
    $('rightSound').onclick=()=>sound(seq,step);
    if(i===2&&!ok){let b=document.createElement('button');b.textContent='▷ Your pick';b.onclick=()=>sound(...rhythmClip(answer));$('review').append(b)}
-   $('advance').hidden=false;$('advance').textContent=last?'See results →':i?'Next →':'Next monster →';$('advance').onclick=last?finish:run;$('advance').scrollIntoView({block:'nearest'})
+   $('advance').hidden=false;$('advance').textContent=last?'See results →':i?'Next →':'Next monster →';$('advance').onclick=last?finish:i===0?()=>travel(run,ready):run;if(i===0)page.querySelector('.huntStage').scrollIntoView({block:'nearest'});else $('advance').scrollIntoView({block:'nearest'})
   }
   picks.forEach((x,j)=>x.onclick=()=>{if(i!==1)return check(answers[j]);entry.push(answers[j]);update();sound([[60+answers[j]]])});
   if(i===1){
