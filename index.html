@@ -4392,13 +4392,13 @@ function relicText41(kind,i){return kind==='Wings'?'+'+i*10+'% attack speed':[''
 // Derive permanent rewards from unique ownership so older saves need no migration.
 function totals65(x){
  const b=buff41(x),c=collection64(x),e=x.pet<0?0:evolution(campaign(x).bond[x.pet]);
- const base=(1+c.total/100)*(1+b.gem/100)*(1+e*.25)*petRate69(x.pet);
+ const difficulty=allowed74(setupState36().level),base=(1+c.total/100)*(1+b.gem/100)*(1+e*.25)*petRate69(x.pet)*gemRate75(difficulty);
  const pct=n=>'+'+coins((n-1)*100)+'%',times=n=>'×'+coins(n);
  const row=(label,value)=>'<div class="flex stat65"><span>'+label+'</span><strong>'+value+'</strong></div>';
  const sig=sigBuffs41[x.sigil],ch=stone41(gearId(x,'Charm')),legend=[ch?.[3]&&'Charm '+ch[3]+'%',sig?.[0]==='rare'&&'Sigil '+sig[1]+'%',x.pet===12&&'Seraphel 15%'].filter(Boolean);
  const extra=1+b.boss/100,crit=1+b.crit/100;
  openSheet('Hunter stats','<h2>Active bonuses</h2>'+row('Legendary chance',b.rare+'%')+'<p class="sub">'+(legend.join(' + ')||'Base chance · 1%')+'</p>'+
- row('Soul bonuses','+'+buffs68(x).souls+'%')+row('Key mastery','+'+buffs68(x).keys+'%')+row('Rare Void set','+'+buffs68(x).set+'%')+row('Transcendence','+'+buffs68(x).asc+'%')+row('Healing chance',b.vamp+'%')+row('Bonus slash chance',b.thunder+'%')+row('Total gem bonus',pct(base))+row('Boss bonus alone','+'+b.boss+'%')+
+ row('Soul bonuses','+'+buffs68(x).souls+'%')+row('Key mastery','+'+buffs68(x).keys+'%')+row('Rare Void set','+'+buffs68(x).set+'%')+row('Transcendence','+'+buffs68(x).asc+'%')+row('Healing chance',b.vamp+'%')+row('Bonus slash chance',b.thunder+'%')+row('Difficulty · '+levels[difficulty],times(gemRate75(difficulty)))+row('Total gem bonus',pct(base))+row('Boss bonus alone','+'+b.boss+'%')+
  '<p class="sub">Charms +'+c.charms*5+'% · Prestige +'+c.steps*5+'% · Equipped effects +'+(b.boss-c.boss)+'%</p>'+
  row('Total boss gem bonus',pct(base*extra))+row('Critical / perfect',times(1.5*crit)+' / '+times(2*crit))+row('Shiny enemy','×3')+
  '<p class="sub">Total boss bonus includes your regular gem bonus. The five-gem boss chest is added before multipliers.</p>'+
@@ -4456,8 +4456,9 @@ function buff41(x){
  return z
 }
 function petRate69(id){return id===10?2:id===23?1.2:1}
-function loot41(base,b,boss,shiny,petRate,level,mult){
- return coins(base*(1+(b.collection||0)/100)*petRate*(1+.25*level)*(shiny?3:1)*(1+b.gem/100)*(boss?1+b.boss/100:1)*mult*(mult>1?1+b.crit/100:1))
+function gemRate75(l){return [1,1.2,1.5][l]??1}
+function loot41(base,b,boss,shiny,petRate,level,mult,difficulty=0){
+ return coins(base*(1+(b.collection||0)/100)*petRate*(1+.25*level)*(shiny?3:1)*(1+b.gem/100)*(boss?1+b.boss/100:1)*mult*(mult>1?1+b.crit/100:1)*gemRate75(difficulty))
 }
 function berryBar41(nest){
  const v=campaign(),x=hunter();
@@ -4491,9 +4492,10 @@ function turnPet41(talent,cool){
  roll();return clock
 }
 function trailInfo41(x,compact=false){
+ const difficulty=allowed74(setupState36().level);
  const b=buff41(x),petRate=petRate69(x.pet),level=x.pet<0?0:evolution(campaign(x).bond[x.pet]);
- const info=[x.pet>=0?petBook[x.pet][0]+' · +'+25*level+'% evolution gems':'',petRate>1?petRate+'× pet gems':'',b.gem?'+'+b.gem+'% bonus gems':'',b.crit?'+'+b.crit+'% critical gems':'',b.boss?'+'+b.boss+'% boss gems':'',b.damage?'+1 boss damage':'',b.stun?'First miss stuns':'',b.cool?'30% shorter pet cooldown':'',x.wings?'+'+x.wings*10+'% attack speed':''].filter(Boolean);
- const table=rarity.map((r,j)=>'<div class="line flex" style="color:'+tints[j]+'"><span>'+r+' · '+(j===4?b.rare:coins(odds[j]*(100-b.rare)/99))+'%</span><small>'+loot41(drops[j],b,false,false,petRate,level,1)+' gems</small></div>').join('');
+ const info=[levels[difficulty]+' · ×'+gemRate75(difficulty)+' gems',x.pet>=0?petBook[x.pet][0]+' · +'+25*level+'% evolution gems':'',petRate>1?petRate+'× pet gems':'',b.gem?'+'+b.gem+'% bonus gems':'',b.crit?'+'+b.crit+'% critical gems':'',b.boss?'+'+b.boss+'% boss gems':'',b.damage?'+1 boss damage':'',b.stun?'First miss stuns':'',b.cool?'30% shorter pet cooldown':'',x.wings?'+'+x.wings*10+'% attack speed':''].filter(Boolean);
+ const table=rarity.map((r,j)=>'<div class="line flex" style="color:'+tints[j]+'"><span>'+r+' · '+(j===4?b.rare:coins(odds[j]*(100-b.rare)/99))+'%</span><small>'+loot41(drops[j],b,false,false,petRate,level,1,difficulty)+' gems</small></div>').join('');
  if(compact)return table;
  return collectionCard64(x)+'<div class="perks41">'+info.map(t=>'<span>'+t+'</span>').join('')+'</div><p>Current drops per monster, before critical bonuses. Shiny enemies pay 3×. Bosses add a chest and your boss bonus.</p>'+table
 }
@@ -5382,9 +5384,10 @@ function huntSummary36(sudden=false){const night=!!$('nightSetup68');
  const unranked=!sudden&&endless(hunter());
  if(!sudden&&!night&&$('scorePreview')){
  $('scorePreview').textContent=unranked?'Unranked':'Best · '+best;
- $('run30').textContent=hunts[m]+' · '+levels[l]+' · '+huntPoolName(m,k);
+ $('run30').textContent=hunts[m]+' · '+levels[l]+' · '+huntPoolName(m,k)+' · ×'+gemRate75(l)+' gems';
  }
  if(modal.open&&$('best36')){
+ $('go36').textContent=(night?'Enter Nightmare':sudden?'Start Sudden Death':'Go')+' · ×'+(gemRate75(l)*(night?2:1))+' gems →';
  const any=m!==3&&!k,pro=any&&l===2,colors=['#85edbc','#ffac53','#ff707e'];
  $('difficulty').style.color=colors[l];
  [...$('difficulty').options].forEach((o,i)=>o.style.color=colors[i]);
@@ -5406,9 +5409,9 @@ function colorPicks65(){
 function setup36(sudden=false,night=false){
  const v=campaign(),prefs=setupState36(sudden);
  const permanent=sudden?collection64(hunter()):null;
- const rules=sudden?'<div class="rules66"><b>One miss ends the run.</b><br>Base odds. No equipped perks or extra lives. Each kill adds 0.2× to the next drop. The streak resets each run and caps at 6× after 25 kills.<p class="mint">Permanent bonuses stack with your streak<br>+'+permanent.total+'% all gems · +'+permanent.boss+'% extra on bosses</p></div>':'';
+ const rules=sudden?'<div class="rules66"><b>One miss ends the run.</b><br>Base odds. No equipped perks or extra lives. Each kill adds 0.2× to the next drop. The streak resets each run and caps at 6× after 25 kills.<p class="mint">Difficulty and permanent bonuses stack with your streak<br>+'+permanent.total+'% all gems · +'+permanent.boss+'% extra on bosses</p></div>':'';
  openSheet(night?'Nightmare':sudden?'Sudden Death':'Hunt setup','<div class="campBox '+(sudden?'death66':'')+'" id="setup36">'+rules+'<label>Hunt<select id="huntMode">'+hunts.map((n,i)=>'<option value="'+i+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><button class="pill29" id="route29">'+(v.dark?'Corrupted · ':'')+biomes[v.land]+' · Change</button><div id="risk65" role="status"></div><div id="best36"></div><button class="main" id="go36">Go →</button></div>');
- if(night){$('route29').hidden=true;$('go36').textContent='Enter Nightmare →';$('setup36').insertAdjacentHTML('afterbegin','<p id="nightSetup68">2 hearts · 5 on bosses · Double gems</p>')}
+ if(night){$('route29').hidden=true;$('go36').textContent='Enter Nightmare →';$('setup36').insertAdjacentHTML('afterbegin','<p id="nightSetup68">2 hearts · 5 on bosses · ×2 gems on top of difficulty</p>')}
  if(sudden){$('route29').hidden=true;$('go36').textContent='Start Sudden Death →'}
  const mode=$('huntMode'),difficulty=$('difficulty');
  mode.value=prefs.mode;difficulty.selectedIndex=prefs.level=allowed74(prefs.level??db.level);
@@ -5421,7 +5424,7 @@ function setup36(sudden=false,night=false){
   if(k){k.value=prefs.keys[m];k.onchange=()=>{prefs.keys[m]=+k.value;huntSummary36(sudden)}}
   huntSummary36(sudden)
  }
- mode.onchange=change;difficulty.onchange=()=>{prefs.level=difficulty.selectedIndex=allowed74(difficulty.selectedIndex);huntSummary36(sudden)};change();
+ mode.onchange=change;difficulty.onchange=()=>{prefs.level=difficulty.selectedIndex=allowed74(difficulty.selectedIndex);huntSummary36(sudden);if(!sudden&&$('trail75'))$('trail75').innerHTML=trailInfo41(hunter())};change();
  function dismiss(){closeSheet();modal.replaceChildren()}
  modal.requestExit=dismiss;
  $('route29').onclick=()=>{dismiss();worldMap();$('prev').onclick=()=>{lodge();setup36()}};
@@ -5443,7 +5446,7 @@ function campMarkup(x){
 
 function lodge(){
  const x=hunter();
- renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map · '+buff41(x).rare+'% Legendary · Bonuses</summary><p>'+(endless(x)?'Infinite lives are on. Turn them off in Prestige to set personal bests.':'A miss costs one life. All lives refill each hunt. Only defeated monsters count toward your best.')+' Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+trailInfo41(x)+'</details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
+ renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map · '+buff41(x).rare+'% Legendary · Bonuses</summary><p>'+(endless(x)?'Infinite lives are on. Turn them off in Prestige to set personal bests.':'A miss costs one life. All lives refill each hunt. Only defeated monsters count toward your best.')+' Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+'<div id="trail75">'+trailInfo41(x)+'</div></details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
  campLinks();if($('rise73'))$('rise73').onclick=prestigeRoom;$('totals65').onclick=()=>totals65(x);
  function refreshCamp(){
   const top=window.scrollY;lodge();window.scrollTo(0,top)
@@ -5622,7 +5625,7 @@ function huntRun(mode,key,l,sudden=false,night=false){l=allowed74(l);if(night&&(
  const runPet=sudden?-1:x.pet,runMax=sudden?1:stock(x),ranked=Number.isFinite(runMax),bonus=sudden?{rare:1,speed:1,cool:0,damage:0,crit:0,stun:false}:buff41(x),cool=n=>Math.max(1,Math.round(n*(1-bonus.cool/100))),pace=n=>n/bonus.speed;
  let stun=bonus.stun;
  const damage=()=>boss?1+bonus.damage:1;
- const payout=m=>sudden?coins((drops[rank]+(boss?5:0))*(1+permanent.total/100)*(boss?1+permanent.boss/100:1)*multiplier66(score)):loot41((night?2:1)*(drops[rank]+(boss?5:0)),bonus,boss,shiny,petRate69(runPet),runPet<0?0:evolution(v.bond[runPet]),m);
+ const payout=m=>sudden?coins((drops[rank]+(boss?5:0))*(1+permanent.total/100)*(boss?1+permanent.boss/100:1)*multiplier66(score)*gemRate75(l)):loot41((night?2:1)*(drops[rank]+(boss?5:0)),bonus,boss,shiny,petRate69(runPet),runPet<0?0:evolution(v.bond[runPet]),m,l);
  let lives=runMax,blade=0;const power=sudden?0:bladePower(x);
   const ally=petBook[runPet],talent=ally?.[2],manual=['hint','swap','cut','reveal'].includes(talent);
  const clock=turnPet41(talent,cool), queued=()=>clock.pending+blade;
@@ -5637,7 +5640,7 @@ function huntRun(mode,key,l,sudden=false,night=false){l=allowed74(l);if(night&&(
  $('talent').onclick=()=>openSheet(ally[0],'<h2>'+ally[3]+'</h2><p>'+ally[4]+'</p><p>Evolution · +'+25*evolution(v.bond[runPet])+'% gems</p>'+(bonus.cool?'<p>Sigil active · '+cool(talent==='reveal'?3:10)+(talent==='reveal'?' manual answers':' turns')+' instead of '+(talent==='reveal'?3:10)+'</p>':'')+'<p>Turn '+(turns+1)+' · '+state+'</p>')
  }
  function petFeedback(){petMove(stage,manual?talent:'attack')}
- const runLabel=(night?'Nightmare · ':sudden?'Sudden Death · ':'')+hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key);
+ const runLabel=(night?'Nightmare · ':sudden?'Sudden Death · ':'')+hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key)+' · ×'+(gemRate75(l)*(night?2:1))+' gems';
  function finish(){
   renderLearn('<section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+badgeName()+'<small>'+(!ranked?'UNRANKED':score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+(ranked?' · Best '+huntBest(mode,l,key,sudden,night):' · Infinite lives')+'</p></section><p class="center">'+runLabel+'</p>'+banner73(x)+'<button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
   if($('rise73'))$('rise73').onclick=()=>{lodge();prestigeRoom()};
@@ -6510,7 +6513,7 @@ function gates74(sel){
  const t=tier74(),p=db.path74;
  sel.selectedIndex=allowed74(sel.selectedIndex);
  [...sel.options].forEach((o,i)=>{
-  o.disabled=i>t;o.textContent=levels[i]+(i>t?' · Locked':'')
+  o.disabled=i>t;o.textContent=levels[i]+(sel.closest('#setup36')?' ×'+gemRate75(i):'')+(i>t?' · Locked':'')
  });
  if(t===2)return;
  const panel=document.createElement('div'),n=t?p.medium:p.easy,goal=t?25:10;
