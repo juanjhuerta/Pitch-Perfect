@@ -5188,7 +5188,7 @@ function suddenCard66(){
  <path fill="#c88892" stroke="none" d="M23 49L36 58L40 72L64 72L52 79L35 74L34 60Z"/>
  <path fill="#390a20" d="M25 36L45 44Q45 56 33 53Q24 50 25 36M75 36L55 44Q55 56 67 53Q76 50 75 36M50 52L46 60H54Z"/>
  <path d="M43 68V78M56 68V78M57 15L47 25L54 28L48 35" fill="none"/><path d="M30 42L41 46M70 42L59 46" stroke="#ff354a" stroke-width="4"/>
- </svg><span>Sudden Death<small>One life · Up to 6× gems</small></span><b>›</b></button>`
+ </svg><span>Sudden Death<small>One life · Up to 6× streak</small></span><b>›</b></button>`
 }
 const multiplier66=kills=>Math.min(30,5+kills)/5;
 const selections36=new WeakMap(),suddenPrefs66=new WeakMap();
@@ -5224,7 +5224,8 @@ function colorPicks65(){
 }
 function setup36(sudden=false){
  const v=campaign(),prefs=setupState36(sudden);
- const rules=sudden?'<p class="rules66"><b>One miss ends the run.</b><br>All perks are off, including infinite lives. Base odds only. Your first kill pays 1×. Each kill adds 0.2× to the next drop, up to 6× after 25 kills. A new run resets the multiplier.</p>':'';
+ const permanent=sudden?collection64(hunter()):null;
+ const rules=sudden?'<div class="rules66"><b>One miss ends the run.</b><br>Base odds. No equipped perks or extra lives. Each kill adds 0.2× to the next drop. The streak resets each run and caps at 6× after 25 kills.<p class="mint">Permanent bonuses stack with your streak<br>+'+permanent.total+'% all gems · +'+permanent.boss+'% extra on bosses</p></div>':'';
  openSheet(sudden?'Sudden Death':'Hunt setup','<div class="campBox '+(sudden?'death66':'')+'" id="setup36">'+rules+'<label>Hunt<select id="huntMode">'+hunts.map((n,i)=>'<option value="'+i+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><button class="pill29" id="route29">'+(v.dark?'Corrupted · ':'')+biomes[v.land]+' · Change</button><div id="risk65" role="status"></div><div id="best36"></div><button class="main" id="go36">Go →</button></div>');
  if(sudden){$('route29').hidden=true;$('go36').textContent='Start Sudden Death →'}
  const mode=$('huntMode'),difficulty=$('difficulty');
@@ -5434,10 +5435,11 @@ function huntRun(mode,key,l,sudden=false){
  const v=campaign(x),weapon=sudden?null:gearId(x,'Sword'),startZone=sudden?0:v.land,corrupt=!sudden&&v.dark;
  let bonusText='',shiny=false,shadow=false;
  let stage,score=0,earned=0,code=-1,rank,boss,hp,zone,miss=null,streak=0;
+ const permanent=sudden?collection64(x):null;
  const runPet=sudden?-1:x.pet,runMax=sudden?1:stock(x),ranked=Number.isFinite(runMax),bonus=sudden?{rare:1,speed:1,cool:0,damage:0,crit:0,stun:false}:buff41(x),cool=n=>Math.max(1,Math.round(n*(1-bonus.cool/100))),pace=n=>n/bonus.speed;
  let stun=bonus.stun;
  const damage=()=>boss?1+bonus.damage:1;
- const payout=m=>sudden?coins((drops[rank]+(boss?5:0))*multiplier66(score)):loot41(drops[rank]+(boss?5:0),bonus,boss,shiny,runPet===10,runPet<0?0:evolution(v.bond[runPet]),m);
+ const payout=m=>sudden?coins((drops[rank]+(boss?5:0))*(1+permanent.total/100)*(boss?1+permanent.boss/100:1)*multiplier66(score)):loot41(drops[rank]+(boss?5:0),bonus,boss,shiny,runPet===10,runPet<0?0:evolution(v.bond[runPet]),m);
  let lives=runMax,blade=0;const power=sudden?0:bladePower(x);
   const ally=petBook[runPet],talent=ally?.[2],manual=['hint','swap','cut'].includes(talent);
  const clock=turnPet41(talent,cool), queued=()=>clock.pending+blade;
@@ -5468,7 +5470,7 @@ function huntRun(mode,key,l,sudden=false){
    stage=page.querySelector('.huntStage');stage.dataset.runPet=runPet;stage.dataset.speed=bonus.speed;stage.dataset.dmg=1+bonus.damage;
    if(sudden){
     stage.classList.add('death66');
-    stage.insertAdjacentHTML('beforebegin','<div class="meter66"><span>Next drop</span><i></i><strong id="mult66"></strong></div>')
+    stage.insertAdjacentHTML('beforebegin','<div class="meter66"><span>Gem streak</span><i></i><strong id="mult66"></strong></div>')
    }
    stage.insertAdjacentHTML('beforeend','<button id="emote" aria-label="Emote">☺</button>');
    $('emote').onclick=()=>emote(x.wear.find(i=>goods[i][0]==='Emote')??-1);
