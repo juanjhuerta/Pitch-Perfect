@@ -1932,6 +1932,11 @@ svg.tierStar4>path:nth-child(2){animation:foil41 5s infinite alternate}
 @keyframes lift73{to{transform:translateY(-3px) rotate(4deg)}}
 @media(prefers-reduced-motion:no-preference){body:not(.still) #rise73:before{animation:sweep73 4.5s infinite}body:not(.still) #rise73 .medal{animation:lift73 1.65s ease-in-out infinite alternate}}
 @media(max-width:360px){#rise73{padding:10px 8px;gap:8px}#rise73 .rank73,#rise73 .medal{width:44px;height:44px}#rise73 small{font-size:13px}}
+.gate74{padding:11px 13px;margin:10px 0;border:1px solid #645088;border-radius:16px;background:linear-gradient(120deg,#30234c,#1a1831);text-align:left}
+.gate74>div:first-child{display:flex;justify-content:space-between;align-items:center;color:var(--tier);font:15px var(--round)}
+.gate74 small{font-size:13px;color:#dfd7ff;line-height:1.3;display:block}
+#sheet .gate74 .meter{margin:8px 0;height:8px}
+#sheet .gate74 .meter i{background:var(--tier)}
 </style>
 <main><header><h1><span>♫</span>Pitch <em>Perfect</em></h1><small id="tag">Ear training</small><button id="gear" aria-label="Settings"><svg width="23" height="23" viewBox="0 0 24 24" stroke="#c4baff" stroke-width="2" stroke-linecap="round" fill="#10111b"><path d="M3 7H21M3 17H21"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
 <p id="alert" role="alert"></p><nav id="dock" aria-label="Main navigation"><button>Games</button><button>Daily</button><button>Stats</button><button>Learn</button><button>Save</button><button>Home</button></nav><div id="page"></div>
@@ -1980,7 +1985,7 @@ function restoreLocal(){
   const loaded=JSON.parse(raw);unfinished=loaded?.welcomeCloset===true;
   if(!loaded||typeof loaded!=='object'||Array.isArray(loaded))throw Error();
   const safe=data=>validateBackup({app:'pitch-perfect',version:1,created:'2026-01-01T00:00:00.000Z',progress:data});
-  for(const key of ['notes','modes','best','daily','pool','level','shake54','motion','fx','banter','taps','music','tapSound','musicVol','tapSoundVol','fxVol','masterVol','critterVol','saveReminder','vol','patch','finals','records','arcade','quest','course','player']){
+  for(const key of ['notes','modes','best','daily','pool','level','shake54','motion','fx','banter','taps','music','tapSound','musicVol','tapSoundVol','fxVol','masterVol','critterVol','saveReminder','vol','patch','finals','records','arcade','quest','course','player','path74']){
    if(!Object.prototype.hasOwnProperty.call(loaded,key))continue;
    let part=loaded[key];
    if(key==='course'&&part&&typeof part==='object'){
@@ -2441,7 +2446,7 @@ function menu(tab=0){
  if(tab===5){hub();$('alert').textContent=repairWarning||(!saved?'Session only. Download a backup before closing.':'');return}if(tab===4)return saveTab();if(tab===3)return learn();if(tab===2)return stats();
  if(tab===1){
  const d=today(),done=db.daily[d];
- show(signature(true)+'<div class="card hero"><small class="mint">'+d+' · Medium</small><h2>Daily mix</h2><p>Two questions from each drill. Same ten all day. A new set arrives at local midnight.</p>'+(done!==undefined?'<div class="big">'+done+'/10</div><p>First completed score saved. Replays leave your stats unchanged.</p>':'<p>Your first completed run counts toward your stats.</p>')+'<button class="main" id="daily">'+(done===undefined?'Start daily mix':'Replay for practice')+' →</button></div><h2>Previous scores</h2>'+ (Object.keys(db.daily).sort().reverse().slice(0,14).map(k=>'<div class="line flex">'+k+'<strong>'+db.daily[k]+'/10</strong></div>').join('')||'<p>Complete a daily mix to start your history.</p>'));
+ show(signature(true)+'<div class="card hero"><small class="mint">'+d+' · '+levels[day74(d)]+'</small><h2>Daily mix</h2><p>Two questions from each drill. Same ten all day. A new set arrives at local midnight.</p>'+(done!==undefined?'<div class="big">'+done+'/10</div><p>First completed score saved. Replays leave your stats unchanged.</p>':'<p>Your first completed run counts toward your stats.</p>')+'<button class="main" id="daily">'+(done===undefined?'Start daily mix':'Replay for practice')+' →</button></div><h2>Previous scores</h2>'+ (Object.keys(db.daily).sort().reverse().slice(0,14).map(k=>'<div class="line flex">'+k+'<strong>'+db.daily[k]+'/10</strong></div>').join('')||'<p>Complete a daily mix to start your history.</p>'));
  $('daily').onclick=()=>start(5,today());return
  }
  const select=(id,values)=>'<select id="'+id+'">'+values.map((v,i)=>'<option '+(db[id]===i?'selected':'')+'>'+v+'</option>').join('')+'</select>';
@@ -2455,7 +2460,8 @@ function stats(){
  $('statsFit').closest('.sig').insertAdjacentHTML('afterend','<button id="skills29" class="unit">♫ Musical skill tree　›</button>');$('skills29').onclick=()=>skillTree(()=>menu(2));$('statsFit').onclick=()=>closetRoom(()=>menu(2));$('closet').onclick=()=>wardrobe(()=>menu(2));
 }
 function start(mode,date='',key=0){
- stop();const daily=mode===5,l=daily?1:db.level,p=0,r=daily?dailyRng(date):random;
+ stop();const daily=mode===5,l=daily?day74(date):allowed74(db.level),p=0,r=daily?dailyRng(date):random;
+ if(daily&&!l)db.path74.day=date;
  let order=Array.from({length:10},(_,i)=>daily?i%5:mode);
  if(daily)for(let i=9;i>0;i--){let j=r(i+1);[order[i],order[j]]=[order[j],order[i]]}
  session={mode,date,l,p,scaleKey:key,key:key?mode+'-'+l+'-'+key:mode+'-'+l+'-'+(mode===0?p:0),questions:order.map(m=>keyed(make(m,l,key?0:p,r),key,l,key?0:p,r)),answers:[],points:0,chain:0};
@@ -2504,11 +2510,13 @@ function grade(k){
  let s=session;if(state!=='open')return;state='graded';
  let ok=JSON.stringify(k)===JSON.stringify(q.target);
  if(ok){s.points++;s.chain++}else s.chain=0;
+ const unlock=ok&&(!s.date||db.daily[s.date]===undefined)?credit74(s.l):'';
  grade68(q,s.scaleKey,ok,performance.now()-q.start68);save();s.answers.push({k,ok});$('undo').disabled=true;
  buttons.forEach((b,i)=>{b.disabled=true;let x=q.opts[i];if(x===q.target)b.className='ok';else if(x===k)b.className='no'});
  $('prompt').textContent=(ok?'Correct! ':'Answer · ')+text(q,q.target);
  $('hint').textContent=(ok?'':'You chose '+text(q,k)+'  ')+q.detail;
  if(q.mode===4)$('hint').textContent=ok?'You matched the full melody.':'Your melody · '+text(q,k);
+ if(unlock)$('hint').textContent+=' · '+unlock;
  let last=s.answers.length===10;
  if(!ok){
  const compare=document.createElement('button');compare.className='ghost';compare.textContent='Hear your answer ▶';
@@ -2600,7 +2608,7 @@ function settings(){
  openSheet('Preferences','<button id="settingsPlayer">Edit player profile</button><h2>Practice settings</h2>'+field('level','Difficulty',levels)+'' +audioRows()+reminderSwitch()+'<label class="flex line">Praise &amp; roasts (explicit)<input class="toggle" type="checkbox" id="banter" '+(db.banter!==false?'checked':'')+'></label><label class="flex line">Animations<input class="toggle" type="checkbox" id="motionOn" '+(db.motion!==false?'checked':'')+'></label>'+slider('shake54','Screen shake',shakeSetting54(),125)+'<p class="sub">0% turns shake and impact blur off. Classic strength is 100%.</p><label class="flex line">Tap sparkles<input class="toggle" type="checkbox" id="tapFX" '+(db.taps!==false?'checked':'')+'></label><p class="sub">Follows your device’s Reduce Motion preference.</p><button id="apply" class="main">Save settings</button>');
  $('settingsPlayer').onclick=editPlayer;
  previewSound();bindShake54();
- $('apply').onclick=()=>{db.level=$('level').selectedIndex;db.patch=$('patch').selectedIndex;db.vol=+$('vol').value;storeMixer();db.shake54=+$('shake54').value;setReminder($('remindToggle').checked);db.banter=$('banter').checked;db.motion=$('motionOn').checked;db.taps=$('tapFX').checked;save();closeSheet();menu(Number(page.dataset.tab))}
+ $('apply').onclick=()=>{db.level=allowed74($('level').selectedIndex);db.patch=$('patch').selectedIndex;db.vol=+$('vol').value;storeMixer();db.shake54=+$('shake54').value;setReminder($('remindToggle').checked);db.banter=$('banter').checked;db.motion=$('motionOn').checked;db.taps=$('tapFX').checked;save();closeSheet();menu(Number(page.dataset.tab))}
 }
 const lessons=[
  ['One name, two octaves','Listen for the same note higher up.','C4','C5',[[60]],[[72]],'C4 is middle C. Hum along, then tap C5.','C5 is one octave higher. Its frequency doubled, but the name stayed C.','Which example is higher?',1],
@@ -2649,6 +2657,11 @@ function validateBackup(x){
  for(const k of ['fx','motion','banter','taps','music','tapSound','saveReminder']){requireData(d[k]===undefined||typeof d[k]==='boolean');if(k in d)out[k]=d[k]}
  if('shake54' in d){requireData(integer(d.shake54,125));out.shake54=d.shake54}
  validatePlus(d,out,requireData,integer,map);
+ if('path74' in d){
+  const p=d.path74;
+  requireData(map(p)&&integer(p.easy,10)&&integer(p.medium,25)&&(!p.medium||p.easy===10)&&typeof p.day==='string'&&(!p.day||/^\d{4}-\d{2}-\d{2}$/.test(p.day)));
+  out.path74={easy:p.easy,medium:p.medium,day:p.day}
+ }
  if('player' in d){requireData(validPlayer(d.player)&&canWear(d.player.avatar,out.quest));out.player={name:d.player.name,avatar:d.player.avatar}}
  else if(validPlayer(db.player)&&canWear(db.player.avatar,out.quest))out.player={...db.player}
  return out
@@ -2665,6 +2678,7 @@ function snapshot(d){
  return '<div class="snapshot">'+[['Lessons',d.course.done.length+'/'+book.length],['Quiz best',d.course.best===null?'—':d.course.best+'/'+exam.length],['Answers',d.modes.reduce((s,r)=>s+r[1],0)],['Dailies',Object.keys(d.daily).length]].map(([k,v])=>'<div><strong>'+v+'</strong><span>'+k+'</span></div>').join('')+'</div>'
 }
 function applyBackup(incoming){
+ init74(incoming);
  const previous=JSON.stringify(db);
  try{persist(incoming);repairWarning=''}catch{
  closeSheet();$('saveNote').textContent='Restore stopped. This browser could not save your data. Your progress is unchanged.';return
@@ -5384,6 +5398,7 @@ function colorPicks65(){
  for(const key of ['level','difficulty','keyChoice']){
   const sel=modal.querySelector('#'+key);if(!sel)continue;
   const paint=()=>sel.style.color=key==='keyChoice'?(sel.selectedIndex===0?colors[2]:''):colors[sel.selectedIndex];
+  if(key!=='keyChoice')gates74(sel);
   if(key!=='keyChoice')[...sel.options].forEach((opt,i)=>opt.style.color=colors[i]);
   sel.addEventListener('change',paint);paint()
  }
@@ -5396,7 +5411,7 @@ function setup36(sudden=false,night=false){
  if(night){$('route29').hidden=true;$('go36').textContent='Enter Nightmare →';$('setup36').insertAdjacentHTML('afterbegin','<p id="nightSetup68">2 hearts · 5 on bosses · Double gems</p>')}
  if(sudden){$('route29').hidden=true;$('go36').textContent='Start Sudden Death →'}
  const mode=$('huntMode'),difficulty=$('difficulty');
- mode.value=prefs.mode;difficulty.selectedIndex=prefs.level??db.level;
+ mode.value=prefs.mode;difficulty.selectedIndex=prefs.level=allowed74(prefs.level??db.level);
  function change(){
   const m=prefs.mode=+mode.value;
   $('rule').textContent=[!sudden&&endless(hunter())?'Name each note. You have unlimited tries.':'Name each note. A miss costs one life.','Identify the distance between two notes.','Recognize chord quality by ear.','Identify a rhythm over four beats.','Enter the whole phrase, starting with the first note.','Switch skills every encounter. The selected scale applies to pitch and melody.'][m];
@@ -5406,12 +5421,12 @@ function setup36(sudden=false,night=false){
   if(k){k.value=prefs.keys[m];k.onchange=()=>{prefs.keys[m]=+k.value;huntSummary36(sudden)}}
   huntSummary36(sudden)
  }
- mode.onchange=change;difficulty.onchange=()=>{prefs.level=difficulty.selectedIndex;huntSummary36(sudden)};change();
+ mode.onchange=change;difficulty.onchange=()=>{prefs.level=difficulty.selectedIndex=allowed74(difficulty.selectedIndex);huntSummary36(sudden)};change();
  function dismiss(){closeSheet();modal.replaceChildren()}
  modal.requestExit=dismiss;
  $('route29').onclick=()=>{dismiss();worldMap();$('prev').onclick=()=>{lodge();setup36()}};
  $('go36').onclick=()=>{
-  const m=+mode.value,k=+($('keyChoice')?.value||0),l=difficulty.selectedIndex;
+  const m=+mode.value,k=+($('keyChoice')?.value||0),l=allowed74(difficulty.selectedIndex);
   dismiss();huntRun(m,k,l,sudden,night)
  }
 }
@@ -5598,7 +5613,7 @@ function huntQuestion(mode,k,l){
  };
  return a
 }
-function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter().prestige<25))return;let clean68=true;
+function huntRun(mode,key,l,sudden=false,night=false){l=allowed74(l);if(night&&(sudden||hunter().prestige<25))return;let clean68=true;
  const x=hunter(),rk=mode+'-'+l+'-'+key,before=huntBest(mode,l,key,sudden,night);
  const v=campaign(x),weapon=sudden?null:gearId(x,'Sword'),startZone=sudden?0:v.land,corrupt=!sudden&&v.dark;
  let bonusText='',shiny=false,shadow=false;
@@ -5807,6 +5822,7 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
    }
    const mult=ok&&deadline?timedHit(performance.now()-deadline):1;
    if(!ok)clean68=false;
+   const unlock=ok&&!revealed?credit74(l):'';
    grade68(item,key,ok,performance.now()-deadline,true);
    if(ok&&bonus.vamp&&lives<runMax&&random(100)<bonus.vamp){lives=Math.min(runMax,lives+1);message='Vampiric · +1 life'}
    if(ok){
@@ -5835,7 +5851,7 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
    if((!ok&&!lives)||slain){stage.querySelector('.loot strong').textContent='+'+prize;strike(stage,ok,earned,best,ok&&mult>1)}
    if(ok)accelerate41(stage);if(slain)$('kills').textContent=score+' slain';
    let solution=mel?item.target.map(n=>names[n]).join(' '):note!==undefined?letter(item.seq[0][0]):item.label(item.target);
-   $('review').innerHTML=(message?'<div class="petNotice">'+(stunned?'✦':ally?.[0]||'')+' · '+message+'</div>':'')+'<strong>'+(!ok?(lives?'Miss · '+(lives===Infinity?'∞':lives)+' left':'Run over'):!slain?(boss?'Boss':'Monster')+' hit · '+hp+' hearts left':(boss?'Boss chest · +':'Victory · +')+prize+(prize===1?' gem':' gems'))+'</strong><p>'+solution+(ok?' · '+streak+' combo':' · You picked '+(mel?answer.map(n=>names[n]).join(' '):item.label(answer)))+'</p>'+(boss&&slain&&x.bosses%3===0?'<p style="color:#ffde77">★ Prestige ready in Hunter Camp!</p>':'')+(newly.length?'<p class="mint">Title unlocked · '+newly.join(' · ')+'</p>':'')+'<div class="duo"><button id="rightSound">▷ Answer</button>'+(ok?'':'<button id="mySound">▷ Your pick</button>')+'</div>';
+   $('review').innerHTML=(message?'<div class="petNotice">'+(stunned?'✦':ally?.[0]||'')+' · '+message+'</div>':'')+'<strong>'+(!ok?(lives?'Miss · '+(lives===Infinity?'∞':lives)+' left':'Run over'):!slain?(boss?'Boss':'Monster')+' hit · '+hp+' hearts left':(boss?'Boss chest · +':'Victory · +')+prize+(prize===1?' gem':' gems'))+'</strong><p>'+solution+(ok?' · '+streak+' combo':' · You picked '+(mel?answer.map(n=>names[n]).join(' '):item.label(answer)))+'</p>'+(unlock?'<p class="won73">'+unlock+'</p>':'')+(newly.length?'<p class="mint">Title unlocked · '+newly.join(' · ')+'</p>':'')+'<div class="duo"><button id="rightSound">▷ Answer</button>'+(ok?'':'<button id="mySound">▷ Your pick</button>')+'</div>';
    if(ok&&(mult>1||slain&&bonusText))$('review').insertAdjacentHTML('beforeend','<p class="mint">'+[mult>1?(mult===2?'Perfect':'Critical')+(slain&&!sudden?' · ×'+coins(mult*(1+bonus.crit/100))+' gems':''):'',slain?bonusText:''].filter(Boolean).join(' · ')+'</p>');
    $('rightSound').onclick=()=>sound(item.seq,item.step);if(!ok)$('mySound').onclick=()=>sound(...item.alternative(answer));
    const adv=$('advance');adv.hidden=false;adv.textContent=!ok?(lives?'Continue →':'See results →'):slain?(queued()?'Auto-slash ×'+queued()+' →':'Next monster →'):'Next heart →';
@@ -5859,7 +5875,7 @@ function arcadeMenu(){
 function arcSetup(i){
  if(i===0)return lodge();
  openSheet('Arcade',signature(true)+'<h2>'+games[i]+'</h2><p>'+['Each correct note defeats a monster and earns one Echo Gem. Collect as many as you can. Your first miss ends the run. Every guess counts in note accuracy.','Hear a phrase. Enter each pitch in order, then identify the rhythm. You can replay or audition your answer.','Compare four beats. Identify the attacks and holds. A tie carries a note through a beat without another tap.'][i]+'</p>'+(i<2?chooseKey(i?4:0)+'<label>Difficulty<select id="difficulty">'+levels.map((x,j)=>'<option '+(db.level===j?'selected':'')+'>'+x+'</option>').join('')+'</select></label>':'')+'<p id="scorePreview"></p><button class="main" id="begin">Play →</button>');
- const settingsNow=()=>[+($('keyChoice')?.value||0),$('difficulty')?.selectedIndex??0];
+ const settingsNow=()=>[+($('keyChoice')?.value||0),allowed74($('difficulty')?.selectedIndex??0)];
  function preview(){const [key,l]=settingsNow();$('scorePreview').textContent='Personal best · '+(db.records?.[i===2?'beat':keysGame[i]+'-'+l+'-'+key]??'—')}
  modal.querySelectorAll('select').forEach(b=>b.onchange=preview);preview();
  $('begin').onclick=()=>{const [key,l]=settingsNow();closeSheet();arcRun(i,key,l)}
@@ -5871,6 +5887,7 @@ function rhythmClip(pattern){
  const grid=pattern[1];return [Array.from(grid,(c,i)=>c==='x'?[57]:grid.slice(0,i).includes('x')?null:[]),2.8/grid.length]
 }
 function arcRun(i,key,l){
+ l=allowed74(l);
  if(i===0)return huntRun(0,key,l);
  const recordKey=i===2?'beat':keysGame[i]+'-'+l+'-'+key;
  let score=0,roundNo=0,previous=-1;
@@ -5916,12 +5933,14 @@ function arcRun(i,key,l){
   function check(answer){
    if(locked||!played)return;locked=true;
    const ok=i===0?answer===target:i===1?entry.join()===phrase.join()&&rhChoice===rh:answer===pattern;
+   const unlock=i===1&&ok?credit74(l):'';
    if(ok)score++;roundNo++;if(i===1&&l===2)campaign().melodies=Math.max(campaign().melodies,score);record(recordKey,score,+ok,1,i===0?target:undefined);cue(ok,i===0);update();
    const ready=performance.now()+1200;
    if(i===0){strike(page.querySelector('.huntStage'),ok,score,db.records[recordKey]);$('listen').hidden=true;$('pickNotes').hidden=true}
    if(i!==1)picks.forEach((x,j)=>{if(answers[j]===(i===0?target:pattern))x.classList.add('ok');else if(answer===answers[j])x.classList.add('no')});
    const last=i===0?!ok:roundNo===8;
    $('review').innerHTML='<strong>'+(ok?i===0?'Monster defeated · +1 Echo Gem':'Correct!':i===0?'Run over':'Answer')+'</strong><p>'+(i===0?letter(pitch)+' · '+score+' gem'+(score===1?'':'s')+' · Best '+db.records[recordKey]:i===1?phrase.map(x=>names[x]).join(' · ')+' · '+rhythms[rh]:pattern[0]+' · '+pattern[1].replaceAll('x','●').replaceAll('-','·'))+'</p><button class="ghost" id="rightSound">▷ Hear answer</button>';
+   if(unlock)$('review').insertAdjacentHTML('afterbegin','<p class="won73">'+unlock+'</p>');
    $('rightSound').onclick=()=>sound(seq,step);
    if(i===2&&!ok){let b=document.createElement('button');b.textContent='▷ Your pick';b.onclick=()=>sound(...rhythmClip(answer));$('review').append(b)}
    if(i===0&&!ok&&!reduce()){
@@ -6470,7 +6489,37 @@ function relicAwards68(x,add){
  })
 }
 
-restoreLocal();resetRewards41();
+// The old totals do not distinguish difficulty. Credit them once on migration.
+function init74(d){
+ if(!d.path74){
+  const prior=Math.max(d.quest?.hall68?.answers||0,(d.arcade?.hunt?.[0]||0)+d.modes.reduce((n,p)=>n+p[0],0))+(d.arcade?.dict?.[0]||0);
+  d.path74={easy:Math.min(10,prior),medium:Math.max(0,Math.min(25,prior-10)),day:''}
+ }
+ d.level=allowed74(d.level,d)
+}
+function tier74(d=db){const p=d.path74;return p.easy<10?0:p.medium<25?1:2}
+function allowed74(l,d=db){return Number.isInteger(l)&&l>=0&&l<=tier74(d)?l:0}
+function day74(date){return db.path74.day===date||!tier74()?0:1}
+function credit74(l){
+ const p=db.path74,t=tier74();
+ if(l!==t||t===2)return '';
+ if(t===0)p.easy++;else p.medium++;
+ return tier74()>t?'★ '+levels[t+1]+' unlocked!':''
+}
+function gates74(sel){
+ const t=tier74(),p=db.path74;
+ sel.selectedIndex=allowed74(sel.selectedIndex);
+ [...sel.options].forEach((o,i)=>{
+  o.disabled=i>t;o.textContent=levels[i]+(i>t?' · Locked':'')
+ });
+ if(t===2)return;
+ const panel=document.createElement('div'),n=t?p.medium:p.easy,goal=t?25:10;
+ panel.className='gate74';panel.style.setProperty('--tier',t?'#ff818b':'#ffb356');
+ panel.innerHTML='<div><b>◆ Unlock '+levels[t+1]+'</b><strong>'+n+' / '+goal+'</strong></div>'+bar(n,goal)+'<small>Get '+goal+' correct on '+levels[t]+' across runs.'+(t?'':' Then get 25 on Medium to unlock Hard.')+'</small>';
+ const anchor=sel.closest('.duo')||sel.closest('label');
+ anchor.after(panel)
+}
+restoreLocal();init74(db);resetRewards41();
 function refreshDay(){
  if(!document.hidden&&!modal.open&&!$('dock').hidden&&[1,5].includes(Number(page.dataset.tab))&&page.dataset.day!==today())menu(Number(page.dataset.tab))
 }
