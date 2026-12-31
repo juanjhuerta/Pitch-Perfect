@@ -1884,6 +1884,36 @@ svg.tierStar4>path:nth-child(2){animation:foil41 5s infinite alternate}
 @keyframes hue68{to{filter:hue-rotate(360deg)}}
 .still .look68-frame-26 .rim38{animation:none}
 
+#forge71 header,#detail71 header{display:flex;align-items:center;gap:15px;text-align:left;padding:12px 16px;border-radius:20px;border:1px solid #ac78b6;background:radial-gradient(ellipse at 5% 100%,#a25849,transparent 60%),linear-gradient(135deg,#573265,#201936);box-shadow:inset 0 2px #ffffff12,0 3px #130e26}
+#forge71 .emblem68{margin:0;width:62px;height:62px}
+#forge71 h2,#detail71 h2{margin:0 0 4px;font-size:22px;overflow-wrap:anywhere}
+#wallet71,.balance71{color:#ffdf89;font:16px var(--round)}
+#tabs71{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:16px 0 8px}
+#tabs71 button{padding:7px 1px;border-radius:14px;font:clamp(13px,3.8vw,16px) var(--round);color:#ded5ff;background:#302b50;border:1px solid #584e80;min-height:48px}
+#tabs71 small{color:inherit;opacity:.86}
+#tabs71 [aria-pressed=true],#detail71 .trait71[aria-pressed=true]{background:#224756;border-color:#95ffdb;color:#adffe3;box-shadow:inset 0 0 0 1px #95ffdb}
+#cards71{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#cards71 button{grid-template-rows:auto 78px auto 1fr;align-items:start;padding:10px 6px;gap:5px;min-width:0;background-color:#312759}
+#cards71 .displayCase{height:76px}
+#cards71 .state71,#detail71 header small{font:13px var(--round);color:#c9c1df}
+#cards71 [data-equipped=true]{outline:2px solid #83f7d1;outline-offset:1px}
+#cards71 [data-equipped=true] .state71{color:#97ffda}
+.traits71{font:13px/1.5 var(--round);align-self:end;background:#100d28aa;padding:6px;border-radius:10px;width:100%;color:#ffdb91}
+.traits71 span{display:block}
+#guide71,#detail71 .sub{font-size:14px;line-height:1.35;margin:12px 0}
+#browse71{width:100%;margin-bottom:22px}
+#detail71 .displayCase{flex:0 0 68px;height:70px}
+#detail71 header{padding:10px;gap:10px}
+#detail71 .power{display:block;margin-top:4px;font-size:13px}
+#detail71 .trait71{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;background:#282346;border:1px solid #504779;border-radius:14px;margin:7px 0;text-align:left;padding:10px}
+#detail71 .trait71 small{display:block;color:#e1d9f8;font-size:13px;line-height:1.3;margin-top:3px}
+#detail71 .trait71 b{font:13px var(--round);white-space:nowrap}
+#detail71 .trait71:disabled{opacity:.8}
+.balance71,#detail71 [role=status]{display:block;text-align:center;margin:10px auto}
+#detail71 [role=status]{color:#9dfad9}
+#detail71 summary{cursor:pointer;padding:10px 0;color:#c9baff}
+#detail71 details p{font-size:14px;line-height:1.4}
+#forge71 header,#detail71 header{justify-content:flex-start}#forge71 header>div{flex:1;text-align:right}
 </style>
 <main><header><h1><span>♫</span>Pitch <em>Perfect</em></h1><small id="tag">Ear training</small><button id="gear" aria-label="Settings"><svg width="23" height="23" viewBox="0 0 24 24" stroke="#c4baff" stroke-width="2" stroke-linecap="round" fill="#10111b"><path d="M3 7H21M3 17H21"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
 <p id="alert" role="alert"></p><nav id="dock" aria-label="Main navigation"><button>Games</button><button>Daily</button><button>Stats</button><button>Learn</button><button>Save</button><button>Home</button></nav><div id="page"></div>
@@ -6227,7 +6257,64 @@ function hallHead68(x,n){
  return '<svg class="kitty" viewBox="0 0 120 120"><path d="M9 108L17 36L60 3L103 36L111 108L60 99Z" fill="#100b20" stroke="'+(m===28?'#dc71ff':'#ff3d59')+'" stroke-width="6"/><path fill="#f3ebff" d="M24 61Q60 -4 96 61L85 87L75 87V103H45V87H35Z"/><path fill="#1d0a22" d="M32 61L56 71Q35 92 32 61M88 61L64 71Q85 92 88 61M60 77L55 86H65Z"/>'+(m===28?'<path fill="#d399ff" d="M26 31L21 5L53 19L60 0L67 19L99 5L94 31Z"/>':'')+'</svg>'
 }
 const halls68=['Hunter Hall','Contracts','Reforge','Soul archive','Nightmare','Ear mastery','Sudden Death','Transcendence','Rare Void','Trophy room'];
+function forge71(selected){
+ const x=hunter(),h=book68(x),locks=new Map(),types=['Sword','Outfit','Charm'];
+ const inventory=type=>x.owned.filter(i=>goods[i][0]===type).sort((a,b)=>Number(x.wear.includes(b))-Number(x.wear.includes(a))||a-b);
+ let type=x.owned.includes(selected)&&forgeable68(selected)?goods[selected][0]:types.find(t=>inventory(t).length)||types[0];
+ const art=i=>'<span class="displayCase">'+(goods[i][0]==='Sword'?masterArt(i):goods[i][0]==='Charm'?charm(i):outfit(i))+'</span>';
+ const wallet=()=>crystal+' '+x.wallet.toLocaleString('en-US')+' gems';
+ const status=i=>x.wear.includes(i)?'✓ Equipped':'Stored';
+ const tone=i=>['#ff94af','#ffdb83','#eeacff','#8ef3bf','#90dbff'][i];
+ const traits=a=>a.map(n=>'<span style="color:'+tone(n)+'">'+mods68[n][0]+'</span>').join(' ');
+ renderLearn(lessonBar('Reforge')+'<section id="forge71"><header>'+emblem68(1)+'<div><h2>Reforge</h2><strong id="wallet71"></strong></div></header><div id="tabs71" role="group" aria-label="Gear category">'+types.map(t=>'<button data-type="'+t+'">'+t+'s <small>'+inventory(t).length+'</small></button>').join('')+'</div><p class="sub" id="guide71"></p><div class="goods" id="cards71"></div><button id="browse71" class="ghost"></button></section>');
+ $('prev').onclick=()=>hall68();$('tag').textContent='Hunter Camp';
+ const cards=$('cards71');
+ function face(i){
+  const a=h.forge[i];
+  return '<small class="state71">'+status(i)+'</small>'+art(i)+'<span>'+goods[i][1]+'</span><span class="traits71">'+(a?traits(a):'<span>Forge · 500 gems</span>')+'</span>'
+ }
+ function draw(){
+  const ids=inventory(type);
+  $('wallet71').innerHTML=wallet();
+  $('tabs71').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));
+  $('guide71').textContent=ids.length?'Tap gear to forge or reroll traits. Only equipped gear adds bonuses.':'No '+type.toLowerCase()+'s yet. Pick one up in the shop.';
+  cards.innerHTML=ids.map(i=>'<button data-gear="'+i+'" class="'+(darkStock(i)?'vaultDark ':'')+(powerLabel(i)?'blessed':gift(i)?'gifted':goods[i][2]>=150?'mythic':'')+'" data-equipped="'+x.wear.includes(i)+'">'+face(i)+'</button>').join('');
+  cards.querySelectorAll('button').forEach(b=>b.onclick=()=>inspect(+b.dataset.gear,b));
+  $('browse71').textContent='Shop for '+type.toLowerCase()+'s →';
+ }
+ $('tabs71').querySelectorAll('button').forEach(b=>b.onclick=()=>{type=b.dataset.type;draw()});
+ $('browse71').onclick=()=>{shop(type);$('prev').onclick=()=>forge71(type)};
+ if(types.includes(selected))type=selected;
+ draw();
+ function inspect(i,card){
+  const keep=locks.get(i)||new Set();locks.set(i,keep);
+  openSheet('Reforge · '+goods[i][0],'<section id="detail71"><header>'+art(i)+'<div><h2>'+goods[i][1]+'</h2><small>'+status(i)+'</small>'+powerLabel(i)+'</div></header><div id="roll71"></div><details><summary>All five traits</summary>'+mods68.map(([s,d],n)=>'<p><strong style="color:'+tone(n)+'">'+s+'</strong> · '+d+'</p>').join('')+'</details></section>');
+  function render(message=''){
+   const a=h.forge[i]||[],cost=[500,1500,4000][keep.size],can=x.wallet>=cost,root=$('roll71');
+   root.innerHTML='<p class="sub">'+(a.length?'Lock up to two traits. Rerolling replaces the unlocked traits immediately.':'Forge three different traits. You can lock favorites before rerolling.')+' Bonuses are off in Sudden Death.</p>'+
+    a.map((n,j)=>'<button class="trait71" data-trait="'+j+'" aria-pressed="'+keep.has(j)+'" '+(!keep.has(j)&&keep.size===2?'disabled':'')+'><span><strong style="color:'+tone(n)+'">'+mods68[n][0]+'</strong><small>'+mods68[n][1]+'</small></span><b>'+(keep.has(j)?'◆ Locked':'◇ Lock')+'</b></button>').join('')+
+    '<div class="balance71">'+wallet()+'</div><button class="main" id="strike71" '+(can?'':'disabled')+'>'+(a.length?'Reroll':'Forge')+' · '+cost.toLocaleString('en-US')+' gems</button><small role="status">'+(message||(can?'':'Need '+coins(cost-x.wallet)+' more gems'))+'</small>';
+   root.querySelectorAll('[data-trait]').forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.trait;
+    if(keep.has(j))keep.delete(j);else if(keep.size<2)keep.add(j);
+    render()
+   });
+   $('strike71').onclick=e=>{
+    if(!e.currentTarget.isConnected||x.wallet<cost)return;
+    const pool=mix(mods68.map((_,n)=>n).filter(n=>![...keep].some(j=>a[j]===n)));
+    const old=x.wallet;
+    x.wallet=coins(x.wallet-cost);h.forge[i]=[0,1,2].map(j=>keep.has(j)?a[j]:pool.pop());save();
+    if(!saved){x.wallet=old;if(a.length)h.forge[i]=a;else delete h.forge[i];render('Save failed. Your gems and gear are unchanged.');return}
+    $('wallet71').innerHTML=wallet();card.innerHTML=face(i);
+    render(a.length?'Traits rerolled ✓':'Three traits forged ✓');
+    if(!reduce())root.querySelectorAll('[aria-pressed=false]').forEach((b,n)=>b.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:220,delay:n*60}))
+   }
+  }
+  render()
+ }
+}
 function hall68(tab=0,sub=0,locks=[],msg=''){
+ if(tab===2)return forge71(sub);
  const x=hunter(),v=campaign(x),h=book68(x),b=buffs68(x),act=[],at=window.scrollY;
  const btn=(s,fn,off=false,cl='')=>'<button class="'+cl+'" data-h68="'+(act.push(fn)-1)+'" '+(off?'disabled':'')+'>'+s+'</button>';
  const box=(s,p='',tail='')=>'<article><strong>'+s+'</strong>'+(p?'<p>'+p+'</p>':'')+tail+'</article>';
@@ -6252,15 +6339,6 @@ function hall68(tab=0,sub=0,locks=[],msg=''){
  return box(name,g+' gems'+(f?' · '+f+' berries':'')+(egg?' · 1 egg':''),progress(n,t)+(n<t?'':btn('Claim reward',()=>{x.wallet=coins(x.wallet+g);v.foods+=f;if(egg)h.eggs++;h.done++;h.jobs.splice(k,1);reload('Collected '+g+' gems'+(f?' and '+f+' berries':'')+(egg?' · Free egg in Hatchery':''))})))
  }).join('')+btn(h.jobs.length?'Replace board':'Draw three contracts',()=>{if(!h.jobs.length)return offer();openSheet('Replace contracts?','<p>All three slots refresh. Unclaimed rewards and progress will be lost.</p><button class="main" id="replace68">Replace</button>');$('replace68').onclick=()=>{closeSheet();offer()}})
  }
- if(tab===2){
- const ids=x.owned.filter(forgeable68);
- if(!ids.length)html=box('Your forge is ready','Buy a sword, outfit or charm to roll its first three traits.');
- else{
- const id=ids.includes(sub)?sub:ids[0],a=h.forge[id]||[],cost=[500,1500,4000][locks.length];
- html='<label>Owned gear<select id="gear68">'+ids.map(i=>'<option value="'+i+'" '+(id===i?'selected':'')+'>'+goods[i][1]+'</option>').join('')+'</select></label>'+box(x.wear.includes(id)?'Equipped':'Stored','Only equipped gear adds traits. Lock up to two before rolling. Unlocked traits are replaced immediately. Sudden Death ignores traits.');
- html+=a.map((n,j)=>box(mods68[n][0],mods68[n][1],btn(locks.includes(j)?'◆ Locked · tap to unlock':'◇ Lock',()=>hall68(tab,id,locks.includes(j)?locks.filter(i=>i!==j):locks.concat(j)),locks.length===2&&!locks.includes(j)))).join('');
- html+=btn((a.length?'Reroll':'Forge')+' · '+cost+' gems',()=>{if(x.wallet<cost)return;const pool=mix([0,1,2,3,4].filter(n=>!locks.some(j=>a[j]===n)));x.wallet=coins(x.wallet-cost);h.forge[id]=[0,1,2].map(j=>locks.includes(j)?a[j]:pool.pop());save();hall68(2,id,locks,'Gear reforged')},x.wallet<cost)+box('Possible traits',mods68.map(m=>m.join(' · ')).join('<br>'))
- }}
  if(tab===3){
  html=box('Soul bonus · +'+b.souls+'% / 150%',b.souls===cap69?'MAX · Auto-sell active. Each new soul earns 5 gems.':'At +150%, every new soul automatically sells for 5 gems. Sold souls still count toward cosmetics.',bar(b.souls,cap69))+box('✧ '+h.prism+' iridescent souls','30% drop chance. Bosses and shinies always drop a soul. Shinies also leave an iridescent keepsake. Each family grants +1% gems at 10 souls, upgraded to +3% at 50, then +1% every 50 more. Earn a crest at 100, a title at 500 and a transformation at 1,000.');
  if(h.prism>=10)html+=equip('frame',26,'iridescent crest');else html+=box('Iridescent crest','',progress(h.prism,10));html+=family68.map((name,i)=>{
@@ -6306,7 +6384,7 @@ function hall68(tab=0,sub=0,locks=[],msg=''){
  renderLearn(lessonBar(halls68[tab])+'<section class="room68">'+row('♦ '+x.wallet+' gems','☾ '+h.ash+' ash')+(msg?'<p role="status" class="mint">'+msg+'</p>':'')+html+'</section>');
  $('prev').onclick=tab?()=>hall68():lodge;$('tag').textContent='Hunter Camp';
  page.querySelectorAll('[data-h68]').forEach(el=>el.onclick=act[+el.dataset.h68]);
- if($('gear68'))$('gear68').onchange=e=>hall68(2,+e.target.value)
+ 
 }
 function styles68(x){
  const h=book68(x),a=h.look;
