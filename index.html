@@ -1706,6 +1706,9 @@ html.negative50 .huntStage > :is(.swipe,.contactV,.castV){filter:drop-shadow(0 0
 }
 html.negative50 .black41.contact52 .bolt41{opacity:1}
 html.negative50 .huntStage:has(.contact52){filter:none!important}
+@container (min-aspect-ratio: 19/10){
+ .huntStage #foeName{--wide60:1;right:23%;max-width:45%;line-height:1.1;vertical-align:top}
+}
 .word41{font:1000 italic 31px/1 var(--round);fill:#ff303b;stroke:#0b0010;stroke-width:7;paint-order:stroke;letter-spacing:-1px;filter:drop-shadow(3px 4px #ff123b);animation:cry41 1.2s cubic-bezier(.37,0,.63,1) .12s both}
 
 @keyframes cry41{0%{opacity:0;transform:translateY(0)}20%,45%{opacity:1;transform:translateY(0)}100%{transform:translateY(-1px);opacity:0}}
@@ -2025,14 +2028,14 @@ function mixOut(ctx){
   level.gain.value=2.6;
   cap.threshold.value=-21;cap.knee.value=13;cap.ratio.value=3.2;
   cap.attack.value=.007;cap.release.value=.17;
-  fader.gain.value=volume*.68;guard.curve=ceiling46;
+  fader.gain.value=volume;guard.curve=ceiling46;
   level.connect(cap);cap.connect(fader);fader.connect(guard);guard.connect(ctx.destination);
   chain={level,cap,fader,guard,volume};mixers41.set(ctx,chain)
  }else if(chain.volume!==volume){
   chain.volume=volume;
   const gain=chain.fader.gain,now=ctx.currentTime;
   gain.cancelScheduledValues(now);gain.setValueAtTime(gain.value,now);
-  gain.linearRampToValueAtTime(volume*.68,now+.025)
+  gain.linearRampToValueAtTime(volume,now+.025)
  }
  return chain.level
 }
@@ -2080,12 +2083,11 @@ const instruments=['Soft piano','Felt mallets','Wood flute','Nylon guitar'];
 const noiseBank=new WeakMap();
 function voice(ctx,out,m,t,d,level,patch=db.patch||0,vol=db.vol??40){
  if(!vol||!level||d<=0)return;
- const f=hz(m),peak=level*vol/100*Math.min(1,340/f)**.85,flute=patch===2;
- const sum=ctx.createGain(),low=ctx.createBiquadFilter();
- low.type='lowpass';low.Q.value=-3;
- low.frequency.setValueAtTime([2700,1830,1200,2630][patch],t);
- low.frequency.exponentialRampToValueAtTime(Math.max(f*1.2,[1100,800,1100,1020][patch]),t+Math.min(d,.28));
- sum.connect(low);low.connect(out);
+ // B5 is MIDI 83. Attenuate the high voice before it reaches a shared chord bus.
+ const f=hz(m),edge=Math.min(1,Math.max(0,(m-76)/7));
+ const trim=10**(-((patch===2?6.5:5.65)*edge**2+Math.min(3.2,Math.max(0,m-83)*2.3))/20);
+ const peak=level*vol/100*Math.min(1,340/f)**.85*trim,flute=patch===2;
+ const sum=out;
  const bands=[
  [[1, .87,1.18],[1.0018,.14,.86],[2.001,.35,.47],[3.005,.16,.28],[4.011,.095,.15],[5.02,.045,.095]],
  [[1,.97,.37],[2.76,.095,.09],[3.98,.21,.12],[5.41,.055,.05]],
@@ -2094,8 +2096,8 @@ function voice(ctx,out,m,t,d,level,patch=db.patch||0,vol=db.vol??40){
  ][patch];
  const a=Math.min(d*.21,[.008,.005,.078,.004][patch]),release=Math.min(d*.26,[.135,.08,.105,.09][patch]),hold=d-release;
  for(const [ratio,gain,tau] of bands){
-  if(f*ratio>(patch===0||patch===3?2930:2450)&&ratio>1)continue;
-  const o=ctx.createOscillator(),g=ctx.createGain(),v=peak*gain*Math.min(1,840/(ratio*f)),amp=g.gain;
+  if(f*ratio>5000&&ratio>1)continue;
+  const o=ctx.createOscillator(),g=ctx.createGain(),v=peak*gain*Math.min(1,hz(83)/(ratio*f))**1.65,amp=g.gain;
   o.frequency.value=f*ratio;
   amp.setValueAtTime(0,t);amp.linearRampToValueAtTime(v,t+a);
   const knee=Math.min(hold*.66,a+.055);
@@ -3525,17 +3527,17 @@ function huntSound(ctx,out,preview=true){
  const t=ctx.currentTime+(page.querySelector('.huntStage')&&!modal.open&&!reduce()?.084:.012);
  let cents=random(101)-50;if(Math.abs(cents-lastCents)<8)cents=cents>=0?cents-19:cents+19;
  lastCents=cents;const ratio=2**(cents/1200),tone=ctx.createBiquadFilter();
- tone.type='lowpass';tone.frequency.value=1020;tone.Q.value=-4;tone.connect(out);
+ tone.type='highshelf';tone.frequency.value=1650;tone.gain.value=-8;tone.connect(out);
  if(swishClip){
   const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=swishClip;src.playbackRate.value=.94*ratio;g.gain.value=.16;src.connect(g);g.connect(tone);src.start(t)
  }
  for(const [high,low,delay,dur,v] of [[320,110,0,.16,.031],[148,52,.105,.29,.074],[223,93,.116,.22,.023]]){
   const start=t+delay,o=ctx.createOscillator(),amp=ctx.createGain();
   o.type='sine';o.frequency.setValueAtTime(high*ratio,start);o.frequency.exponentialRampToValueAtTime(low*ratio,start+dur);
-  amp.gain.setValueAtTime(0,start);amp.gain.linearRampToValueAtTime(v,start+.018);amp.gain.exponentialRampToValueAtTime(.0001,start+dur);o.connect(amp);amp.connect(tone);o.start(start);o.stop(start+dur+.01)
+  amp.gain.setValueAtTime(0,start);amp.gain.linearRampToValueAtTime(v,start+.018);amp.gain.exponentialRampToValueAtTime(.0001,start+dur);o.connect(amp);amp.connect(out);o.start(start);o.stop(start+dur+.01)
  }
  if(preview)paintSound(ctx,out).thud(t+.108,true);
- if(preview)[55,62,67].forEach((n,j)=>voice(ctx,tone,n,t+.49+j*.085,.31,.042,1,100))
+ if(preview)[55,62,67].forEach((n,j)=>voice(ctx,out,n,t+.49+j*.085,.31,.042,1,100))
 }
 
 function strike(stage,ok,score,best,crit=false){
@@ -3663,12 +3665,17 @@ const foeVoices=[
  [150,1.68,.64],[84,.74,.48],[281,.8,1.28,.53],[290,1.39,1.62],[116,1.53,.67,.41]
 ];
 function paintSound(ctx,out){
- const warm=ctx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=1250;warm.Q.value=-4;warm.connect(out);let target=warm;
+ let target=out,zap;
  function arc(t,f,to,d,level,shape='sine',rise=.009){
   const osc=ctx.createOscillator(),g=ctx.createGain();osc.type=shape;
   osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(to,t+d*.82);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+rise);g.gain.exponentialRampToValueAtTime(.00008,t+d);
-  osc.connect(g);g.connect(target);osc.start(t);osc.stop(t+d+.01)
+  osc.connect(g);
+  if(shape==='sawtooth'){
+   if(!zap){zap=ctx.createBiquadFilter();zap.type='highshelf';zap.frequency.value=1500;zap.gain.value=-10;zap.connect(out)}
+   g.connect(zap)
+  }else g.connect(target);
+  osc.start(t);osc.stop(t+d+.01)
  }
  function air(t,from,to,d,level){
   const src=ctx.createBufferSource(),noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*d),ctx.sampleRate),data=noise.getChannelData(0);
@@ -3713,9 +3720,9 @@ function paintSound(ctx,out){
  }
  function creature(fn,args){
    const v=mixValue('critter');if(!v)return;
-   const destination=warm;const local=ctx.createGain();local.gain.value=v/85;
+   const destination=target;const local=ctx.createGain();local.gain.value=v/85;
    const clarity=ctx.createBiquadFilter();clarity.type='peaking';
-   clarity.frequency.value=930;clarity.Q.value=.84;clarity.gain.value=2.8;
+   clarity.frequency.value=680;clarity.Q.value=1;clarity.gain.value=1.6;
    local.connect(clarity);clarity.connect(destination);
    target=local;
    try{fn(...args)}finally{target=destination}
@@ -3916,9 +3923,15 @@ function negative50(layer,delay){
 }
 function flash41(stage,mult){
  if(reduce())return;
- // Lock the lettering to the foe's center before recoil or the death animation.
+ // Fit the caption between the nameplate and the monster before recoil.
  const arena=stage.getBoundingClientRect(),foe=stage.querySelector('.foe')?.getBoundingClientRect();
- const cy=foe?.height&&arena.height?200*(foe.top+foe.height/2-arena.top)/arena.height:112;
+ const nameBottom=stage.querySelector('#foeName')?.getBoundingClientRect().bottom;
+ const unit=200/(arena.height||200);
+ const wide=!!stage.querySelector("#foeName")&&getComputedStyle(stage.querySelector("#foeName")).getPropertyValue("--wide60").trim()==="1";
+ const top=wide?4:nameBottom?(nameBottom-arena.top+4)*unit:26;
+ const head=foe?.height?(foe.top-arena.top)*unit:70;
+ const scale=Math.min(1,Math.max(.68,(head-top-3)/43));
+ const cy=Math.max(top+20*scale,head-23*scale);
  const id='arc41'+(++artSeq41);
  const rays=Array.from({length:11},(_,i)=>{
   const a=i*.571+Math.random()*.32;
@@ -3929,7 +3942,7 @@ function flash41(stage,mult){
   }
   return '<path d="'+path+'" stroke="#ff172d" stroke-width="9"/><path d="'+path+'" stroke="#06000c" stroke-width="5"/>'
  }).join('');
- const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" transform="translate(272 112)" fill="none"><g stroke-linejoin="bevel">'+rays+'</g>'+ink52()+'</g>'+focus54()+'<path id="'+id+'" d="M175.5 '+(cy+39.5)+'q83 -59 204 -19" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1550);
+ const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" transform="translate(272 112)" fill="none"><g stroke-linejoin="bevel">'+rays+'</g>'+ink52()+'</g>'+focus54()+'<g transform="translate(276 '+cy+') scale('+(wide?.72:.82+.18*scale)+' '+scale+') translate(-276 0)"><path id="'+id+'" d="M175.5 39.5q83 -59 204 -19" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></g></svg>',1550);
  negative50(layer,193/(+stage.dataset.speed||1));
  const strength=shake54();if(!strength||!stage.animate)return;
  const force=Math.max(11,Math.min(18,stage.clientWidth*.042)),side=Math.random()<.5?-1:1;
