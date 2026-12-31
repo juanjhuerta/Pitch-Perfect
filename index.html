@@ -1994,16 +1994,29 @@ const garden=(()=>{
  return {sync,focus,free,unlock,press,duckForNote,flagStall:()=>{failedClock=true}}
 })();
 const mixers41=new WeakMap();
+// One shared compressor. The master fader follows it so turning down
+// the volume never drives the compressor harder or changes the balance.
+const ceiling46=Float32Array.from({length:4097},(_,i)=>{
+ const x=(i/2048-1)*2,a=Math.abs(x);
+ return a<=.70?x:Math.sign(x)*(.70+.26*Math.tanh((a-.70)/.26))
+});
 function mixOut(ctx){
  let chain=mixers41.get(ctx);
+ const volume=mixValue('master')/100;
  if(!chain){
-  const level=ctx.createGain(),cap=ctx.createDynamicsCompressor();
-  cap.threshold.value=-10;cap.knee.value=9;cap.ratio.value=10;cap.attack.value=.004;cap.release.value=.19;
-  level.connect(cap);cap.connect(ctx.destination);
-  chain={level,cap};mixers41.set(ctx,chain);level.gain.value=mixValue('master')*.018
+  const level=ctx.createGain(),cap=ctx.createDynamicsCompressor(),fader=ctx.createGain(),guard=ctx.createWaveShaper();
+  level.gain.value=2.6;
+  cap.threshold.value=-21;cap.knee.value=13;cap.ratio.value=3.2;
+  cap.attack.value=.007;cap.release.value=.17;
+  fader.gain.value=volume*.68;guard.curve=ceiling46;
+  level.connect(cap);cap.connect(fader);fader.connect(guard);guard.connect(ctx.destination);
+  chain={level,cap,fader,guard,volume};mixers41.set(ctx,chain)
+ }else if(chain.volume!==volume){
+  chain.volume=volume;
+  const gain=chain.fader.gain,now=ctx.currentTime;
+  gain.cancelScheduledValues(now);gain.setValueAtTime(gain.value,now);
+  gain.linearRampToValueAtTime(volume*.68,now+.025)
  }
- const gain=chain.level.gain;
- gain.setTargetAtTime(mixValue('master')*.018,ctx.currentTime,.018);
  return chain.level
 }
 const channels=['master','music','tapSound','fx','critter'];
@@ -2039,8 +2052,8 @@ function voice(ctx,out,m,t,d,level,patch=db.patch||0,vol=db.vol??40){
  const f=hz(m),peak=level*vol/100*Math.min(1,340/f)**.85,flute=patch===2;
  const sum=ctx.createGain(),low=ctx.createBiquadFilter();
  low.type='lowpass';low.Q.value=-3;
- low.frequency.setValueAtTime([2170,1570,1200,2040][patch],t);
- low.frequency.exponentialRampToValueAtTime(Math.max(f*1.2,[910,710,1100,820][patch]),t+Math.min(d,.28));
+ low.frequency.setValueAtTime([2700,1830,1200,2630][patch],t);
+ low.frequency.exponentialRampToValueAtTime(Math.max(f*1.2,[1100,800,1100,1020][patch]),t+Math.min(d,.28));
  sum.connect(low);low.connect(out);
  const bands=[
  [[1, .87,1.18],[1.0018,.14,.86],[2.001,.35,.47],[3.005,.16,.28],[4.011,.095,.15],[5.02,.045,.095]],
@@ -2050,7 +2063,7 @@ function voice(ctx,out,m,t,d,level,patch=db.patch||0,vol=db.vol??40){
  ][patch];
  const a=Math.min(d*.21,[.008,.005,.078,.004][patch]),release=Math.min(d*.26,[.135,.08,.105,.09][patch]),hold=d-release;
  for(const [ratio,gain,tau] of bands){
-  if(f*ratio>2450&&ratio>1)continue;
+  if(f*ratio>(patch===0||patch===3?2930:2450)&&ratio>1)continue;
   const o=ctx.createOscillator(),g=ctx.createGain(),v=peak*gain*Math.min(1,840/(ratio*f)),amp=g.gain;
   o.frequency.value=f*ratio;
   amp.setValueAtTime(0,t);amp.linearRampToValueAtTime(v,t+a);
@@ -3666,7 +3679,10 @@ function paintSound(ctx,out){
  }
  function creature(fn,args){
    const v=mixValue('critter');if(!v)return;
-   const destination=warm;const local=ctx.createGain();local.gain.value=v/85;local.connect(destination);
+   const destination=warm;const local=ctx.createGain();local.gain.value=v/85;
+   const clarity=ctx.createBiquadFilter();clarity.type='peaking';
+   clarity.frequency.value=930;clarity.Q.value=.84;clarity.gain.value=2.8;
+   local.connect(clarity);clarity.connect(destination);
    target=local;
    try{fn(...args)}finally{target=destination}
   }
