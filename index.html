@@ -1680,17 +1680,19 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
  #page .compact40 .traveler{width:47px;height:59px}
 }
 #page .huntStage:has(.black41){z-index:120;position:relative}
-.shade41{position:fixed;inset:0;z-index:110;pointer-events:none;background:#020005;animation:cut41 .45s .13s both}
+.shade41{position:fixed;inset:0;z-index:110;pointer-events:none;background:#020005;animation:dim43 .37s .13s both}
 .huntStage .black41{inset:0;z-index:26;overflow:hidden}
-.huntStage .black41:before{content:"";position:absolute;inset:0;animation:cut41 .36s .14s both;background:radial-gradient(ellipse at 69% 52%,#f91b38,#380612 26%,#000 72%)}
+.huntStage .black41:before{content:"";position:absolute;inset:0;animation:dim43 .37s .13s both;background:radial-gradient(ellipse at 69% 52%,#f91b38,#380612 26%,#000 72%)}
 .huntStage .black41 svg{width:100%;height:100%;max-width:none}
 .bolt41{opacity:0;animation:cut41 .4s .13s both;filter:drop-shadow(0 0 3px #ff1434)}
 .word41{font:1000 italic 31px/1 var(--round);fill:white;stroke:#0b0010;stroke-width:7;paint-order:stroke;letter-spacing:-1px;filter:drop-shadow(3px 4px #ff123b);animation:cry41 .88s .14s both}
+@keyframes dim43{0%,100%{opacity:0}10%,36%{opacity:.8}}
 @keyframes cut41{0%,100%{opacity:0}10%,46%{opacity:1}}
 @keyframes cry41{0%{transform:translateY(30px);opacity:0}19%,64%{opacity:1}25%{transform:translateY(0)}100%{transform:translateY(-21px);opacity:0}}
 body #pop{top:39%;max-width:91vw;text-align:center}
 body:has(.black41) #pop{top:49%;animation-delay:.65s;animation-fill-mode:both}
 body dialog #pop{top:33%}
+body #pop.roast{top:25%;translate:0 -50%}
 #reward41{margin:auto;max-height:78dvh;width:min(91vw,370px);border:2px solid #ffdc88;text-align:center;color:#fdf6ff;padding:18px;border-radius:28px;background:radial-gradient(ellipse at 50% -10%,#713876,#241939 54%);box-shadow:0 0 42px #fc7dfe40}
 #reward41::backdrop{background:#08051caa}
 #reward41 section{border-radius:19px;background:#15102fa6;padding:10px;margin:6px 0}
@@ -3681,7 +3683,7 @@ function battleMix(ctx,out,ok,details){
  const {n,boss,source,slain,assist,blocked}=details;
  const fx=paintSound(ctx,out),t=ctx.currentTime+.012,pet=details.pet??hunter().pet;
  const hit=t+(reduce()?.054:ok?.181/(+page.querySelector('.huntStage')?.dataset.speed||1):.316);
- if(details.critical)electric41(fx,hit);
+ if(ok&&source==='hunter'&&details.critical)electric41(fx,hit);
  if(details.stunned){fx.arc(t,525,286,.26,.066);return}
  if(ok){
   if(source==='pet')fx.pet(pet,t,true);
@@ -3779,18 +3781,35 @@ function accelerate41(stage){
  const v=+stage.dataset.speed;
  if(reduce()||!(v>1)||!stage.getAnimations)return;
  requestAnimationFrame(()=>{if(stage.isConnected)for(const a of stage.getAnimations({subtree:true})){
- const time=a.effect?.getTiming();if(time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
+ const time=a.effect?.getTiming();if(a.id!=="impact44"&&time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
  }})
 }
 function electric41(fx,t){
- fx.arc(t,151,42,.28,.14,'triangle');
- for(let i=0;i<7;i++){
-  const s=t+i*.018+Math.random()*.009;
-  fx.air(s,460+Math.random()*750,210,.06,.23);fx.arc(s,227+Math.random()*330,89,.047,.047,'sawtooth')
+ // Low pressure hit, with a second octave for small phone speakers.
+ const pitch=.95+Math.random()*.1;
+ fx.arc(t,147*pitch,47*pitch,.46,.17,'triangle',.006);
+ fx.arc(t+.012,84*pitch,39*pitch,.79,.16,'sine',.024);
+ fx.arc(t+.018,192*pitch,106*pitch,.49,.081,'triangle',.018);
+ fx.air(t-.035,310,83,.24,.46);
+ // Two overlapping rolls of thunder with a soft tail.
+ fx.air(t+.018,165,61,.52,.55);
+ fx.air(t+.19,136,54,.59,.32);
+ fx.arc(t+.145,75*pitch,42*pitch,.57,.07,'sine',.034);
+ fx.arc(t+.247,143*pitch,82*pitch,.48,.039,'triangle',.035);
+ // Short clusters of arcs run through the existing warm low-pass filter.
+ for(const [start,count,strength] of [[0,4,1],[.092,3,.83],[.235,2,.62]]){
+  const at=t+start+Math.random()*.009;
+  fx.arc(at,880*pitch,167,.088,.051*strength,'sawtooth',.003);
+  for(let i=0;i<count;i++){
+   const s=at+i*.016+Math.random()*.006;
+   fx.air(s,680+Math.random()*480,235,.047,.31*strength);
+   fx.arc(s,286+Math.random()*370,105,.042,.057*strength,'sawtooth',.002)
+  }
  }
  fx.arc(t+.13,798,784,.48,.08);fx.arc(t+.145,1181,1175,.36,.028)
 }
 function flash41(stage,mult){
+ if(reduce())return;
  const id='arc41'+(++artSeq41);
  const rays=Array.from({length:11},(_,i)=>{
   const a=i*.571+Math.random()*.32;
@@ -3801,9 +3820,28 @@ function flash41(stage,mult){
   }
   return '<path d="'+path+'" stroke="#ff172d" stroke-width="9"/><path d="'+path+'" stroke="#06000c" stroke-width="5"/>'
  }).join('');
- const shade=document.createElement('div');shade.className='shade41';document.body.append(shade);setTimeout(()=>shade.remove(),620);
+ const shade=document.createElement('div');shade.className='shade41';document.body.append(shade);setTimeout(()=>shade.remove(),500);
  const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" fill="none">'+rays+'</g><path id="'+id+'" d="M175 67Q258 8 379 48" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1090);
- stage.animate([{transform:'none'},{transform:'translate(-4px,2px) scale(1.02)',filter:'blur(1.4px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,1px)'},{transform:'none'}],{delay:146,duration:206});
+ if(reduce()||!stage.animate)return;
+ const force=Math.max(11,Math.min(18,stage.clientWidth*.042)),side=Math.random()<.5?-1:1;
+ const delay=132/(+stage.dataset.speed||1);
+ // Sharp contact, recoil, then a smaller kick as the blackout clears.
+ const beats=[
+  [0,0,0,0,1,0],[.055,-1,.48,-1.8,1.085,3.8],[.13,-.86,.36,-1.4,1.08,3],
+  [.22,.91,-.53,1.5,1.064,.35],[.31,-.67,.28,-1.2,1.056,1.9],
+  [.41,.48,.21,.85,1.04,0],[.51,-.35,-.22,-.5,1.025,.35],
+  [.62,.54,-.12,.65,1.034,2.25],[.73,-.35,.16,-.45,1.02,0],
+  [.82,.22,-.1,.24,1.01,.25],[.92,-.09,.055,-.11,1.005,0],[1,0,0,0,1,0]
+ ];
+ for(const el of stage.parentElement.children){
+  if(el.hidden||!el.getClientRects().length)continue;
+  const arena=el===stage,k=arena?1:.57;
+  const frames=beats.map(([offset,x,y,tilt,zoom,blur])=>({
+   offset,transform:'translate3d('+x*force*side*k+'px,'+y*force*k+'px,0) rotate('+tilt*side*k+'deg) scale('+(arena?zoom:1)+')',
+   ...(arena?{filter:'blur('+blur+'px)'}:{})
+  }));
+  el.animate(frames,{id:'impact44',duration:470,delay,easing:'linear'})
+ }
 }
 const milestones=[1,25,50,75,100];
 const lifebonus=id=>id>=53&&id<=57?goods[id][5]:[1,2,3,5][id-26]||0;
