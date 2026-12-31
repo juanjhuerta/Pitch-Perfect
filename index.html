@@ -3912,6 +3912,9 @@ function negative50(layer,delay){
 }
 function flash41(stage,mult){
  if(reduce())return;
+ // Lock the lettering to the foe's center before recoil or the death animation.
+ const arena=stage.getBoundingClientRect(),foe=stage.querySelector('.foe')?.getBoundingClientRect();
+ const cy=foe?.height&&arena.height?200*(foe.top+foe.height/2-arena.top)/arena.height:112;
  const id='arc41'+(++artSeq41);
  const rays=Array.from({length:11},(_,i)=>{
   const a=i*.571+Math.random()*.32;
@@ -3922,7 +3925,7 @@ function flash41(stage,mult){
   }
   return '<path d="'+path+'" stroke="#ff172d" stroke-width="9"/><path d="'+path+'" stroke="#06000c" stroke-width="5"/>'
  }).join('');
- const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" transform="translate(272 112)" fill="none"><g stroke-linejoin="bevel">'+rays+'</g>'+ink52()+'</g>'+focus54()+'<path id="'+id+'" d="M175 67Q258 8 379 48" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1550);
+ const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" transform="translate(272 112)" fill="none"><g stroke-linejoin="bevel">'+rays+'</g>'+ink52()+'</g>'+focus54()+'<path id="'+id+'" d="M175.5 '+(cy+39.5)+'q83 -59 204 -19" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1550);
  negative50(layer,193/(+stage.dataset.speed||1));
  const strength=shake54();if(!strength||!stage.animate)return;
  const force=Math.max(11,Math.min(18,stage.clientWidth*.042)),side=Math.random()<.5?-1:1;
