@@ -965,6 +965,10 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 #incubator.tier3 i{animation:petDust 2.4s var(--delay) infinite both;text-shadow:0 0 6px orange;--reach:138px}
 #incubator.tier3 .familiar{filter:drop-shadow(0 0 10px #fff2b8) drop-shadow(0 4px 16px #9a49ff)}
 @keyframes petOrbit{to{transform:rotate(360deg)}}
+.eggBox #hatch{position:relative;z-index:2;margin:8px 0 14px}
+.eggBox #reveal{position:relative;overflow-anchor:none}
+.eggBox #choosePet{margin-bottom:0}
+@media(max-height:600px){.eggBox #incubator{height:clamp(108px,25dvh,150px)}}
 #reveal h2,.petInfo h2{margin:4px 0 6px;font-size:26px}
 .petInfo{text-align:center}.petInfo small{letter-spacing:2px;text-transform:uppercase;font:14px var(--round);color:var(--shine)}
 .petInfo strong{color:var(--shine)}.petInfo p,#reveal p{margin:6px 0 11px;font-size:15px;line-height:1.4}
@@ -1453,8 +1457,8 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .lodge #store:before{background:linear-gradient(90deg,#2d1039ef,#5a154ead 37%,transparent 64%,transparent 88%,#1e0e2ba6)}
 .lodge #store small{color:#ffd4df;font-size:clamp(11px,3vw,14px);margin-top:5px;max-width:49%}
 .lodge #store .vista32{object-fit:cover}
-.eggBox>.vista32{height:72%}
-.eggBox:before{background:linear-gradient(#0e1221c9,transparent 24%,transparent 45%,#191833 72%)}
+.eggBox{--nestHeight:clamp(175px,26dvh,244px)}.eggBox>.vista32{height:calc(var(--nestHeight) + 84px)}
+.eggBox:before{background:linear-gradient(#0e1221c9,transparent 84px,transparent var(--nestHeight),#191833 calc(var(--nestHeight) + 84px))}
 .eggBox>.flex{position:relative;text-shadow:0 2px 4px #101023}
 .eggBox #incubator:after{width:46%;bottom:3%}
 #gearPreview .campHero{border-color:#d7729c;text-shadow:0 2px 5px #221129}
@@ -1476,7 +1480,7 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .lodge #store .vista32{left:69%;translate:-65% 0}
 .inn32 .vista32{left:77%;translate:-74% 0}
 .eggBox:before{background:linear-gradient(#0e1221c9,transparent 24%,transparent 45%,#191833 68%)}
-@media(max-height:500px),(max-width:360px){.eggBox>.vista32{height:65%}}
+@media(max-height:600px){.eggBox{--nestHeight:clamp(108px,25dvh,150px)}}
 #sheet[open]:has(#playerForm){display:grid;grid-template-rows:auto minmax(0,1fr);height:min(94dvh,800px);max-height:96dvh;overflow:hidden;gap:8px;padding:12px 14px max(16px,env(safe-area-inset-bottom))}
 #sheet:has(#playerForm) .lessonTop{margin:0}
 #playerForm{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;margin:0;width:100%;max-width:none;min-height:0;min-width:0;grid-template-columns:minmax(0,1fr)}
@@ -4273,7 +4277,7 @@ function hatchery(journal=false){
  renderLearn(lessonBar('Pet sanctuary')+'<div class="flex petTabs"><button id="nursery" aria-pressed="'+!journal+'">Hatchery</button><button id="collection" aria-pressed="'+journal+'">Pet bestiary</button></div><div id="nest"></div>');
  $('prev').onclick=lodge;$('tag').textContent='Hunter Camp';
  $('nursery').onclick=()=>hatchery();$('collection').onclick=()=>hatchery(true);
- const nest=$('nest');berryBar41(nest);
+ const nest=$('nest');if(journal)berryBar41(nest);
  const tabs=locked=>{$('nursery').disabled=$('collection').disabled=$('prev').disabled=locked};
  function equip(id){x.pet=x.pet===id?-1:id;save()}
  function action(i){return x.pet===i?'Unequip':'Equip '+petBook[i][0]}
@@ -4298,9 +4302,11 @@ function hatchery(journal=false){
  return
  }
  const egg=egg32();
- nest.innerHTML='<section class="eggBox">'+vista32('nest',true)+'<div class="flex"><small>STARLIGHT NEST</small><span>'+crystal+' <strong id="purseCount">'+x.wallet+'</strong></span></div><div id="incubator">'+egg+'</div><div id="reveal" aria-live="polite"><h2>Who’s in the egg?</h2><p>Hatch a companion with a hunting talent.</p></div><button id="hatch" class="main">Hatch · 50 gems</button></section><div class="oddsPet">'+petTiers.map((n,i)=>'<div style="color:'+petColors[i]+'">'+n+'<strong>'+petOdds[i]+'%</strong></div>').join('')+'</div><p class="sub">Each egg costs 50 gems. Pets of the same rarity have equal odds. Duplicates automatically sell for 25 gems, or 100 for a Mythical.</p><div id="petCurrent"></div>';
+ nest.innerHTML='<section class="eggBox">'+vista32('nest',true)+'<div class="flex"><small>STARLIGHT NEST</small><span>'+crystal+' <strong id="purseCount">'+x.wallet+'</strong></span></div><div id="incubator">'+egg+'</div><button id="hatch" class="main">Hatch · 50 gems</button><div id="reveal" aria-live="polite"><h2>Who’s in the egg?</h2><p>Hatch a companion with a hunting talent.</p></div></section><div class="oddsPet">'+petTiers.map((n,i)=>'<div style="color:'+petColors[i]+'">'+n+'<strong>'+petOdds[i]+'%</strong></div>').join('')+'</div><p class="sub">Each egg costs 50 gems. Pets of the same rarity have equal odds. Duplicates automatically sell for 25 gems, or 100 for a Mythical.</p><div id="petCurrent"></div>';
+ berryBar41(nest.querySelector('.oddsPet'));
  const go=$('hatch'),box=$('incubator'),result=$('reveal');
  function status(){
+ nest.querySelector('.berries41 small').textContent='1 berry = 1 gem · '+x.wallet+' gems';
  $('purseCount').textContent=x.wallet;go.disabled=x.wallet<50;go.textContent=go.disabled?'Need '+coins(50-x.wallet)+' more gems':'Hatch · 50 gems';
  $('petCurrent').innerHTML=x.pet<0?'':petLook(x.pet)+'<div><small>Equipped · '+petBook[x.pet][0]+'</small><p>'+petBook[x.pet][4]+'</p></div>'
  }
