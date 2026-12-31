@@ -3536,7 +3536,7 @@ function huntSound(ctx,out,preview=true){
   o.type='sine';o.frequency.setValueAtTime(high*ratio,start);o.frequency.exponentialRampToValueAtTime(low*ratio,start+dur);
   amp.gain.setValueAtTime(0,start);amp.gain.linearRampToValueAtTime(v,start+.018);amp.gain.exponentialRampToValueAtTime(.0001,start+dur);o.connect(amp);amp.connect(out);o.start(start);o.stop(start+dur+.01)
  }
- if(preview)paintSound(ctx,out).thud(t+.108,true);
+ if(preview){rumble62(ctx,out,t+.108);paintSound(ctx,out).thud(t+.108,true)}
  if(preview)[55,62,67].forEach((n,j)=>voice(ctx,out,n,t+.49+j*.085,.31,.042,1,100))
 }
 
@@ -3736,11 +3736,45 @@ function sampleCall(id,pet,boss=false,attack=false){
  const kit=paintSound(ac,out),t=ac.currentTime+.017;
  if(pet)kit.pet(id,t,attack);else kit.monster(id,boss,t,attack)
 }
+// Original impact textures. A short pressure wave, a ragged rolling body
+// and two early reflections share the combat bus, so replaying a note cuts the tail.
+let lastRoll62=0;
+function rumble62(ctx,out,at,critical=false){
+ const rand=Math.random,rate=16000,heavy=!!critical;
+ const length=(heavy?.96:.59)*(.90+rand()*.20);
+ const buffer=ctx.createBuffer(1,Math.ceil(rate*length),rate),y=buffer.getChannelData(0);
+ let pitch=.91+.18*rand();
+ if(Math.abs(pitch-lastRoll62)<.045)pitch=lastRoll62>1?.93:1.07;
+ lastRoll62=pitch;
+ const base=(heavy?45:57)*pitch,after=.124+rand()*.066;
+ const bounce=Math.round(rate*(.042+rand()*.019)),echo=Math.round(rate*(.084+rand()*.028));
+ const texture=.7+rand()*.65;
+ const tau=2*Math.PI/rate;
+ let grit=0,cloud=0,low=0,drift=0,phase=0,second=rand()*6,chip=0,body=0;
+ for(let i=0;i<y.length;i++){
+  const t=i/rate,u=t/length,noise=rand()*2-1;
+  grit+=.42*(noise-grit);cloud+=.114*(grit-cloud);low+=.018*(cloud-low);drift+=.004*(low-drift);
+  phase+=tau*(base*(1.22-.47*u)+105*Math.exp(-t*66)+low*72);
+  second+=tau*(base*1.38+cloud*35);
+  const tail=Math.max(0,t-after),roll=heavy?Math.min(1,tail*39)*Math.exp(-tail*5.2):0;
+  if(rand()<.004)chip=.4+rand()*.6;
+  chip*=.994;
+  const pressure=.51*Math.sin(phase)+.27*Math.sin(second)+5.4*(low-drift);
+  const debris=(cloud-low)*1.7+grit*(.10+chip*.65);
+  const raw=Math.tanh((heavy?2.45:1.8)*(pressure+debris*texture));
+  body+=.48*(raw-body);
+  const wave=body+.19*Math.sin(phase*3.02)+.12*Math.sin(second*3.1);
+  const env=Math.min(1,t*390)*(1-u)**2*(.9+.45*Math.exp(-t*23)+roll*1.45);
+  const room=(i>=bounce?y[i-bounce]*.23:0)-(i>=echo?y[i-echo]*.14:0);
+  y[i]=(wave*env*(heavy?.136:.099)+room)*Math.min(1,(length-t)*25)
+ }
+ const src=ctx.createBufferSource();src.buffer=buffer;src.connect(out);src.start(at)
+}
 function battleMix(ctx,out,ok,details){
  const {n,boss,source,slain,assist,blocked}=details;
  const fx=paintSound(ctx,out),t=ctx.currentTime+.012,pet=details.pet??hunter().pet;
  const hit=t+(reduce()?.054:ok?.181/(+page.querySelector('.huntStage')?.dataset.speed||1):.316);
- if(ok&&source==='hunter'&&details.critical)electric41(fx,hit);
+ const critical=source==='hunter'&&details.critical;
  if(details.stunned){fx.arc(t,525,286,.26,.066);return}
  if(ok){
   if(source==='pet')fx.pet(pet,t,true);
@@ -3750,6 +3784,8 @@ function battleMix(ctx,out,ok,details){
    if(gear!=null)fx.arc(hit+.006,gear===49?201:543,gear===49?122:326,.225,.019);
    fx.air(t+.017,300,890,.153,.079)
   }
+  rumble62(ctx,out,hit,critical);
+  if(critical)electric41(fx,hit);
   fx.thud(hit,boss||source==='blade');
   fx.monster(n,boss,hit+.046);
   if(slain)[55,62,67].forEach((m,i)=>voice(ctx,out,m,hit+.32+i*.085,.27,.025,1,90))
@@ -3853,7 +3889,7 @@ function electric41(fx,t){
  fx.air(t+.19,136,54,.59,.32);
  fx.arc(t+.145,75*pitch,42*pitch,.57,.07,'sine',.034);
  fx.arc(t+.247,143*pitch,82*pitch,.48,.039,'triangle',.035);
- // Short clusters of arcs run through the existing warm low-pass filter.
+ // The crackle and chime sit above the pressure wave.
  for(const [start,count,strength] of [[0,4,1],[.092,3,.83],[.235,2,.62]]){
   const at=t+start+Math.random()*.009;
   fx.arc(at,880*pitch,167,.088,.051*strength,'sawtooth',.003);
