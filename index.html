@@ -4528,7 +4528,7 @@ const petBook=[
  ['Ronin',2,'twin','Cross cut','Two opening slashes. Recharges in 10 turns.'],
  ['Glacier',2,'guard','Frost wall','Block a miss, then recharge for 10 turns.'],
  ['Vesper',2,'luck','Lucky fang','Every three turns, flip a coin for one slash.'],
- ['Eclipsa',3,'reveal','Reveal answer','After listening, tap to reveal the full answer. Recharges in 3 turns. All hunt gem drops ×1.2 while equipped.']
+ ['Eclipsa',3,'reveal','Reveal answer','Starts ready. Listen, then tap to reveal the answer. Answer 3 more questions yourself to recharge (2 with a cooldown sigil). Reveals and auto-slashes don’t count. All hunt gem drops ×1.2 while equipped.']
 ];
 function petArt(i){
  const ink='#160e32',gold='#ffcf57',ivory='#fff5d7';
@@ -4596,7 +4596,7 @@ function hatchery(journal=false){
  return '<div class="petInfo" style="--shine:'+petColors[t]+'"><small>'+petTiers[t]+'</small><h2>'+name+'</h2><strong>'+skill+'</strong><p>'+desc+'</p></div>'
  }
  if(journal){
- nest.innerHTML='<div class="flex"><h2>Pet bestiary</h2><strong>'+x.pets.length+' / '+petBook.length+'</strong></div>'+bar(x.pets.length,petBook.length)+'<p class="sub">Each species adds 5% to hunt gems. A shiny form adds another 15%. Tap a pet to see its talent. One equipped pet fights beside you. Answers, weapon strikes and pet attacks all count as turns. Evolutions give +25% and +50% gems.</p>'+petTiers.map((name,t)=>'<h3 style="color:'+petColors[t]+'">'+name+' · '+petOdds[t]+'%</h3><div class="petShelf">'+petBook.map(([label,tier,,skill],i)=>t===tier?'<button class="'+(x.pets.includes(i)?'':'locked35')+'" data-pet="'+i+'" style="--shine:'+petColors[t]+'" aria-pressed="'+(x.pet===i)+'">'+petLook(i)+'<strong>'+(campaign().pets.includes(i)?'✦ ':'')+label+'</strong><small>'+skill+'</small><em>'+(x.pet===i?'Equipped':x.pets.includes(i)?'Owned':'Undiscovered')+'</em></button>':'').join('')+'</div>').join('');
+ nest.innerHTML='<div class="flex"><h2>Pet bestiary</h2><strong>'+x.pets.length+' / '+petBook.length+'</strong></div>'+bar(x.pets.length,petBook.length)+'<p class="sub">Each species adds 5% to hunt gems. A shiny form adds another 15%. Tap a pet to see its talent. One equipped pet fights beside you. Answers, weapon strikes and pet attacks count as turns. Eclipsa recharges only on questions you answer without a reveal. Evolutions give +25% and +50% gems.</p>'+petTiers.map((name,t)=>'<h3 style="color:'+petColors[t]+'">'+name+' · '+petOdds[t]+'%</h3><div class="petShelf">'+petBook.map(([label,tier,,skill],i)=>t===tier?'<button class="'+(x.pets.includes(i)?'':'locked35')+'" data-pet="'+i+'" style="--shine:'+petColors[t]+'" aria-pressed="'+(x.pet===i)+'">'+petLook(i)+'<strong>'+(campaign().pets.includes(i)?'✦ ':'')+label+'</strong><small>'+skill+'</small><em>'+(x.pet===i?'Equipped':x.pets.includes(i)?'Owned':'Undiscovered')+'</em></button>':'').join('')+'</div>').join('');
  nest.querySelectorAll('[data-pet]').forEach(el=>el.onclick=()=>{
  const i=+el.dataset.pet,t=petBook[i][1],at=window.scrollY;
  openSheet('Pet bestiary','<div class="petBio" style="--shine:'+petColors[t]+'">'+petLook(i)+card(i)+'<p class="sub">Hatch chance · '+petOdds[t]+'% ÷ '+petBook.filter(a=>a[1]===t).length+' '+petTiers[t]+' pets</p>'+(x.pets.includes(i)?'<button class="main" id="partner">'+action(i)+'</button>':'<p>Undiscovered</p>')+'</div>');
@@ -5550,14 +5550,15 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
  let lives=runMax,blade=0;const power=sudden?0:bladePower(x);
   const ally=petBook[runPet],talent=ally?.[2],manual=['hint','swap','cut','reveal'].includes(talent);
  const clock=turnPet41(talent,cool), queued=()=>clock.pending+blade;
- let turns=0,readyAt=0,revived=false;
+ let turns=0,readyAt=0,revived=false,revealLeft=0;
+ const petWait=()=>talent==='reveal'?revealLeft:Math.max(0,readyAt-turns);
  function petStatus(){
  if(!ally)return;
- const wait=Math.max(0,readyAt-turns);
- const state=manual||talent==='guard'?(wait?wait+' turns':'Ready'):talent==='gold'?'2× gems':['heal','rebirth'].includes(talent)?(revived?'Used':lives===Infinity?'∞ active':'Ready'):talent==='storm'?'30%':clock.pending?'Ready':clock.wait+' to go';
+ const wait=petWait();
+ const state=manual||talent==='guard'?(wait?wait+(talent==='reveal'?(wait===1?' answer':' answers'):(wait===1?' turn':' turns')):'Ready'):talent==='gold'?'2× gems':['heal','rebirth'].includes(talent)?(revived?'Used':lives===Infinity?'∞ active':'Ready'):talent==='storm'?'30%':clock.pending?'Ready':clock.wait+' to go';
  $('talent').innerHTML=petLook(runPet)+'<span>'+ally[0]+' · '+ally[3]+'</span><strong>'+state+'</strong>';
  $('talent').disabled=manual&&wait>0;
- $('talent').onclick=()=>openSheet(ally[0],'<h2>'+ally[3]+'</h2><p>'+ally[4]+'</p><p>Evolution · +'+25*evolution(v.bond[runPet])+'% gems</p>'+(bonus.cool?'<p>Sigil active · '+cool(talent==='reveal'?3:10)+' turns instead of '+(talent==='reveal'?3:10)+'</p>':'')+'<p>Turn '+(turns+1)+' · '+state+'</p>')
+ $('talent').onclick=()=>openSheet(ally[0],'<h2>'+ally[3]+'</h2><p>'+ally[4]+'</p><p>Evolution · +'+25*evolution(v.bond[runPet])+'% gems</p>'+(bonus.cool?'<p>Sigil active · '+cool(talent==='reveal'?3:10)+(talent==='reveal'?' manual answers':' turns')+' instead of '+(talent==='reveal'?3:10)+'</p>':'')+'<p>Turn '+(turns+1)+' · '+state+'</p>')
  }
  function petFeedback(){petMove(stage,manual?talent:'attack')}
  const runLabel=(night?'Nightmare · ':sudden?'Sudden Death · ':'')+hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key);
@@ -5661,7 +5662,7 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
    for(let t=0;t<24&&JSON.stringify(item.target)===JSON.stringify(old.target);t++)item=huntQuestion(old.skill,mode===5&&[1,2].includes(old.skill)?0:key,l)
   }
   if(ally)$('petClue').textContent=old?'Remixed! Listen to the new question.':'';
-  const mel=item.skill===4;let played=false,locked=false,entry=[],deadline=null;
+  const mel=item.skill===4;let played=false,locked=false,revealed=false,entry=[],deadline=null;
   $('questionBox').hidden=false;$('review').replaceChildren();$('advance').hidden=true;$('advance').disabled=false;
   $('challengeText').textContent=(mode===5?hunts[item.skill]+' · ':'')+item.help;
   $('listen').textContent='▷ Play sound';$('listen').hidden=false;$('listen').disabled=false;
@@ -5688,14 +5689,15 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
    petStatus();
    if(manual){
     const b=$('talent');
-    b.disabled=readyAt>turns;
+    b.disabled=petWait()>0;
     b.onclick=()=>{
-     if(locked||turns<readyAt)return;
+     if(locked||petWait()>0)return;
      if(!played){$('petClue').textContent='Play the sound first.';return}
      if(talent==='swap'){
       locked=true;readyAt=turns+cool(10);petFeedback();sampleCall(runPet,true,false,true);question(item);return
      }
      if(talent==='reveal'){
+      revealed=true;revealLeft=cool(3);
       $('petClue').textContent='✦ Answer · '+(mel?item.target.map(n=>names[n]).join(' → '):item.label(item.target))
      }else if(talent==='hint'){
       const j=mel?item.target.findIndex((v,i)=>entry[i]!==v):0;
@@ -5711,7 +5713,7 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
       wrong.slice(0,count).forEach(i=>{buttons[i].classList.add('inked');buttons[i].disabled=true});
       $('petClue').textContent=count+' wrong choice'+(count===1?'':'s')+' crossed out.'
      }
-     petFeedback();sampleCall(runPet,true,false,true);readyAt=turns+cool(talent==='reveal'?3:10);b.disabled=true;b.querySelector('strong').textContent='Used'
+     petFeedback();sampleCall(runPet,true,false,true);if(!revealed)readyAt=turns+cool(10);b.disabled=true;b.querySelector('strong').textContent='Used'
     }
    }
   }
@@ -5726,6 +5728,7 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
    if(stunned){stun=false;message='Aura stun · no damage';stage.querySelector('.foe').animate?.([{filter:'brightness(1.9)'},{filter:'none'}],reduce()?0:490)}
    if(blocked){readyAt=turns+cool(10);message='Blocked the attack'}
    turns++;
+   if(!revealed&&revealLeft>0)revealLeft--;
    clock.step(false);if(ok){streak++;hp=Math.max(0,hp-damage());if(note!==undefined&&flat[note])x.sharps++}
    else{
     if(!blocked&&!stunned)lives--;
