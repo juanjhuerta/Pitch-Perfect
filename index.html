@@ -1382,11 +1382,7 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .launch30 #begin{flex:1;margin:0;padding:9px 4px;font-size:22px;min-width:0}
 .lodge #run30,.dest30 small,.lodge #store small{display:block;letter-spacing:0;font:700 12px/1.3 system-ui;color:inherit;text-shadow:none}
 .lodge #run30{font-size:clamp(10px,2.85vw,13px)}
-#tune30,#done30,.links30 button{background:linear-gradient(#584785,#372e59);border:1px solid #8276b4;box-shadow:0 3px #150e26;font:15px var(--round)}
-#tune30{display:grid;justify-items:center;align-content:center;gap:1px;padding:6px 12px}
-#tune30[aria-expanded=true]{border-color:#92edff;color:#acfcff}
-#set30[hidden]{display:none!important}
-#done30{width:100%;margin-top:7px}
+.links30 button{background:linear-gradient(#584785,#372e59);border:1px solid #8276b4;box-shadow:0 3px #150e26;font:15px var(--round)}
 .dest30,.lodge .campNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dest30 #tavern{--rim:#eaac72;--bg:#8f4732;--deep:#472137}
 .dest30 #nestLink{--rim:#76e7ce;--bg:#277777;--deep:#183350}
@@ -1407,7 +1403,7 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .walker .hips30,.walker .neck30{position:absolute;left:50%;translate:-50% 0;border:var(--line) solid #1b1233}
 .walker .hips30{width:43%;height:15%;bottom:calc(var(--fit-shin) - 6%);background:#433b68;border-radius:38%;border-bottom:0}
 .traveler[data-shoe] .walker b{height:34%}
-.walker .neck30{width:23%;height:20%;bottom:calc(var(--fit-neck) - 10%);background:linear-gradient(#211337aa 38%,transparent 78%),var(--fit-skin);border-radius:30%;z-index:0}
+.walker .neck30{width:24%;height:14%;bottom:calc(var(--fit-neck) - 10%);background:linear-gradient(#211337aa 38%,transparent 78%),var(--fit-skin);border-radius:30%;z-index:0}
 .traveler[data-shoe] .walker em{bottom:calc(var(--fit-neck) - 14%);height:9%;z-index:1;box-shadow:inset 0 -2cqw #31183340}
 .traveler[data-shoe] .walker>.cape{height:40%;width:calc(var(--fit-body) + 42%)}
 .walker .arm30{position:absolute;z-index:2;left:calc(50% - var(--fit-body)*.46);translate:-50% 0;bottom:calc(var(--fit-shin) + 30% - var(--fit-sleeve));height:calc(var(--fit-sleeve) - 2%);width:17%;transform-origin:50% 17%;rotate:18deg;border-radius:55% 55% 38% 38%;background:linear-gradient(125deg,#fff5,transparent 45%,#1c123a77),var(--fit-cloth);border:var(--line) solid #1b1233}
@@ -1419,8 +1415,8 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 @keyframes wrist30{to{transform:rotate(6deg)}}
 @keyframes sway30{to{transform:rotate(7deg)}}
 @media(prefers-reduced-motion:no-preference){.walker .arm30 .grip{animation:wrist30 1.4s ease-in-out infinite alternate}.walker .left30{animation:sway30 1.4s ease-in-out infinite alternate}}
-.traveler[data-shoe] .walker>.kitty{bottom:calc(var(--fit-neck) - 4.5%)}
-.traveler[data-shoe] .walker .bandSkin{bottom:calc(var(--fit-neck) + var(--fit-headH) * .21 + 1.5%)}
+.traveler[data-shoe] .walker>.kitty{bottom:calc(var(--fit-neck) - 8.5%)}
+.traveler[data-shoe] .walker .bandSkin{bottom:calc(var(--fit-neck) + var(--fit-headH) * .21 - 2.5%)}
 .walker .left30{border-right-color:#23113573}
 .walker .right30{border-left-color:#23113573}
 .traveler[data-shoe] .walker em{z-index:3;width:calc(var(--fit-body) + 9%);transform:rotate(-4deg)}
@@ -1520,6 +1516,84 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 #identity33 .heroName{justify-content:center}
 #actions33{grid-area:3/1/4/3}
 #tabs33,#scroll33{grid-column:2}
+}
+
+#campProfile{position:static;border:0;box-shadow:none;background:none;flex:none;padding:0;width:20px;height:20px;transform:none}
+#campProfile svg{width:15px;height:15px}
+#campProfile:after{content:'';position:absolute;inset:0 38% 0 0;z-index:5;border-radius:22px}
+#campProfile:focus-visible:after{outline:2px solid #a5ffe4;outline-offset:-4px}
+#campProfile:active:after{background:#bdf7ff14}
+.lodge #campFit{position:relative;z-index:6}
+#profileFit{display:flex;gap:5px;align-items:center;justify-content:center;flex:none;border-radius:22px;background:linear-gradient(#8055ba,#50387d);border:1px solid #c99eff;color:#ffefb4;box-shadow:0 3px #16102d,inset 0 2px #ffffff32;font:15px var(--round);padding:5px 12px;min-height:40px;margin-left:auto}
+#profileFit .campArt{width:23px;height:23px}
+#profileFit+.close{margin-left:0}
+@media(max-width:360px){#profileFit{padding:5px 9px}#sheet:has(#playerForm) .lessonTop{gap:5px}}
+.traveler[role=button]{cursor:pointer;pointer-events:auto;touch-action:manipulation;border-radius:35%}
+.traveler[role=button]:focus-visible{outline:2px solid #9affdb;outline-offset:3px}
+.traveler[role=button]:active .walker{filter:brightness(1.13)}
+.lodge .campHero .traveler[role=button]{z-index:7}
+#sound .sidekick{z-index:2}
+#sound #play{z-index:3}
+#sheet:has(#fitting) .lessonTop small{line-height:1.2}
+:is(.locked35,#playerForm button[data-slot]:disabled,.relicGrid button:disabled,.roadmap button:not(.reached),#awards button:disabled,.prize29:disabled,#scores29 button:disabled,.spec.unseen){position:relative}
+:is(.locked35,#playerForm button[data-slot]:disabled,.relicGrid button:disabled,.roadmap button:not(.reached),#awards button:disabled,.prize29:disabled,#scores29 button:disabled,.spec.unseen,.isle29.sealed)::after{
+ content:"";position:absolute;right:7px;top:7px;z-index:4;pointer-events:none;width:17px;height:17px;opacity:.52;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='2.6' d='M6.6 11V8a5.4 5.4 0 1 1 10.8 0v3'/%3E%3Cpath fill='white' fill-rule='evenodd' d='M6 9h12q3 0 3 3v7q0 3-3 3H6q-3 0-3-3v-7q0-3 3-3Zm6 3.4a2.1 2.1 0 0 0-1 3.95V18a1 1 0 0 0 2 0v-1.65a2.1 2.1 0 0 0-1-3.95Z'/%3E%3C/svg%3E");
+ filter:drop-shadow(0 1px 2px #130d31)
+}
+#playerForm button[data-slot]:disabled small:before{content:none}
+#playerForm .titles33 button:disabled,#awards button:disabled,.relicGrid button:disabled,#rack .locked35:not(:has(.fitIcon)),.prize29:disabled,#scores29 button:disabled{padding-right:24px}
+#rack .locked35:after,.isle29.sealed:after,.roadmap button:not(.reached):after{width:14px;height:14px;right:4px;top:4px}
+#playerForm button#playerPreview{padding:0;border:0;box-shadow:none;background:none}
+.line.locked35{padding-right:29px}
+.line.locked35:after{top:50%;transform:translateY(-50%)}
+#setup36{margin:8px 0 0;padding:0;border:0;background:transparent}
+#setup36 select{background:#15122c;color:#fffbf0;border:1px solid #7d71a4;border-radius:12px;font:16px var(--round);padding:10px}
+#setup36 #rule{line-height:1.36;margin:7px 0 15px;font-size:14px}
+#setup36 .duo{gap:10px;grid-template-columns:minmax(0, .9fr) minmax(0,1.25fr)}
+#setup36 .duo:has(#huntKey[hidden]){grid-template-columns:1fr}
+#setup36 label{color:#d4ccff}
+#setup36 #route29{margin:16px 0 0;min-height:44px}
+#setup36 #best36{font:16px var(--round);color:#ffde85;text-align:center;margin:12px 0}
+#setup36 #go36{margin:0;font-size:23px;padding:11px 0}
+#sheet:has(#setup36) .lessonTop{margin:0 0 8px}
+#sheet:has(#setup36) .lessonTop small{font:22px var(--round);letter-spacing:0}
+@media(max-height:490px) and (min-width:600px){
+ #sheet:has(#setup36){width:min(96vw,780px);padding:10px 16px 16px;max-height:98dvh}
+ #setup36{display:grid;grid-template-columns:1fr 1.3fr;gap:8px 15px;align-items:center}
+ #setup36 #rule{grid-area:2/1;margin:0}
+ #setup36 .duo{grid-area:1/2}
+ #setup36 #route29{grid-area:2/2;margin:0}
+}
+.card36{isolation:isolate;position:relative;text-shadow:0 2px 4px #110721;overflow:hidden}
+.card36 .land36,.showScene36 .land36,.scenes36 .land36{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;z-index:-2}
+.card36:before{position:absolute;content:'';inset:0;background:linear-gradient(90deg,#100c2ef5,#180e32bb 32%,transparent 65%),linear-gradient(transparent 68%,#09071aaa);pointer-events:none;z-index:-1}
+.sig.card36 .land36{transform:scaleX(-1)}
+.sig.card36:before{transform:scaleX(-1)}
+.lodge .bubble36{display:flex;gap:6px;margin-top:8px;position:relative;z-index:6;width:max-content}
+.lodge .bubble36 #campFit,#changeScene36{display:flex;align-items:center;justify-content:center;font:clamp(13px,3.7vw,16px) var(--round);margin:0;gap:4px;padding:5px 10px;min-height:40px}
+.lodge .bubble36 .campArt{width:21px;height:21px}
+#changeScene36{background:linear-gradient(#38698d,#233057);border-radius:40px;border:1px solid #92e8f5;box-shadow:inset 0 2px #fff3,0 3px #16102c;color:#dafffc}
+#fitting.showScene36:before,#fitting.showScene36 #mirror:before{display:none}
+#fitting.showScene36 #mirror .traveler{left:78%;bottom:2%;width:min(23cqw,55cqh)}
+#fitting.showScene36 #fitName{background:#130f31df}
+#fitting.showScene36 #pose{left:9px;right:auto;bottom:24%}
+#rack .scenes36{grid-template-columns:1fr 1fr}
+#rack .scenes36 button{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.9;width:100%;padding:0;display:flex;align-items:end;justify-content:center;border:2px solid #77629e}
+#rack .scenes36 button[aria-pressed=true]{border-color:#91ffdb;color:#a8ffe9}
+#rack .scenes36 button span{display:block;background:#140f2bd9;width:100%;padding:4px 1px;font:clamp(12px,3.4vw,15px) var(--round)}
+@keyframes drift36{50%{transform:translate(-5px,-8px);opacity:.55}}
+@keyframes aurora36{50%{opacity:.52;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:no-preference){.dust36{animation:drift36 4.3s ease-in-out infinite}.wave36{animation:aurora36 6s ease-in-out infinite}}
+@media(prefers-reduced-motion:reduce){.land36 *{animation:none!important}}
+@media(max-width:360px){.lodge .bubble36 #campFit,#changeScene36{padding:5px 7px;gap:3px}.lodge .campHero{padding-left:11px}}
+.lodge .card36 p{font-size:clamp(13px,3.65vw,16px);line-height:1.35;text-wrap:balance}
+.lodge .card36 p svg{width:1.3em;height:1.3em}
+@media(max-height:500px) and (min-width:600px){
+ .lodge .card36{padding-block:7px 9px;min-height:132px;margin-block:4px 9px}
+ .lodge .bubble36{margin-top:4px}
+ .lodge .loadStats{margin-bottom:6px}
+ .lodge .launch30 #begin{padding-block:5px}
 }
 </style>
 <main><header><h1><span>♫</span>Pitch <em>Perfect</em></h1><small id="tag">Ear training</small><button id="gear" aria-label="Settings"><svg width="23" height="23" viewBox="0 0 24 24" stroke="#c4baff" stroke-width="2" stroke-linecap="round" fill="#10111b"><path d="M3 7H21M3 17H21"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
@@ -1747,7 +1821,7 @@ const garden=(()=>{
  document.addEventListener('click',e=>{
   if(!e.isTrusted||e.target.closest('.answer,#options,#pad,#audition,.soundTest,#pickNotes'))return;
   unlock();
-  const el=e.target.closest('button,select,input,summary,a');
+  const el=e.target.closest('button,[role="button"],select,input,summary,a');
   if(el&&!el.disabled&&!el.matches('[type=range],#perform,#play,#listen,#pair,.sample'))press(el);
   else setTimeout(sync,0)
  },true);
@@ -2588,17 +2662,20 @@ function tailoring(f,x){
  const vars={skin,tall:82+f.height*.20+'%',body:torso+'%',curve:18+r*42+'%',face:56+f.head*.23+'%',headH:50+f.head*.14+'%',neck:leg+34+'%',shin:leg+'%',sleeve:arm+'%',wrist:leg+29-arm*.84+'%',reach:torso*.5+6+'%',fist:w+'cqw',paw:(boot-3)+'cqw',cloth,scarf:dyes[f.trim],mitt:dyes[f.glove],shoe:dyes[f.boot]};
  return 'data-mitt="'+f.mitt+'" data-shoe="'+f.shoe+'" style="'+Object.entries(vars).map(([k,v])=>'--fit-'+k+':'+v).join(';')+'"'
 }
-function sidekick(){return '<span class="sidekick '+equipClass()+'" aria-hidden="true">'+loadout()+'</span>'}
-function closetRoom(back){
- const x=hunter(),base=()=>({sigil:x.sigil??-1,name:player().name,fit:{...fitBase,...x.fit},wear:x.wear.slice(),avatar:player().avatar,pet:x.pet,title:x.title,wings:x.wings,aura:x.aura});
- let d=base(),peek=null,tab='Shape',part='Outfit',pending=false;
- const fields={Shape:['Height','Roundness','Head size','Arm length','Leg length','Hands','Feet'],Style:['Tunic','Scarf','Gloves','Boots'],Gear:['Outfit','Sword','Headphones','Charm','Magic','Companion','Victory','Emote'],Identity:['Avatar','Sigil','Frame','Nameplate','Title','Wings','Aura','Pet']};
+function sidekick(){return '<span class="sidekick '+equipClass()+'">'+loadout()+'</span>'}
+function closetRoom(back,cancel=closeSheet,scenes=false){
+ const x=hunter(),base=()=>({scene36:x.scene36??0,sigil:x.sigil??-1,name:player().name,fit:{...fitBase,...x.fit},wear:x.wear.slice(),avatar:player().avatar,pet:x.pet,title:x.title,wings:x.wings,aura:x.aura});
+ let d=base(),peek=null,tab=scenes?'Identity':'Shape',part=scenes?'Camp scene':'Outfit',pending=false;
+ const fields={Shape:['Height','Roundness','Head size','Arm length','Leg length','Hands','Feet'],Style:['Tunic','Scarf','Gloves','Boots'],Gear:['Outfit','Sword','Headphones','Charm','Magic','Companion','Victory','Emote'],Identity:['Avatar','Camp scene','Sigil','Frame','Nameplate','Title','Wings','Aura','Pet']};
  const keyList=Object.keys(fitBase);
  openSheet('Closet','<div id="fitting"><div id="mirror"></div><button id="pose">Pose ♫</button><div id="fitName"></div></div><div id="tabsFit"></div><div id="rack"></div><div id="fitNote" role="status"></div><div id="fitActions"></div>');
  const el=k=>modal.querySelector('#'+k);
  function preview(){
   const z=peek||d,y={...x,...z};
-  let box=el('mirror');box.className=equipClass(y);box.innerHTML=loadout(y);
+  const fitting=el('fitting'),showScene=part==='Camp scene';
+  fitting.querySelector('.land36')?.remove();fitting.classList.toggle('showScene36',showScene);
+  if(showScene)fitting.insertAdjacentHTML('afterbegin',landscape36(z.scene36,'mirror'));
+  let box=el('mirror');box.className=equipClass(y);box.innerHTML=loadout({...y,inMirror:true});
   el('fitName').innerHTML=badgeName(y,z.avatar);el('fitName').querySelector('bdi').textContent=z.name;
  }
  function actions(){
@@ -2607,10 +2684,10 @@ function closetRoom(back){
    if(!validFit(d.fit,x))return;
    const {avatar,name,...rest}=d;Object.assign(x,rest);db.player={name,avatar};save();closeSheet();back()
   };
-  if(pending)el('discard').onclick=closeSheet;
+  if(pending)el('discard').onclick=cancel;
   else el('undoFit').onclick=()=>{d=base();draw()}
  }
- modal.requestExit=()=>{if(JSON.stringify(d)===JSON.stringify(base()))return closeSheet();pending=true;peek=null;preview();el('fitNote').textContent='';actions()};
+ modal.requestExit=()=>{if(JSON.stringify(d)===JSON.stringify(base()))return cancel();pending=true;peek=null;preview();el('fitNote').textContent='';actions()};
  el('pose').onclick=()=>{
   if(reduce())return;
   const swing=(s,p)=>tweenActor(el('mirror').querySelector(s),p,770);
@@ -2635,7 +2712,7 @@ function closetRoom(back){
    rack.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{d.fit[keyList[7+Math.floor(i/12)]]=i%12;draw(true)});
    for(let [name,k] of [['Gauntlets','mitt'],['Footwear','shoe']]){
     let row=document.createElement('div');row.className='finishList';row.innerHTML='<strong>'+name+'</strong>';rack.append(row);
-    finishes.forEach((v,n)=>{let b=document.createElement('button'),lock=finishLock(n,x);b.innerHTML=v+(lock?'<small>'+lock+'</small>':'');b.setAttribute('aria-pressed',n===d.fit[k]);row.append(b);
+    finishes.forEach((v,n)=>{let b=document.createElement('button'),lock=finishLock(n,x);b.classList.toggle('locked35',!!lock);b.innerHTML=v+(lock?'<small>'+lock+'</small>':'');b.setAttribute('aria-pressed',n===d.fit[k]);row.append(b);
      b.onclick=()=>tryOn(z=>z.fit[k]=n,lock,v)})
    }
   }else{
@@ -2643,7 +2720,7 @@ function closetRoom(back){
    rack.firstChild.onchange=e=>{part=e.target.value;draw()};
    const grid=rack.lastChild;
    function option(name,art,wear,apply,lock='',info=''){
-    let b=document.createElement('button');b.setAttribute('aria-pressed',!!wear);
+    let b=document.createElement('button');b.classList.toggle('locked35',!!lock);b.setAttribute('aria-pressed',!!wear);
     b.innerHTML=(art?'<span class="fitIcon">'+art+'</span>':'')+name+'<small>'+(wear?'✓ Equipped':lock||info||'Equip')+'</small>';grid.append(b);
     b.onclick=()=>tryOn(apply,lock,name,info)
    }
@@ -2652,6 +2729,15 @@ function closetRoom(back){
     let label=document.createElement('label');label.textContent='Screen name';let input=document.createElement('input');input.type='text';input.id='fitNick';input.maxLength=20;input.value=d.name;label.append(input);grid.before(label);
     input.oninput=()=>{d.name=cleanName(input.value)||player().name;pending=false;peek=null;actions();preview();el('fitNote').textContent=cleanName(input.value)?'':'Using your current name'};
     crew.forEach((v,i)=>option(v,portrait(i),d.avatar===i,z=>z.avatar=i,canWear(i,x)?'':i<10?'Prestige '+25*(i-5):goods[avatarGood(i)][2]+' gems · Shop'));}
+   else if(part==='Camp scene'){
+    grid.classList.add('scenes36');
+    campScenes36.forEach((name,i)=>{
+     const b=document.createElement('button');b.setAttribute('aria-pressed',i===d.scene36);
+     b.innerHTML=landscape36(i,'thumb')+'<span>'+(d.scene36===i?'✓ ':'')+name+'</span>';
+     b.onclick=()=>{d.scene36=i;draw(true)}
+     grid.append(b)
+    })
+   }
    else if(part==='Sigil'){
     option('None','',d.sigil<0,z=>z.sigil=-1);
     sigils().forEach(([n,on,,goal],i)=>option(n,crest29(i),d.sigil===i,z=>z.sigil=i,on?'':goal))
@@ -2682,7 +2768,7 @@ function closetRoom(back){
 }
 
 function signature(quiet=false){
- return '<section class="sig '+(quiet?'quiet ':'')+equipClass()+'">'+loadout()+'<div>'+badgeName()+(quiet?'':'<button id="statsFit">Closet</button><button id="closet">Prestige rewards ›</button>')+'</div></section>'
+ return '<section class="sig '+(quiet?'quiet ':'card36 ')+equipClass()+'">'+(quiet?'':landscape36(hunter().scene36,'stats'))+loadout()+'<div>'+badgeName()+(quiet?'':'<button id="statsFit">Closet</button><button id="closet">Prestige rewards ›</button>')+'</div></section>'
 }
 function wardrobe(back=lodge,startTier){
  const x=hunter(),max=Math.floor(x.prestige/25);
@@ -2694,6 +2780,7 @@ function wardrobe(back=lodge,startTier){
  const next=tier>4?choices.slice(0,1):choices;
  renderLearn(lessonBar('Prestige rewards')+'<div class="vault" style="--accent:'+a+'"><div class="flex"><button id="tierDown" aria-label="Previous reward" '+(tier===1?'disabled':'')+'>‹</button><div><small>PRESTIGE '+level+'</small><h2>'+(tier>4?auraName:labelArt(16+i))+'</h2></div><button id="tierUp" aria-label="Next reward" '+(tier>=Math.max(4,max+1)?'disabled':'')+'>›</button></div><div class="model">'+loadout(tier>4?{aura:tier}:{aura:tier,wings:i+1,avatar:6+i})+'</div>'+(tier<=4?'<div class="passive">'+(tier===4?'∞ Infinite lives · optional':'+1 passive life')+'</div>':'')+'<p>'+(open?'Unlocked · Prestige '+x.prestige:'Prestige '+x.prestige+' / '+level+' · '+(level-x.prestige)+' levels to go')+'</p>'+bar(Math.min(x.prestige,level),level)+'</div><div class="relicGrid">'+next.map(([kind,name,on],j)=>'<button '+(!open?'disabled':'')+' aria-pressed="'+on+'"><small>'+kind+'</small><strong>'+name+'</strong><em>'+(!open?'Locked':on?'Remove':'Equip')+'</em></button>').join('')+'</div>'+(open&&tier<=4?'<button id="wearSet" class="main">Equip full set</button>':'')+'<p class="sub">Earn one prestige level for every three boss wins. After 100, every 25 levels unlocks a new eclipse aura color.</p><div id="outfit"></div>');
  $('tag').textContent='Hunter Camp';$('prev').onclick=back;
+ page.querySelector('.vault').redrawLook=$('outfit').redrawLook=draw;
  $('tierDown').onclick=()=>{tier--;draw()};$('tierUp').onclick=()=>{tier++;draw()};
  function refresh(){
  $('outfit').innerHTML='<small class="mint">CURRENT LOOK</small>'+signature(true);
@@ -2739,7 +2826,12 @@ function portrait(n){
  if(n!==5)face+=mirror('<ellipse cx="34" cy="85" rx="8" ry="4.5" fill="#fc7988" stroke="none"/>');
  return '<svg class="kitty" viewBox="0 0 128 128" aria-hidden="true" stroke="#161530" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">'+mirror('<g class="flickEar">'+ears+'</g>')+'<path d="M13 76C8 4 120 4 115 76" fill="none" stroke-width="14"/><path d="M13 76C8 4 120 4 115 76" stroke="'+trim+'" stroke-width="7" fill="none"/>'+face+mirror('<rect x="5" y="57" width="20" height="35" rx="9" fill="'+band+'"/><rect x="12" y="54" width="14" height="41" rx="7" fill="'+trim+'"/><path d="M18 62V70" stroke="#fff" opacity=".6" stroke-width="3"/>')+'</svg>'
 }
-function editPlayer(){
+function editPlayer(returnTo){
+ const finish=typeof returnTo==='function'?returnTo:()=>menu(5);
+ let goingToCloset=false;
+ function openCloset(){
+  closetRoom(finish,()=>editPlayer(finish))
+ }
  const old=player(),x=hunter(),slots=['Frame','Nameplate'];
  const current=k=>gearId(x,k)??-1;
  const draft={Avatar:old.avatar,Title:x.title,Frame:current('Frame'),Nameplate:current('Nameplate')};
@@ -2760,7 +2852,7 @@ function editPlayer(){
   return '<div id="grid'+k+'" class="frames33">'+choices(k,rows)+'</div>'
  }
  openSheet('Player profile',`<form id="playerForm" novalidate>
- <div id="preview33"><div id="playerPreview" class="miniFrame"></div><div id="identity33"><div class="heroName"><bdi></bdi>${x.prestige?medal(x.prestige):''}</div><div id="title33" class="honor"></div></div></div>
+ <div id="preview33"><button id="playerPreview" type="button" class="miniFrame" aria-label="Open Closet"></button><div id="identity33"><div class="heroName"><bdi></bdi>${x.prestige?medal(x.prestige):''}</div><div id="title33" class="honor"></div></div></div>
  <div class="switch33" id="tabs33" role="group" aria-label="Profile category">${['Avatar','Titles','Frames'].map(t=>'<button type="button" aria-controls="pane'+t+'">'+t+'</button>').join('')}</div>
  <div id="scroll33">
  <div id="paneAvatar"><div class="flex"><label for="screenName">Screen name</label><small id="remaining"></small></div><input id="screenName" autocomplete="nickname" placeholder="Enter your name" maxlength="20" dir="auto" required>
@@ -2769,9 +2861,12 @@ function editPlayer(){
  <div id="paneFrames"><div class="switch33" id="slot33" role="group" aria-label="Frame type"><button type="button" aria-controls="gridFrame">Avatar frame</button><button type="button" aria-controls="gridNameplate">Name frame</button></div>
  ${slots.map(frames).join('')}</div></div>
  <div id="actions33"><div id="leave33" hidden><strong>Save before exit?</strong><button type="button" id="discard33">No</button></div><button type="submit" class="main" id="confirmPlayer">Save profile</button></div></form>`);
+ modal.querySelector('.close').insertAdjacentHTML('beforebegin','<button type="button" id="profileFit">'+campArt('closet')+'Closet</button>');
  const input=$('screenName'),form=$('playerForm'),confirm=$('confirmPlayer'),scroll=$('scroll33');
  input.value=old.name;
  function exitPrompt(on){
+  if(!on)goingToCloset=false;
+  $('leave33').querySelector('strong').textContent=goingToCloset?'Save before Closet?':'Save before exit?';
   $('leave33').hidden=!on;confirm.textContent=on?'Yes':'Save profile'
  }
  function switchTo(id,n){
@@ -2803,19 +2898,22 @@ function editPlayer(){
   draft[k]=i;update()
  });
  input.oninput=namePreview;input.onfocus=()=>{if(input.value==='Player')input.select()};
- $('discard33').onclick=closeSheet;
- modal.requestExit=()=>{
-  if(cleanName(input.value)===old.name&&draft.Avatar===old.avatar&&draft.Title===x.title&&slots.every(k=>draft[k]===current(k)))return closeSheet();
+ $('discard33').onclick=()=>goingToCloset?openCloset():closeSheet();
+ function leaveProfile(toCloset){
+  if(cleanName(input.value)===old.name&&draft.Avatar===old.avatar&&draft.Title===x.title&&slots.every(k=>draft[k]===current(k)))return toCloset?openCloset():closeSheet();
   if(!cleanName(input.value)){switchTo('tabs33',0);input.focus()}
-  exitPrompt(true)
- };
+  goingToCloset=toCloset;exitPrompt(true)
+ }
+ $('playerPreview').onclick=$('profileFit').onclick=()=>leaveProfile(true);
+ modal.requestExit=()=>leaveProfile(false);
  form.onsubmit=e=>{
   e.preventDefault();
   const next={name:cleanName(input.value),avatar:draft.Avatar};
   if(!validPlayer(next)||!Object.entries(draft).every(([k,i])=>available(k,i)))return;
   const wear=x.wear.filter(i=>!slots.includes(goods[i][0])||draft[goods[i][0]]===i);
   for(const k of slots)if(draft[k]>=0&&!wear.includes(draft[k]))wear.push(draft[k]);
-  x.wear=wear;x.title=draft.Title;db.player=next;save();closeSheet();menu(5)
+  x.wear=wear;x.title=draft.Title;db.player=next;save();closeSheet();finish();
+  if(goingToCloset)openCloset()
  };
  update()
 }
@@ -3294,7 +3392,7 @@ function sampleCall(id,pet,boss=false,attack=false){
 }
 function battleMix(ctx,out,ok,details){
  const {n,boss,source,slain,assist,blocked}=details;
- const fx=paintSound(ctx,out),t=ctx.currentTime+.012,pet=hunter().pet;
+ const fx=paintSound(ctx,out),t=ctx.currentTime+.012,pet=details.pet??hunter().pet;
  const hit=t+(reduce()?.054:ok?.181:.316);
  if(ok){
   if(source==='pet')fx.pet(pet,t,true);
@@ -3504,7 +3602,7 @@ function fittingCard(x,id){
  const slot=goods[id][0],avatar=slot==='Avatar'?goodAvatar(id):player().avatar;
  const preview={...x,avatar,wear:slot==='Avatar'?x.wear:[...x.wear.filter(n=>goods[n][0]!==slot),id]};
  const lives=y=>endless(y)?'∞':stock(y);
- return '<section class="tradeLook"><div id="mirror" class="'+equipClass(preview)+'">'+loadout(preview)+'</div><div id="fitName">'+badgeName(preview,avatar)+'</div></section><div class="tradeStats"><span>♥ Lives　'+lives(x)+' → '+lives(preview)+'</span><span>⚔ Auto-slashes　'+bladePower(x)+' → '+bladePower(preview)+'</span></div>'
+ return '<section class="tradeLook" data-item="'+id+'"><div id="mirror" class="'+equipClass(preview)+'">'+loadout(preview)+'</div><div id="fitName">'+badgeName(preview,avatar)+'</div></section><div class="tradeStats"><span>♥ Lives　'+lives(x)+' → '+lives(preview)+'</span><span>⚔ Auto-slashes　'+bladePower(x)+' → '+bladePower(preview)+'</span></div>'
 }
 
 const goods=[
@@ -3623,7 +3721,7 @@ function hatchery(journal=false){
  return '<div class="petInfo" style="--shine:'+petColors[t]+'"><small>'+petTiers[t]+'</small><h2>'+name+'</h2><strong>'+skill+'</strong><p>'+desc+'</p></div>'
  }
  if(journal){
- nest.innerHTML='<div class="flex"><h2>Pet bestiary</h2><strong>'+x.pets.length+' / '+petBook.length+'</strong></div>'+bar(x.pets.length,petBook.length)+'<p class="sub">Tap a pet to see its talent. One equipped pet fights beside you. Every submitted answer counts as one turn.</p>'+petTiers.map((name,t)=>'<h3 style="color:'+petColors[t]+'">'+name+' · '+petOdds[t]+'%</h3><div class="petShelf">'+petBook.map(([label,tier,,skill],i)=>t===tier?'<button data-pet="'+i+'" style="--shine:'+petColors[t]+'" aria-pressed="'+(x.pet===i)+'">'+petLook(i)+'<strong>'+(campaign().pets.includes(i)?'✦ ':'')+label+'</strong><small>'+skill+'</small><em>'+(x.pet===i?'Equipped':x.pets.includes(i)?'Owned':'Undiscovered')+'</em></button>':'').join('')+'</div>').join('');
+ nest.innerHTML='<div class="flex"><h2>Pet bestiary</h2><strong>'+x.pets.length+' / '+petBook.length+'</strong></div>'+bar(x.pets.length,petBook.length)+'<p class="sub">Tap a pet to see its talent. One equipped pet fights beside you. Every submitted answer counts as one turn.</p>'+petTiers.map((name,t)=>'<h3 style="color:'+petColors[t]+'">'+name+' · '+petOdds[t]+'%</h3><div class="petShelf">'+petBook.map(([label,tier,,skill],i)=>t===tier?'<button class="'+(x.pets.includes(i)?'':'locked35')+'" data-pet="'+i+'" style="--shine:'+petColors[t]+'" aria-pressed="'+(x.pet===i)+'">'+petLook(i)+'<strong>'+(campaign().pets.includes(i)?'✦ ':'')+label+'</strong><small>'+skill+'</small><em>'+(x.pet===i?'Equipped':x.pets.includes(i)?'Owned':'Undiscovered')+'</em></button>':'').join('')+'</div>').join('');
  nest.querySelectorAll('[data-pet]').forEach(el=>el.onclick=()=>{
  const i=+el.dataset.pet,t=petBook[i][1],at=window.scrollY;
  openSheet('Pet bestiary','<div class="petBio" style="--shine:'+petColors[t]+'">'+petLook(i)+card(i)+'<p class="sub">Hatch chance · '+petOdds[t]+'% ÷ '+petBook.filter(a=>a[1]===t).length+' '+petTiers[t]+' pets</p>'+(x.pets.includes(i)?'<button class="main" id="partner">'+action(i)+'</button>':'<p>Undiscovered</p>')+'</div>');
@@ -3750,7 +3848,7 @@ function masterArt(i){
 function armory(selected=gearId(hunter(),'Sword'),back=lodge){
  const x=hunter(),v=campaign(),swords=goods.map((g,i)=>i).filter(i=>goods[i][0]==='Sword');
  const id=selected??x.owned.find(i=>swords.includes(i))??0,count=v.master[id]||0,rank=masteryLevel(id);
- renderLearn(lessonBar('Weapon mastery')+'<div class="top29"><small>THE FORGE · '+rank+'/5</small><h2>'+goods[id][1]+'</h2><div class="forge29">'+masterArt(id)+'</div><strong>'+count+' kills</strong>'+bar(Math.min(count,steps29[rank]||5000),steps29[rank]||5000)+'</div><select id="blade29" aria-label="Weapon">'+swords.map(i=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+goods[i][1]+(x.owned.includes(i)?' · '+(v.master[i]||0):' · Shop')+'</option>').join('')+'</select><button class="main" id="wear29">'+(!x.owned.includes(id)?'Visit weapon shop':gearId(x,'Sword')===id?'Equipped ✓':'Equip weapon')+'</button><p>Hunter and automatic weapon kills count for the equipped weapon. Pet kills are separate. Upgrades change the look only.</p>'+steps29.map((n,i)=>'<div class="flex line"><span>'+(rank>i?'✦ ':'◇ ')+perks29[i]+'</span><strong>'+n+'</strong></div>').join(''));
+ renderLearn(lessonBar('Weapon mastery')+'<div class="top29"><small>THE FORGE · '+rank+'/5</small><h2>'+goods[id][1]+'</h2><div class="forge29">'+masterArt(id)+'</div><strong>'+count+' kills</strong>'+bar(Math.min(count,steps29[rank]||5000),steps29[rank]||5000)+'</div><select id="blade29" aria-label="Weapon">'+swords.map(i=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+goods[i][1]+(x.owned.includes(i)?' · '+(v.master[i]||0):' · Shop')+'</option>').join('')+'</select><button class="main" id="wear29">'+(!x.owned.includes(id)?'Visit weapon shop':gearId(x,'Sword')===id?'Equipped ✓':'Equip weapon')+'</button><p>Hunter and automatic weapon kills count for the equipped weapon. Pet kills are separate. Upgrades change the look only.</p>'+steps29.map((n,i)=>'<div class="flex line '+(rank>i?'':'locked35')+'"><span>'+(rank>i?'✦ ':'◇ ')+perks29[i]+'</span><strong>'+n+'</strong></div>').join(''));
  $('tag').textContent='Hunter Camp';$('prev').onclick=back;$('blade29').onchange=e=>armory(+e.target.value,back);
  $('wear29').onclick=()=>{if(!x.owned.includes(id))return shop();x.wear=x.wear.filter(i=>goods[i][0]!=='Sword').concat(id);save();armory(id,back)}
 }
@@ -3811,7 +3909,7 @@ function worldMap(){
   if(i===7){content.innerHTML='<h2>'+(final?'Null Choir':'A hidden island')+'</h2><p>'+v.rift.filter(n=>n>=5).length+' / 7 corrupted regions cleared. '+(final?'The hidden hall is open.':'Win five times in each corrupted region to enter.')+'</p>'+(final?'<button class="main" id="hall29">Enter the Null Choir ›</button>':'');if(final)$('hall29').onclick=choirHall;return}
   const n=v.clears[i],r=v.rift[i];
   content.innerHTML='<small style="color:'+realmColors[i]+'">REGION '+(i+1)+' · '+n+' wins</small><h2>'+biomes[i]+'</h2>'+(open?bar(Math.min(5,n),5)+prizeButton(i)+'<button class="main" id="journey29">Start here ›</button>'+(n>=5?'<p>Corrupted trail · '+r+' wins</p>'+prizeButton(7+i)+'<button class="unit" id="rift29">Enter corrupted trail ›</button>':'<p>Win five times here to reveal the corrupted trail.</p>'):'<p>Clear '+biomes[i-1]+' first.</p>');
-  const set=dark=>{v.land=i;v.dark=dark;save();lodge();$('tune30').click();$('huntMode').scrollIntoView({block:'center'})};
+  const set=dark=>{v.land=i;v.dark=dark;save();lodge();setup36()};
   if(open)$('journey29').onclick=()=>set(false);
   if($('rift29'))$('rift29').onclick=()=>set(true);
   prizeEvents(content,()=>select(i))
@@ -3825,7 +3923,7 @@ function campLinks(){
  const x=hunter(),v=campaign();
  $('extra30').insertAdjacentHTML('afterbegin','<button id="map29">'+expeditionIcon(v.land)+'<span><small>WORLD MAP · '+v.clears.filter(n=>n>=5).length+'/7</small>'+(v.dark?'Corrupted · ':'')+biomes[v.land]+'</span>›</button><div class="tools29"><button id="arm29">⚔ Mastery</button><button id="tree29">♫ Skill tree</button>'+(x.pet>=0?'<button id="care29">♥ Pet bond</button>':'')+'</div>');
  $('trainer').insertAdjacentHTML('afterend','<details class="guide29"><summary>Speed bonuses & shiny odds</summary><p>The clock starts after the first sound ends. Under 1.5 seconds earns ×2 gems, under 3 earns ×1.5. Take as long as you need for full base rewards. Replays keep the first timer. Automatic kills earn base gems.</p><p>Shiny rolls are 1 in 250 monsters, 1 in 500 bosses and 1 in 100 eggs. Colors are cosmetic. A shiny duplicate unlocks the color and still earns its refund.</p></details>');
- $('map29').onclick=$('route29').onclick=worldMap;$('arm29').onclick=()=>armory();$('tree29').onclick=()=>skillTree();if($('care29'))$('care29').onclick=()=>care29(x.pet,lodge)
+ $('map29').onclick=worldMap;$('arm29').onclick=()=>armory();$('tree29').onclick=()=>skillTree();if($('care29'))$('care29').onclick=()=>care29(x.pet,lodge)
 }
 function rollOpal(odds){return random(odds)===0}
 function timedHit(ms){return ms<1500?2:ms<3000?1.5:1}
@@ -3947,6 +4045,7 @@ function hunter(){
  return db.quest
 }
 function verifyHunter(x,map,int,check){
+ check(x?.scene36===undefined||int(x.scene36,3));
  check(map(x)&&Number.isFinite(x.wallet)&&x.wallet>=0&&x.wallet<=1e12&&coins(x.wallet)===x.wallet&&(x.infinite===undefined||typeof x.infinite==='boolean')&&['kills','bosses','first','sharps'].every(k=>int(x[k]))&&typeof x.auto==='boolean');
  check(map(x.seen)&&Object.entries(x.seen).every(([k,v])=>/^\d{1,4}$/.test(k)&&+k<3335&&Array.isArray(v)&&v.length===3&&/^\d{4}-\d\d-\d\d$/.test(v[0])&&int(v[1])&&int(v[2])&&v[1]<=v[2]));
  if(!('pets' in x))x.pets=[];if(!('pet' in x))x.pet=-1;
@@ -4040,12 +4139,12 @@ function hunterAttack(stage,source,streak){
  if(reduce())return;
  const pick=q=>stage.querySelector(q),hero=pick('.traveler'),pet=pick('.buddy');
  const petHit=source==='pet'&&pet,charged=streak>=10,armed=!!pick('.grip .sword'),sweep=streak%2===0;
- const color=petHit?petColors[petBook[hunter().pet][1]]:forged[gearId(hunter(),'Sword')-47]&&!stage.matches('.wear-jade,.wear-frost')?forged[gearId(hunter(),'Sword')-47]:stage.matches('.wear-jade')?'#74ff9f':stage.matches('.wear-frost')?'#72ecff':charged?'#ffe982':streak>=7?'#8aeaff':streak>=5?'#ff843b':armed?getComputedStyle(pick('.sword')).color:'#ffcc83';
+ const color=petHit?petColors[petBook[stage.dataset.runPet??hunter().pet][1]]:forged[gearId(hunter(),'Sword')-47]&&!stage.matches('.wear-jade,.wear-frost')?forged[gearId(hunter(),'Sword')-47]:stage.matches('.wear-jade')?'#74ff9f':stage.matches('.wear-frost')?'#72ecff':charged?'#ffe982':streak>=7?'#8aeaff':streak>=5?'#ff843b':armed?getComputedStyle(pick('.sword')).color:'#ffcc83';
  stage.style.setProperty('--hitHue',color);
  if(petHit){
   tweenActor(pick('.petShade'),['none','translateX(-18%)','translateX(12cqw) scale(.66)','translateX(8cqw) scale(.83)','none'],510);
   tweenActor(pet,['none','translate(-18%,5%) rotate(-17deg)','translate(12cqw,-7cqh) rotate(16deg)','translate(8cqw,-4cqh)','none'],510);
-  projectile(stage,14,65,68,54,color,'petShot',petBolt(hunter().pet),55,155);
+  projectile(stage,14,65,68,54,color,'petShot',petBolt(+(stage.dataset.runPet??hunter().pet)),55,155);
  }else{
   const dash=source==='blade'?13:armed?16:20;
   tweenActor(hero,[{transform:'none'},{offset:.17,transform:'translateX(-2cqw) rotate(-9deg) scale(1.05,.91)'},{offset:.39,transform:'translate('+dash+'cqw,-2cqh) rotate(12deg)'},{offset:.50,transform:'translate('+dash+'cqw,-2cqh) rotate(12deg)'},{offset:.81,transform:'translateX(1cqw) rotate(-5deg)'},{transform:'none'}],505,0,'linear');
@@ -4095,9 +4194,67 @@ function retaliation(stage,blocked,revive,fatal){
  if(revive)setTimeout(()=>{if(stage.isConnected)petMove(stage,revive)},345)
 }
 
+// Refresh the look in place, without discarding the current exercise or its handlers.
+function repaint35(actor){
+ if(!actor.isConnected)return;
+ const host=actor.parentElement,stage=actor.closest('.huntStage');
+ const template=document.createElement('template');
+ template.innerHTML=loadout(stage?{pet:-1}:{});
+ const replacement=template.content.firstElementChild;
+ for(const k of [...host.classList])if(k.startsWith('wear-'))host.classList.remove(k);
+ host.classList.add(...equipClass().split(' ').filter(Boolean));
+ actor.replaceWith(replacement);
+ if(host.classList.contains('card36'))host.querySelector('.land36').outerHTML=landscape36(hunter().scene36);
+ const name=host.querySelector('.heroName');
+ if(name){
+  name.nextElementSibling?.classList.contains('honor')&&name.nextElementSibling.remove();
+  name.outerHTML=badgeName()
+ }
+}
+function tapCloset35(actor){
+ if(!actor.isConnected||actor.closest('#hub,#fitting'))return;
+ const shortcut=actor.closest('.lodge')?$('campFit'):actor.closest('#gearPreview')?$('openVault'):actor.closest('.sig:not(.quiet)')?$('statsFit'):null;
+ if(shortcut){shortcut.onclick();return}
+ const vault=actor.closest('.vault,#outfit');
+ if(vault){closetRoom(vault.redrawLook||(()=>repaint35(actor)));return}
+ if(modal.open){
+  if(!modal.contains(actor))return;
+  const children=[...modal.childNodes],exit=modal.requestExit,top=modal.scrollTop;
+  function restore(saved){
+   modal.replaceChildren(...children);modal.requestExit=exit;
+   if(!modal.open)modal.showModal();
+   if(saved){
+    if(actor.closest('.tradeLook')){
+     if($('gearPreview'))$('gearPreview').refreshShop35();
+     const i=+actor.closest('.tradeLook').dataset.item;
+     const stats=actor.closest('.tradeLook').nextElementSibling;
+     stats.remove();actor.closest('.tradeLook').outerHTML=fittingCard(hunter(),i)
+    }else repaint35(actor)
+   }
+   modal.scrollTop=top
+  }
+  closetRoom(()=>restore(true),()=>restore(false));return
+ }
+ closetRoom(()=>repaint35(actor));
+ if(actor.closest('.huntStage')){
+  modal.querySelector('.lessonTop small').textContent='Closet · Pet and bonuses change next hunt'
+ }
+}
+function closetTap35(e){
+ const a=e.target.closest?.('.traveler[role="button"]');
+ if(!a||e.defaultPrevented)return;
+ if(e.type==='keydown'){
+  if(e.repeat||!['Enter',' '].includes(e.key))return;
+  e.preventDefault()
+ }
+ tapCloset35(a)
+}
+document.addEventListener('click',closetTap35);
+document.addEventListener('keydown',closetTap35);
+
 function loadout(opts={}){
  const x={...hunter(),...opts},item=t=>gearId(x,t),f=x.fit||fitBase;
- return '<div class="traveler" '+tailoring(f,x)+' aria-hidden="true">'+crest29(x.sigil)+petBuddy(x.pet)+halo(opts.aura??hunter().aura)+mantle(opts.wings??hunter().wings)+'<div class="walker"><i><span class="boot"></span></i><i><span class="boot"></span></i><span class="hips30"></span><b></b><span class="neck30"></span><em></em>'+outfit(item('Outfit'))+liveHead(opts.avatar??player().avatar)+'<span class="arm30 left30"><span class="palm"></span></span><span class="arm30 right30"><span class="grip">'+masterArt(item('Sword'))+'<span class="palm"></span></span></span><span class="bandSkin"></span></div><div class="petFly">'+(x.wear.includes(9)?'<svg viewBox="0 0 55 40"><path fill="#bd99ff" stroke="#241541" stroke-width="3" d="M2 7Q17 7 22 15L25 9L31 15Q40 6 53 7L48 26Q42 20 35 30Q27 40 20 30Q11 20 7 26Z"/><circle cx="23" cy="23" r="2"/><circle cx="31" cy="23" r="2"/></svg>':'★')+'</div></div>'
+ return '<div class="traveler" '+tailoring(f,x)+(opts.inMirror?' aria-hidden="true"':' role="button" tabindex="0" aria-label="Open Closet"')+'>'+crest29(x.sigil)+petBuddy(x.pet)+halo(opts.aura??hunter().aura)+mantle(opts.wings??hunter().wings)+'<div class="walker"><i><span class="boot"></span></i><i><span class="boot"></span></i><span class="hips30"></span><b></b><span class="neck30"></span><em></em>'+outfit(item('Outfit'))+liveHead(opts.avatar??player().avatar)+'<span class="arm30 left30"><span class="palm"></span></span><span class="arm30 right30"><span class="grip">'+masterArt(item('Sword'))+'<span class="palm"></span></span></span><span class="bandSkin"></span></div><div class="petFly">'+(x.wear.includes(9)?'<svg viewBox="0 0 55 40"><path fill="#bd99ff" stroke="#241541" stroke-width="3" d="M2 7Q17 7 22 15L25 9L31 15Q40 6 53 7L48 26Q42 20 35 30Q27 40 20 30Q11 20 7 26Z"/><circle cx="23" cy="23" r="2"/><circle cx="31" cy="23" r="2"/></svg>':'★')+'</div></div>'
 }
 function campArt(type){
  const graphics={
@@ -4181,12 +4338,88 @@ function vista32(place,wide=false){
  <g class="sparks32">${repeat(26,i=>`<circle cx="${i*53%220-12}" cy="${140-i*33%101}" r="${i%3*.5+.7}" fill="${light}"/>`)}</g></svg>`;
 }
 
+const campScenes36=['Moonrise Keep','Sakura Shrine','Northern Lights','Void Eclipse'];
+function landscape36(n=0,tag='card'){
+ const [night,sky,sun,far,mid,near,spark]=[
+  ['#181447','#674899','#ffad83','#824878','#39295d','#191335','#ffe395'],
+  ['#43174c','#d75285','#ffc580','#c14a61','#702759','#321332','#ffd1e5'],
+  ['#071734','#165393','#3abacf','#3661a2','#183b74','#081e41','#98fff2'],
+  ['#120c2b','#59157b','#f45ae1','#661e86','#331055','#130c27','#efa6ff']
+ ][n];
+ const repeat=(num,f)=>Array.from({length:num},(_,i)=>f(i)).join('');
+ const id='art36'+tag+n;
+ const castle=n===0,shrine=n===1,ice=n===2,voided=n===3;
+ const moonX=voided?239:shrine?262:castle?266:245;
+ const pine=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" fill="${c}" d="M-16 0L-6 -16H-13L-4 -32H-9L0 -55L10 -32H5L13 -16H7L17 0Z"/>`;
+ const tower=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="${mid}" d="M-10 76V0H-15L0 -36L15 0H10V76Z"/><path fill="${near}" d="M-10 76V0H-15L0 -36L-3 -1H1V76Z"/><path fill="${spark}" d="M3 6H6V15H3ZM3 22H6V29H3ZM-5 6H-2V15H-5Z"/><path d="M0 -33V-49L21 -44L1 -39" fill="${voided?'#ff6afe':'#ff6c75'}" stroke="${mid}"/></g>`;
+ const peaks=`<path fill="${far}" d="M0 93L52 56L112 98L177 36L222 84L265 61L298 87L356 40L414 95V140H0Z"/><path fill="${ice?'#bdeaff':'#fff1d9'}" opacity="${ice?.92:.37}" d="M132 79L177 36L211 72L177 55L164 68L168 57ZM322 68L356 40L390 74L356 57L352 65L343 58Z"/>`;
+ let feature='';
+ if(castle||voided){
+  feature=tower(177,86,.59)+tower(205,67,1.04)+tower(228,84,.62)+tower(246,90,.45)+
+  `<path fill="${mid}" d="M165 120V98H174V93H183V98H192V87H216V93H229V90H240V96H251V123Z"/><path fill="${spark}" d="M200 113V99Q205 88 210 99V113Z"/>`;
+  if(voided)feature+=repeat(8,i=>`<g transform="translate(${140+i*34} ${40+i*29%59}) rotate(21)"><path fill="#231040" stroke="#d762fe" stroke-width=".7" d="M0 -13L6 0L0 12L-5 0Z"/><path fill="#8138bc" d="M0 -13L6 0L0 5Z"/></g>`);
+ }else if(shrine){
+  feature=`<g transform="translate(224 68)" fill="#782343" stroke="#411237" stroke-width="2"><path d="M-28 50L-25 -6H-17L-20 50ZM17 -6H25L29 50H21Z"/><path d="M-40 -9Q0 -1 40 -9L37 -1Q0 5 -37 -1ZM-33 9H33V14H-33Z"/><path fill="#351132" d="M-44 -15Q0 -6 44 -15L40 -9Q0 -1 -40 -9Z"/><path fill="#ffbd47" d="M-4 0H4V10H-4Z"/></g>
+  ${repeat(7,i=>`<g transform="translate(${166+i*20} ${99+i%2*6})"><path d="M0 0V17" stroke="#44203a" stroke-width="3"/><rect x="-3" y="-4" width="6" height="9" rx="2" fill="#fff3a6"/><path d="M-6 -4H6L0 -9Z" fill="#4f1036"/></g>`)}`;
+ }else feature=repeat(15,i=>pine(i*26,120+i*11%9,.32+i*17%45/100,mid));
+ return `<svg class="land36" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${night}"/><stop offset=".44" stop-color="${sky}"/><stop offset=".69" stop-color="${sun}"/><stop offset="1" stop-color="${mid}"/></linearGradient><linearGradient id="${id}wave" x2="0" y2="1"><stop stop-color="#40ffff" stop-opacity="0"/><stop offset=".8" stop-color="#51ffd3" stop-opacity=".82"/><stop offset="1" stop-color="#4adffd" stop-opacity="0"/></linearGradient></defs>
+ <path fill="url(#${id})" d="M0 0H400V160H0Z"/>
+ ${ice?'<path class="wave36" fill="url(#'+id+'wave)" d="M60 -30H380L340 74Q266 12 209 57T28 55Z"/><path opacity=".52" fill="url(#'+id+'wave)" d="M152 -30H393V49Q308 12 212 69Z"/>':''}
+ <circle cx="${moonX}" cy="53" r="53" fill="${spark}" opacity=".09"/><circle cx="${moonX}" cy="53" r="41" fill="${spark}" opacity=".2"/><circle cx="${moonX}" cy="53" r="33" fill="${voided?'#1a0c31':ice?'#cefffa':'#ffefb5'}" stroke="${spark}" stroke-width="${voided?3:1}"/>
+ ${voided?'<ellipse cx="239" cy="53" rx="69" ry="9" transform="rotate(-18 239 53)" stroke="#ff8afa" stroke-width="2" fill="none"/>':''}
+ <path fill="${sun}" opacity=".42" d="M136 61L252 59L237 64H162ZM268 36L386 34L315 39H272Z"/>
+ ${repeat(32,i=>`<circle cx="${(i*139)%400}" cy="${(i*37)%74}" r="${i%3*.35+.4}" fill="${spark}"/>`)}
+ ${peaks}<path fill="${mid}" d="M0 70L72 96L136 71L200 117L267 88L330 109L400 64V135H0Z"/>
+ <path fill="${sky}" d="M0 114H400V160H0Z"/>${feature}
+ <path fill="${near}" d="M0 93Q70 121 128 109T247 111L272 123L0 133ZM400 80L310 117L265 134L163 146L0 150V160H400Z"/>
+ ${repeat(9,i=>`<path fill="${spark}" opacity=".6" d="M${178+i*17%55} ${125+i*2}h${i*11%38+8}l-11 1h-28Z"/>`)}
+ ${shrine?`<path fill="#39122e" d="M400 0H354L368 48L288 4L358 58L398 128Z"/>${repeat(24,i=>`<circle cx="${405-i*43%111}" cy="${(i*11%38)-15}" r="${10+i%8}" fill="${['#8f2658','#f27d9e','#ffacc2'][i%3]}"/>`)}`:repeat(8,i=>pine(350+9*i,128+i%3*5,.8+i*17%120/100,near))}
+ <g class="glints32">${repeat(7,i=>`<path transform="translate(${150+i*39} ${14+i*41%81})" fill="${spark}" d="M0 -5L1 -1L4 0L1 1L0 5L-1 1L-4 0L-1 -1Z"/>`)}</g>
+ <g class="dust36">${repeat(19,i=>`<ellipse cx="${105+i*57%295}" cy="${18+i*39%132}" rx="${shrine?3:1.6}" ry="1.3" fill="${spark}" transform="rotate(-24 ${105+i*57%295} ${18+i*39%132})"/>`)}</g></svg>`
+}
+// Keep setup choices while visiting the map or changing a look.
+const selections36=new WeakMap();
+function setupState36(){
+ const x=hunter();
+ if(!selections36.has(x))selections36.set(x,{mode:0,level:null,keys:[0,0,0,0,0,0]});
+ return selections36.get(x)
+}
+function huntSummary36(){
+ const {mode:m,level,keys}=setupState36(),l=level??db.level,k=keys[m],best=huntBest(m,l,k);
+ $('scorePreview').textContent='Best · '+best;
+ $('run30').textContent=hunts[m]+' · '+levels[l]+' · '+huntPoolName(m,k);
+ if(modal.open&&$('best36'))$('best36').textContent='Personal best · '+best+' slain'
+}
+function setup36(){
+ const v=campaign(),prefs=setupState36();
+ openSheet('Hunt setup','<div class="campBox" id="setup36"><label>Hunt<select id="huntMode">'+hunts.map((n,i)=>'<option value="'+i+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><button class="pill29" id="route29">'+(v.dark?'Corrupted · ':'')+biomes[v.land]+' · Change</button><div id="best36"></div><button class="main" id="go36">Go →</button></div>');
+ const mode=$('huntMode'),difficulty=$('difficulty');
+ mode.value=prefs.mode;difficulty.selectedIndex=prefs.level??db.level;
+ function change(){
+  const m=prefs.mode=+mode.value;
+  $('rule').textContent=['Name each note. A miss costs one life.','Identify the distance between two notes.','Recognize chord quality by ear.','Identify a rhythm over four beats.','Enter the whole phrase, starting with the first note.','Switch skills every encounter. The selected scale applies to pitch and melody.'][m];
+  $('huntKey').hidden=m===3;
+  $('huntKey').innerHTML=m===3?'':chooseKey([0,1,2,0,4,4][m]);
+  const k=$('keyChoice');
+  if(k){k.value=prefs.keys[m];k.onchange=()=>{prefs.keys[m]=+k.value;huntSummary36()}}
+  huntSummary36()
+ }
+ mode.onchange=change;difficulty.onchange=()=>{prefs.level=difficulty.selectedIndex;huntSummary36()};change();
+ function dismiss(){closeSheet();modal.replaceChildren()}
+ modal.requestExit=dismiss;
+ $('route29').onclick=()=>{dismiss();worldMap();$('prev').onclick=()=>{lodge();setup36()}};
+ $('go36').onclick=()=>{
+  const m=+mode.value,k=+($('keyChoice')?.value||0),l=difficulty.selectedIndex;
+  dismiss();huntRun(m,k,l)
+ }
+}
+
 function campMarkup(x){
  const ready=x.bosses>=3*(x.prestige+1),v=campaign(x);
- return '<div class="lodge"><section class="campHero '+equipClass()+'">'+loadout()+'<small>HUNTER CAMP</small>'+badgeName()+'<p>'+crystal+' '+x.wallet+' gems · '+x.kills+' slain</p><button id="campFit">'+campArt('closet')+'Closet</button></section>'+
+ return '<div class="lodge"><section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+'<small>HUNTER CAMP</small>'+badgeName()+'<p>'+crystal+' '+x.wallet+' gems · '+x.kills+' slain</p><div class="bubble36"><button id="campFit">'+campArt('closet')+'Closet</button><button id="changeScene36" aria-label="Change player card scene"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="9" r="2" fill="#ffe276"/><path d="M3 18L9 12L12 15L17 9L22 18Z" fill="#b9fff0"/></svg>Scenes</button></div></section>'+
  '<div class="loadStats"><span>♥ '+(endless(x)?'∞':stock(x))+(stock(x)===1?' life':' lives')+'</span><span>⚔ '+bladePower(x)+(bladePower(x)===1?' auto-slash':' auto-slashes')+'</span><span id="scorePreview"></span></div>'+
- '<div class="launch30"><button class="main" id="begin">Start hunt →<small id="run30"></small></button><button id="tune30" aria-expanded="false" aria-controls="set30">'+campArt('tune')+'Setup</button></div>'+
- '<div class="campBox" id="set30" hidden><label>Hunt<select id="huntMode">'+hunts.map((n,i)=>'<option value="'+i+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><button class="pill29" id="route29">'+(v.dark?'Corrupted · ':'')+biomes[v.land]+' · Change</button><button id="done30">Done ✓</button></div>'+
+ '<div class="launch30"><button class="main" id="begin">Start hunt →<small id="run30"></small></button></div>'+
  '<div class="dest30"><button id="nestLink">'+vista32('nest')+'Hatchery<small>50 gems</small></button><button id="tavern">'+vista32('inn')+'Tavern<small>Test your luck</small></button><button id="prestige" class="'+(ready?'ready':'')+'">'+vista32('royal')+medal(x.prestige)+'Prestige<small>'+(ready?'Claim level '+(x.prestige+1):(x.bosses-x.prestige*3)+'/3 bosses')+'</small></button></div>'+
  '<button id="store">'+vista32('shop')+'<span>Shop<small>Weapons, outfits &amp; more</small></span>›</button>'+
  '<div id="extra30"></div><div class="links30"><button id="petList">Pet bestiary · '+x.pets.length+'/'+petBook.length+'</button><button id="seeRelics">Prestige rewards</button></div><button id="trainer" class="ghost">♫ Practice weak notes</button>'
@@ -4196,18 +4429,17 @@ function lodge(){
  const x=hunter();
  renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map &amp; drop rates</summary><p>A miss costs one life. All lives refill each hunt. Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest. Only defeated monsters count toward your best.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+rarity.map((r,j)=>'<div class="line flex" style="color:'+tints[j]+'"><span>'+r+' · '+odds[j]+'%</span><small>'+drops[j]+' gems</small></div>').join('')+'</details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
  campLinks();
- const toggleSetup=()=>{const b=$('tune30'),box=$('set30');box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);if(box.hidden)b.focus({preventScroll:true})};
- $('tune30').onclick=$('done30').onclick=toggleSetup;
- if($('campFit'))$('campFit').onclick=()=>closetRoom(lodge);$('tag').textContent='Arcade';$('prev').onclick=()=>menu(0);
- const mode=()=>+$('huntMode').value,level=()=>$('difficulty').selectedIndex,key=()=>+($('keyChoice')?.value||0);
- const preview=()=>{$('scorePreview').textContent='Best · '+huntBest(mode(),level(),key());$('run30').textContent=hunts[mode()]+' · '+levels[level()]+' · '+huntPoolName(mode(),key())};
- function change(){
- const m=mode();$('rule').textContent=['Name each note. A miss costs one life.','Identify the distance between two notes.','Recognize chord quality by ear.','Identify a rhythm over four beats.','Enter the whole phrase, starting with the first note.','Switch skills every encounter. The selected scale applies to pitch and melody.'][m];
- $('huntKey').innerHTML=m===3?'':chooseKey([0,1,2,0,4,4][m]);if($('keyChoice'))$('keyChoice').onchange=preview;preview()
+ function refreshCamp(){
+  const top=window.scrollY;lodge();window.scrollTo(0,top)
  }
- $('huntMode').onchange=change;$('difficulty').onchange=preview;change();
+ $('changeScene36').onclick=()=>closetRoom(refreshCamp,closeSheet,true);
+ const hero=page.querySelector('.lodge .campHero');
+ hero.querySelector('.heroName').insertAdjacentHTML('beforeend','<button id="campProfile" aria-label="Edit player profile"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#e6d6ff" d="M3 16L16 3L21 8L8 21L2 22ZM18 1L20 0L24 4L23 6Z"/></svg></button>');
+ $('campProfile').onclick=()=>editPlayer(refreshCamp);
+ $('campFit').onclick=()=>closetRoom(refreshCamp);$('tag').textContent='Arcade';$('prev').onclick=()=>menu(0);
+ huntSummary36();
  $('nestLink').onclick=()=>hatchery();$('petList').onclick=()=>hatchery(true);$('tavern').onclick=tavern;
- $('begin').onclick=()=>huntRun(mode(),key(),level());$('seeRelics').onclick=()=>wardrobe();$('prestige').onclick=prestigeRoom;$('dex').onclick=()=>bestiary();$('store').onclick=()=>shop();$('badges').onclick=()=>titleRoom();$('trainer').onclick=()=>training()
+ $('begin').onclick=setup36;$('seeRelics').onclick=()=>wardrobe();$('prestige').onclick=prestigeRoom;$('dex').onclick=()=>bestiary();$('store').onclick=()=>shop();$('badges').onclick=()=>titleRoom();$('trainer').onclick=()=>training()
 }
 function bestiary(royal=false){
  const data=hunter(),x=royal?{seen:data.royals,recent:[]}:data,seen=Object.keys(x.seen).length,total=royal?6250:3335;
@@ -4303,11 +4535,12 @@ function shop(initial='Sword'){
  const active=i=>goods[i][0]==='Avatar'?player().avatar===goodAvatar(i):x.wear.includes(i);
  const icon=i=>{const [type,,,sym]=goods[i];return type==='Charm'?charm(i):type==='Nameplate'?plateArt(i):type==='Frame'?borderArt(i):type==='Avatar'?portrait(goodAvatar(i)):type==='Sword'?masterArt(i):type==='Outfit'?outfit(i):'<b>'+sym+'</b>'};
  function draw(){
+ $('gearPreview').refreshShop35=draw;
  $('gearPreview').innerHTML='<div class="campHero '+equipClass()+'">'+vista32('shop',true)+loadout()+badgeName()+'<small>YOUR WALLET</small><h2>'+crystal+' '+x.wallet+' gems</h2></div>';
  picker.querySelector('strong').textContent=filter;
  list.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(filter===el.textContent)));
   $('gearHint').textContent=({'Night market':'Rare Void Collection · Preview every piece in Closet.',Nameplate:'Wear a username frame alongside your avatar frame.',Outfit:'One outfit stacks with one equipped charm. Unequipping it removes its bonus next hunt.',Sword:'A correct kill triggers auto-slashes. Each takes one boss heart. Free kills don’t chain.',Charm:'Equip one heart charm for extra lives each hunt.',Frame:'Choose a profile border. Prestige frames unlock automatically.'})[filter]||'';
- page.querySelector('.goods').innerHTML=goods.map(([type,label,cost],i)=> (filter==='Night market'?!darkStock(i):type!==filter)?'':'<button data-id="'+i+'" class="'+(darkStock(i)?'vaultDark ':'')+(powerLabel(i)?'blessed':gift(i)?'gifted':cost>=150?'mythic':'')+'" aria-pressed="'+active(i)+'"><div class="displayCase">'+icon(i)+'</div>'+(darkStock(i)?'<span class="vaultTag">✦ NOCTURNE</span>':'')+label+powerLabel(i)+'<em>'+(active(i)?'Remove':x.owned.includes(i)?'Equip':gift(i)?'Prestige '+gift(i):cost.toLocaleString('en-US')+' gems')+'</em></button>').join('');
+ page.querySelector('.goods').innerHTML=goods.map(([type,label,cost],i)=> (filter==='Night market'?!darkStock(i):type!==filter)?'':'<button data-id="'+i+'" class="'+(x.owned.includes(i)?'':'locked35 ')+(darkStock(i)?'vaultDark ':'')+(powerLabel(i)?'blessed':gift(i)?'gifted':cost>=150?'mythic':'')+'" aria-pressed="'+active(i)+'"><div class="displayCase">'+icon(i)+'</div>'+(darkStock(i)?'<span class="vaultTag">✦ NOCTURNE</span>':'')+label+powerLabel(i)+'<em>'+(active(i)?'Remove':x.owned.includes(i)?'Equip':gift(i)?'Prestige '+gift(i):cost.toLocaleString('en-US')+' gems')+'</em></button>').join('');
  page.querySelectorAll('.goods button').forEach(b=>b.onclick=()=>{
  const i=+b.dataset.id,[category,label,price]=goods[i];
  function equip(){
@@ -4368,21 +4601,22 @@ function huntRun(mode,key,l){
  const v=campaign(x),weapon=gearId(x,'Sword'),startZone=v.land,corrupt=v.dark;
  let bonusText='',shiny=false,shadow=false;
  let stage,score=0,earned=0,code=-1,rank,boss,hp,zone,miss=null,streak=0;
- let lives=stock(x),charges=0,petCharges=0;const power=bladePower(x);
-  const ally=petBook[x.pet],talent=ally?.[2],manual=['hint','swap','cut'].includes(talent);
+ const runPet=x.pet,runMax=stock(x);
+ let lives=runMax,charges=0,petCharges=0;const power=bladePower(x);
+  const ally=petBook[runPet],talent=ally?.[2],manual=['hint','swap','cut'].includes(talent);
  let turns=0,readyAt=0,revived=false;
  function petStatus(){
  if(!ally)return;
  const wait=Math.max(0,readyAt-turns),period=talent==='luck'?3:10;
  const state=manual||talent==='guard'?(wait?wait+' turns':'Ready'):talent==='gold'?'2× gems':['heal','rebirth'].includes(talent)?(revived?'Used':lives===Infinity?'∞ active':'Ready'):period-turns%period+' to go';
- $('talent').innerHTML=petLook(x.pet)+'<span>'+ally[0]+' · '+ally[3]+'</span><strong>'+state+'</strong>';
+ $('talent').innerHTML=petLook(runPet)+'<span>'+ally[0]+' · '+ally[3]+'</span><strong>'+state+'</strong>';
  $('talent').disabled=manual&&wait>0;
  $('talent').onclick=()=>openSheet(ally[0],'<h2>'+ally[3]+'</h2><p>'+ally[4]+'</p><p>Turn '+(turns+1)+' · '+state+'</p>')
  }
  function petFeedback(){petMove(stage,manual?talent:'attack')}
  const runLabel=hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key);
  function finish(){
-  renderLearn('<section class="campHero '+equipClass()+'">'+loadout()+badgeName()+'<small>'+(score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+' · Best '+huntBest(mode,l,key)+'</p></section><p class="center">'+runLabel+'</p><button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
+  renderLearn('<section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+badgeName()+'<small>'+(score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+' · Best '+huntBest(mode,l,key)+'</p></section><p class="center">'+runLabel+'</p><button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
   $('retry').onclick=()=>huntRun(mode,key,l);$('leave').onclick=()=>menu(0);$('toCamp').onclick=lodge;if(miss)$('redemption').onclick=()=>training(miss)
  }
  function encounter(oldStage){
@@ -4393,11 +4627,11 @@ function huntRun(mode,key,l){
   if(!boss)x.recent=[code,...x.recent.filter(n=>n!==code)].slice(0,30);save();
   if(!oldStage){
    renderLearn(lessonBar(hunts[mode]+' Hunt')+'<div class="huntHud"><span class="bank">'+crystal+'<strong id="gemCount">0</strong></span><span id="kills">0 slain</span><span id="hpLeft"></span><span id="edge"></span><span>Best <strong id="gemBest">'+before+'</strong></span></div><section class="ask center huntStage '+equipClass()+'">'+huntPanel(code,score)+'</section><div class="flex zoneRow"><strong id="locationName"></strong><span id="hearts"></span></div><div id="questionBox">'+(ally?'<button id="talent" class="'+(manual?'activeSkill':'')+'"></button><div id="petClue" aria-live="polite"></div>':'')+'<p id="challengeText"></p><button class="main" id="listen">▷ Play sound</button><div id="lineUp"></div><div id="pickNotes"></div></div><div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
-   stage=page.querySelector('.huntStage');
+   stage=page.querySelector('.huntStage');stage.dataset.runPet=runPet;
    stage.insertAdjacentHTML('beforeend','<button id="emote" aria-label="Emote">☺</button>');
    $('emote').onclick=()=>emote(x.wear.find(i=>goods[i][0]==='Emote')??-1);
    $('gear').hidden=false;$('tag').textContent='Hunt settings';
-   $('prev').onclick=()=>{if(!streak&&!score&&lives===stock(x))return lodge();openSheet('End this hunt?','<p>Your gems and best score are already saved.</p><button class="main" id="stayHunt">Keep playing</button><button id="endHunt" class="ghost">End &amp; see results</button>');$('stayHunt').onclick=closeSheet;$('endHunt').onclick=()=>{closeSheet();finish()}}
+   $('prev').onclick=()=>{if(!streak&&!score&&lives===runMax)return lodge();openSheet('End this hunt?','<p>Your gems and best score are already saved.</p><button class="main" id="stayHunt">Keep playing</button><button id="endHunt" class="ghost">End &amp; see results</button>');$('stayHunt').onclick=closeSheet;$('endHunt').onclick=()=>{closeSheet();finish()}}
   }
   stage.classList.toggle('opal29',shiny);stage.classList.toggle('corrupt29',shadow);
   if(!oldStage&&shiny)$('foeName').textContent='✦ Shiny '+$('foeName').textContent;
@@ -4442,7 +4676,7 @@ function huntRun(mode,key,l){
  $('review').innerHTML='<strong>'+(fromPet?ally[0]+' · ':'⚔ Auto-slash · ')+(dead?(boss?'Boss defeated':'Victory')+' · +'+prize+' gems':hp+' hearts left')+'</strong>'+(titles.length?'<p class="mint">'+titles.join(' · ')+'</p>':'');
  if(dead&&bonusText)$('review').insertAdjacentHTML('beforeend','<p class="mint">'+bonusText+'</p>');
  if(dead&&!fromPet)finisher(stage,1,true,weapon,-1,true);
- combat(stage,Math.max(streak,3),dead,boss,fromPet?'pet':'blade');cue(true,true,{n:code,boss,source:fromPet?'pet':'blade',slain:dead,assist:dead&&talent==='gold'});
+ combat(stage,Math.max(streak,3),dead,boss,fromPet?'pet':'blade');cue(true,true,{pet:runPet,n:code,boss,source:fromPet?'pet':'blade',slain:dead,assist:dead&&talent==='gold'});
  if(dead){
  stage.querySelector('.loot strong').textContent='+'+prize;
  strike(stage,true,earned,huntBest(mode,l,key));
@@ -4494,7 +4728,7 @@ function huntRun(mode,key,l){
      if(locked||turns<readyAt)return;
      if(!played){$('petClue').textContent='Play the sound first.';return}
      if(talent==='swap'){
-      locked=true;readyAt=turns+10;petFeedback();sampleCall(x.pet,true,false,true);question(item);return
+      locked=true;readyAt=turns+10;petFeedback();sampleCall(runPet,true,false,true);question(item);return
      }
      if(talent==='hint'){
       const j=mel?item.target.findIndex((v,i)=>entry[i]!==v):0;
@@ -4510,7 +4744,7 @@ function huntRun(mode,key,l){
       wrong.slice(0,count).forEach(i=>{buttons[i].classList.add('inked');buttons[i].disabled=true});
       $('petClue').textContent=count+' wrong choice'+(count===1?'':'s')+' crossed out.'
      }
-     petFeedback();sampleCall(x.pet,true,false,true);readyAt=turns+10;b.disabled=true;b.querySelector('strong').textContent='Used'
+     petFeedback();sampleCall(runPet,true,false,true);readyAt=turns+10;b.disabled=true;b.querySelector('strong').textContent='Used'
     }
    }
   }
@@ -4528,7 +4762,7 @@ function huntRun(mode,key,l){
    else{
     if(!blocked)lives--;
     if(!lives&&!revived&&(talent==='heal'||talent==='rebirth')){
-     revive=talent;revived=true;lives=talent==='heal'?Math.min(stock(x),2):stock(x);message='Revived · '+lives+' lives'
+     revive=talent;revived=true;lives=talent==='heal'?Math.min(runMax,2):runMax;message='Revived · '+lives+' lives'
     }
     streak=0;hud();if(!score&&!lives)x.first++;
     if(note!==undefined){miss=[note,answer];const key=miss.join('-');x.errors[key]=(x.errors[key]||0)+1}
@@ -4537,10 +4771,10 @@ function huntRun(mode,key,l){
    if(ok){
     if(mult===2)v.perfect++;if(mult===1.5)v.critical++;
     if(item.skill===2)v.chords++;
-    if(ally){let lvl=evolution(v.bond[x.pet]);v.bond[x.pet]++;v.petting[x.pet]=1;if(lvl!==evolution(v.bond[x.pet])){stage.querySelector('.buddy').innerHTML=petLook(x.pet);message='Evolved · '+stages29[evolution(v.bond[x.pet])]}}
+    if(ally){let lvl=evolution(v.bond[runPet]);v.bond[runPet]++;v.petting[runPet]=1;if(lvl!==evolution(v.bond[runPet])){stage.querySelector('.buddy').innerHTML=petLook(runPet);message='Evolved · '+stages29[evolution(v.bond[runPet])]}}
    }
    stage.querySelector('.taunt')?.remove();const slain=ok&&!hp,prize=slain?loot(mult):0;
-   finisher(stage,mult,slain,weapon,x.pet,ok);
+   finisher(stage,mult,slain,weapon,runPet,ok);
    const extra=!lives?0:talent==='luck'&&turns%3===0&&random(2)===1?1:turns%10===0?({slash:1,twin:2,triple:3}[talent]||0):0;
    petCharges=extra;charges=(slain?power:0)+extra;
    if(extra)message='+'+extra+' pet slash'+(extra===1?'':'es');
@@ -4555,7 +4789,7 @@ function huntRun(mode,key,l){
    if(boss){phaseChange(stage,hp);$('hearts').textContent='♥ '.repeat(hp)+'♡ '.repeat(3-hp)}
    const ready=performance.now()+1250;
    if(ok){stage.dataset.combo=streak;combat(stage,streak,slain,boss)}
-   cue(ok,true,{n:code,boss,source:'hunter',slain,assist:blocked||revive||extra||slain&&talent==='gold',blocked});
+   cue(ok,true,{pet:runPet,n:code,boss,source:'hunter',slain,assist:blocked||revive||extra||slain&&talent==='gold',blocked});
    if((!ok&&!lives)||slain){stage.querySelector('.loot strong').textContent='+'+prize;strike(stage,ok,earned,best)}
    if(slain)$('kills').textContent=score+' slain';
    let solution=mel?item.target.map(n=>names[n]).join(' '):note!==undefined?letter(item.seq[0][0]):item.label(item.target);
