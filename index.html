@@ -866,6 +866,9 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .displayCase{width:100%;height:88px;display:grid;place-items:center;position:relative}
 .displayCase.large{height:140px}
 .displayCase svg,.displayCase .kitty{height:100%;max-width:95%;width:auto;position:absolute}
+/* Center gear in normal flow. Decorative stars stay outside layout. */
+.displayCase{display:flex;justify-content:center;align-items:center}
+.displayCase>svg{position:static;flex:0 1 auto;min-width:0;transform-origin:50% 50%;transform-box:view-box}
 .displayCase .sword{transform:rotate(32deg);filter:drop-shadow(0 0 6px currentColor)}
 .displayCase b{font-size:46px}
 .walker>.palm,.grip{position:absolute;left:14%;width:20%;height:16%;top:68%;z-index:4}
@@ -933,7 +936,7 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .goods button.blessed{background:radial-gradient(ellipse at 50% 28%,#754522,#3b2020 70%);border:2px solid #ffc752;box-shadow:inset 0 0 14px #ffb3235e,0 3px #875113;color:#ffeb9d}
 .goods .gifted{background:linear-gradient(135deg,#211027,#57218d);border:1px solid #cf9aff}
 .blessed .displayCase:after,.blessed .displayCase:before{position:absolute;content:'✦';color:#ffffbb;text-shadow:0 0 9px #ffb400;animation:starPop 1.8s ease-in-out infinite;right:4%;top:4%}
-.blessed .displayCase:before{left:1%;right:auto;top:56%;animation-delay:-.85s;font-size:24px}
+.blessed .displayCase:before{left:4%;right:auto;top:56%;animation-delay:-.85s;font-size:24px}
 .power{display:block;color:#ff6b6b;font:16px var(--round);text-shadow:0 2px #370411}
 .blessed[aria-pressed=true]{outline:2px solid #6dffca}
 #editPlayer .portrait,.miniFrame{position:relative;display:inline-block;aspect-ratio:1}
