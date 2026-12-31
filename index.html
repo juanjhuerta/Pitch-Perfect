@@ -1302,6 +1302,22 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .huntStage .encounter .monarch.c6{transform-origin:center bottom}
 #map29,.top29,#landing29,.branch29,.nursery29,.bossIntro29{border-radius:22px;background:radial-gradient(ellipse at top right,#524282,#282342 74%);border:1px solid #62538b;padding:16px;margin:12px 0}
 #map29{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:radial-gradient(circle at 10% 12%,#387c81,#28294e 54%,#493a76);padding:8px 16px;font:18px var(--round)}
+#sudden66{display:flex;align-items:center;gap:11px;width:100%;position:relative;isolation:isolate;overflow:hidden;margin:12px 0 8px;padding:8px 15px 8px 6px;text-align:left;border:1.5px solid #ff737b;border-radius:21px;color:#fff1cf;background:radial-gradient(ellipse at 12% 55%,#ee3844,#941537 39%,#410d27 82%);box-shadow:inset 0 -5px #27091d77,0 3px #270917;font:23px var(--round);text-shadow:0 2px 2px #340414}
+#sudden66:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(128deg,transparent 0 21px,#ff69691a 22px 25px,transparent 26px 37px);clip-path:polygon(0 0,100% 0,100% 45%,61% 15%,87% 100%,0 100%)}
+#sudden66 svg{width:22%;max-width:86px;flex:none}
+#sudden66 span{flex:1}
+#sudden66 small{display:block;color:#ffdcda;font:13px var(--round);margin-top:3px}
+#sudden66 b{color:#ffbeaf}
+#setup36.death66,.huntStage.death66{border:2px solid #f35365;box-shadow:0 0 14px #c91c3e40}
+#setup36.death66{background:linear-gradient(#48162e,#21172f 55%)}
+.death66 #go36,#retry.danger66{background:linear-gradient(#fc5165,#c2123b);color:white;text-shadow:0 2px #791527;box-shadow:0 4px #800e2e}
+.rules66{font-size:14px;line-height:1.4;margin:0 0 12px;color:#ffe3e1}
+.rules66 b,.title66{font:18px var(--round);color:#ff8591}
+.meter66{display:flex;align-items:center;gap:9px;font:14px var(--round);color:#ffbcc2;background:#45162d;border:1px solid #9f3152;padding:6px 11px;border-radius:15px;margin:6px 0 10px}
+.meter66 i{flex:1;overflow:hidden;height:7px;border-radius:8px;background:#1c1022}
+.meter66 i:before{display:block;content:'';width:var(--fill);height:100%;background:linear-gradient(90deg,#ff2947,#ffbc61);transition:width .3s}
+.meter66 strong{color:#ffe69b}
+@media(max-width:360px){#sudden66{font-size:20px}#sudden66 small{font-size:12px}}
 #map29 svg{width:58px;height:58px;flex:none;animation:isleBob 3.8s ease-in-out infinite}
 #map29 span{flex:1}
 #map29 small,.top29 small{display:block;color:#a7ffe3;letter-spacing:1px;font:12px var(--round)}
@@ -2251,7 +2267,8 @@ function extraStats(){
  return '<div class="line flex"><div>'+title+'</div><strong>'+value+(a==='click'?'%':'')+'</strong></div>'
  }).join('');
  const extra=Object.entries(db.quest?.best||{}).map(([key,n])=>{const [m,l,k]=key.split('-').map(Number);return '<div class="line flex"><div>'+hunts[m]+' Hunt · '+levels[l]+' · '+huntPoolName(m,k)+'</div><strong>'+n+'</strong></div>'}).join('');
- return '<h2>Arcade accuracy</h2>'+games.map((x,i)=>{const [h,n]=db.arcade?.[keysGame[i]]||[0,0];return '<div class="line flex"><div>'+x+'</div><strong>'+h+'/'+n+'</strong></div>'}).join('')+'<h2>Personal bests</h2>'+((records+extra)||'<p>Play a round to set a record.</p>')
+ const suddenRows=Object.entries(db.quest?.sudden66||{}).map(([id,n])=>{const [m,l,k]=id.split('-').map(Number);return '<div class="line flex"><div>'+hunts[m]+' · '+levels[l]+' · '+huntPoolName(m,k)+'</div><strong>'+n+'</strong></div>'}).join('');
+ return '<h2>Arcade accuracy</h2>'+games.map((x,i)=>{const [h,n]=db.arcade?.[keysGame[i]]||[0,0];return '<div class="line flex"><div>'+x+'</div><strong>'+h+'/'+n+'</strong></div>'}).join('')+'<h2>Personal bests</h2>'+((records+extra)||'<p>Play a round to set a record.</p>')+(suddenRows?'<h2 class="title66">Sudden Death bests</h2>'+suddenRows:'')
 }
 function record(key,score,hit,total,note,skipBest=false){
  const type=key.split('-')[0];db.arcade??={};db.records??={};
@@ -3456,8 +3473,8 @@ function grove(){
  '<g class="farPines" fill="#312e5e">'+pines+'</g><path d="M0 160Q90 151 192 158T400 157V220H0Z" fill="#242446"/><path d="M0 161Q90 155 192 160T400 160L400 190Q300 182 110 189L0 192Z" fill="#586490"/><path d="M0 164Q130 159 300 165L400 163" fill="none" stroke="#949ad5" stroke-width="3"/><g class="nearGrass">'+grass+'</g></svg><svg class="luna" viewBox="0 0 68 68"><circle cx="34" cy="34" r="32" fill="#ffffda" opacity=".12" class="halo"/><circle cx="34" cy="34" r="22" fill="#fff2ba"/><circle cx="42" cy="27" r="20" fill="#4b437f"/></svg>'+lights+'</div>'
 }
 function monsterLabel(code,score){return foeLabel(code,score)}
-function huntPanel(code,score){
- return '<small id="foeName">'+foeLabel(code,score)+'</small>'+grove()+loadout()+'<div class="encounter"><div class="foe">'+beast(code)+'</div></div><div class="loot" aria-hidden="true">'+crystal+'<strong>+1</strong></div>'
+function huntPanel(code,score,sudden=false){
+ return '<small id="foeName">'+foeLabel(code,score)+'</small>'+grove()+loadout(sudden?{pet:-1}:{})+'<div class="encounter"><div class="foe">'+beast(code)+'</div></div><div class="loot" aria-hidden="true">'+crystal+'<strong>+1</strong></div>'
 }
 function ashes54(stage,hero,crit=false){
  const colors=['#ff386a','#ff923f','#ffec56','#53ffb1','#52dbff','#9781ff','#ff78eb'];
@@ -4684,6 +4701,8 @@ function campLinks(){
  const x=hunter(),v=campaign();
  $('extra30').insertAdjacentHTML('afterbegin','<button id="map29">'+expeditionIcon(v.land)+'<span><small>WORLD MAP · '+v.clears.filter(n=>n>=5).length+'/7</small>'+(v.dark?'Corrupted · ':'')+biomes[v.land]+'</span>›</button><div class="tools29"><button id="arm29">⚔ Mastery</button><button id="tree29">♫ Skill tree</button>'+(x.pet>=0?'<button id="care29">♥ Pet bond</button>':'')+'</div>');
  $('trainer').insertAdjacentHTML('afterend','<details class="guide29"><summary>Speed bonuses & shiny odds</summary><p>The clock starts after the first sound ends. Under 1.5 seconds earns ×2 gems, under 3 earns ×1.5. Take as long as you need for full base rewards. Replays keep the first timer. Automatic kills earn base gems.</p><p>Shiny rolls are 1 in 250 monsters, 1 in 500 bosses and 1 in 100 eggs. Colors are cosmetic. A shiny duplicate unlocks the color and still earns its refund.</p></details>');
+ $('map29').insertAdjacentHTML('beforebegin',suddenCard66());
+ $('sudden66').onclick=()=>setup36(true);
  $('map29').onclick=worldMap;$('arm29').onclick=()=>armory();$('tree29').onclick=()=>skillTree();if($('care29'))$('care29').onclick=()=>care29(x.pet,lodge)
 }
 function rollOpal(odds){return random(odds)===0}
@@ -4831,6 +4850,7 @@ function verifyHunter(x,map,int,check){
  check(x.title<16||x.title>=20||x.prestige>=(x.title-15)*25);
  check(map(x.royals)&&Object.entries(x.royals).every(([k,v])=>/^\d{1,4}$/.test(k)&&+k<6250&&Array.isArray(v)&&v.length===3&&/^\d{4}-\d\d-\d\d$/.test(v[0])&&int(v[1])&&int(v[2])&&v[1]<=v[2]));
  check(map(x.best)&&Object.entries(x.best).every(([k,v])=>/^[1-5]-[0-2]-(?:[0-9]|1\d|2[0-4])$/.test(k)&&int(v)));
+ if(x.sudden66!==undefined)check(map(x.sudden66)&&Object.entries(x.sudden66).every(([k,v])=>/^[0-5]-[0-2]-(?:[0-9]|1\d|2[0-4])$/.test(k)&&int(v)));
  x.practice??={};
  check(map(x.practice)&&Object.entries(x.practice).every(([k,v])=>Object.hasOwn(x.errors,k)&&int(v)));
  check(map(x.errors)&&Object.entries(x.errors).every(([k,v])=>/^(?:[0-9]|1[01])-(?:[0-9]|1[01])$/.test(k)&&int(v)));
@@ -4843,7 +4863,9 @@ function verifyHunter(x,map,int,check){
  check(x.title===-1||int(x.title,honors.length-1));if(x.fit!==undefined)check(validFit(x.fit,x));
  return x
 }
-function huntBest(mode,l,k){return (mode?hunter().best[mode+'-'+l+'-'+k]:db.records?.['hunt-'+l+'-'+k])||0}
+function huntBest(mode,l,k,sudden=false){
+ if(sudden)return hunter().sudden66?.[mode+'-'+l+'-'+k]||0;
+ return (mode?hunter().best[mode+'-'+l+'-'+k]:db.records?.['hunt-'+l+'-'+k])||0}
 const habitats=biomes.map(()=>rarity.map(()=>[]));
 function rankOf(code){if(code>=3125)return Math.floor((code-3125)/7)%5;const p=(Math.floor(code/7)*173+code%7*31)%447;return p<268?0:p<380?1:p<425?2:p<443?3:4}
 for(let code=0;code<3125;code++)habitats[code%7][rankOf(code)].push(code);
@@ -5158,17 +5180,30 @@ function landscape36(n=0,tag='card'){
  <g class="dust36">${repeat(19,i=>`<ellipse cx="${105+i*57%295}" cy="${18+i*39%132}" rx="${shrine?3:1.6}" ry="1.3" fill="${spark}" transform="rotate(-24 ${105+i*57%295} ${18+i*39%132})"/>`)}</g></svg>`
 }
 // Keep setup choices while visiting the map or changing a look.
-const selections36=new WeakMap();
-function setupState36(){
- const x=hunter();
- if(!selections36.has(x))selections36.set(x,{mode:0,level:0,keys:[1,0,0,0,1,1]});
- return selections36.get(x)
+function suddenCard66(){
+ return `<button id="sudden66"><svg aria-hidden="true" viewBox="0 0 100 90" stroke="#340c22" stroke-linejoin="round" stroke-width="3">
+ <path fill="#ffac47" stroke="none" d="M17 70Q-2 55 10 26L22 41Q16 20 40 3L37 30L61 11L64 33L88 14Q82 37 94 48L85 68Z"/>
+ <g fill="#ffcf95"><path d="M9 77L76 12L94 6L88 24L23 88Z"/><path d="M91 77L24 12L6 6L12 24L77 88Z"/></g>
+ <path fill="#ffebcb" d="M26 61Q13 55 18 35Q21 14 50 14Q79 14 82 35Q87 55 74 61L67 62L66 76L52 81L33 76L32 62Z"/>
+ <path fill="#c88892" stroke="none" d="M23 49L36 58L40 72L64 72L52 79L35 74L34 60Z"/>
+ <path fill="#390a20" d="M25 36L45 44Q45 56 33 53Q24 50 25 36M75 36L55 44Q55 56 67 53Q76 50 75 36M50 52L46 60H54Z"/>
+ <path d="M43 68V78M56 68V78M57 15L47 25L54 28L48 35" fill="none"/><path d="M30 42L41 46M70 42L59 46" stroke="#ff354a" stroke-width="4"/>
+ </svg><span>Sudden Death<small>One life · Up to 6× gems</small></span><b>›</b></button>`
 }
-function huntSummary36(){
- const {mode:m,level,keys}=setupState36(),l=level??db.level,k=keys[m],best=huntBest(m,l,k);
- const unranked=endless(hunter());
+const multiplier66=kills=>Math.min(30,5+kills)/5;
+const selections36=new WeakMap(),suddenPrefs66=new WeakMap();
+function setupState36(sudden=false){
+ const x=hunter(),prefs=sudden?suddenPrefs66:selections36;
+ if(!prefs.has(x))prefs.set(x,{mode:0,level:0,keys:[1,0,0,0,1,1]});
+ return prefs.get(x)
+}
+function huntSummary36(sudden=false){
+ const {mode:m,level,keys}=setupState36(sudden),l=level??db.level,k=keys[m],best=huntBest(m,l,k,sudden);
+ const unranked=!sudden&&endless(hunter());
+ if(!sudden){
  $('scorePreview').textContent=unranked?'Unranked':'Best · '+best;
  $('run30').textContent=hunts[m]+' · '+levels[l]+' · '+huntPoolName(m,k);
+ }
  if(modal.open&&$('best36')){
  const any=m!==3&&!k,pro=any&&l===2,colors=['#85edbc','#ffac53','#ff707e'];
  $('difficulty').style.color=colors[l];
@@ -5176,7 +5211,7 @@ function huntSummary36(){
  if($('keyChoice')){$('keyChoice').style.color=any?colors[2]:'';$('keyChoice').options[0].style.color=colors[2]}
  $('risk65').style.color=colors[any?2:l];$('risk65').textContent=pro?'Pro challenge · Hard with any note/key':any?'Extra challenge · Any note/key':levels[l]+' · '+huntPoolName(m,k);
  }
- if(modal.open&&$('best36'))$('best36').textContent=unranked?'∞ Infinite lives · Unranked. You still earn gems, but this hunt won’t count toward your personal best.':'Personal best · '+best+' slain'
+ if(modal.open&&$('best36'))$('best36').textContent=unranked?'∞ Infinite lives · Unranked. You still earn gems, but this hunt won’t count toward your personal best.':(sudden?'Sudden Death best':'Personal best')+' · '+best+' slain'
 }
 function colorPicks65(){
  const colors=['#85edbc','#ffac53','#ff707e'];
@@ -5187,27 +5222,29 @@ function colorPicks65(){
   sel.addEventListener('change',paint);paint()
  }
 }
-function setup36(){
- const v=campaign(),prefs=setupState36();
- openSheet('Hunt setup','<div class="campBox" id="setup36"><label>Hunt<select id="huntMode">'+hunts.map((n,i)=>'<option value="'+i+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><button class="pill29" id="route29">'+(v.dark?'Corrupted · ':'')+biomes[v.land]+' · Change</button><div id="risk65" role="status"></div><div id="best36"></div><button class="main" id="go36">Go →</button></div>');
+function setup36(sudden=false){
+ const v=campaign(),prefs=setupState36(sudden);
+ const rules=sudden?'<p class="rules66"><b>One miss ends the run.</b><br>All perks are off, including infinite lives. Base odds only. Your first kill pays 1×. Each kill adds 0.2× to the next drop, up to 6× after 25 kills. A new run resets the multiplier.</p>':'';
+ openSheet(sudden?'Sudden Death':'Hunt setup','<div class="campBox '+(sudden?'death66':'')+'" id="setup36">'+rules+'<label>Hunt<select id="huntMode">'+hunts.map((n,i)=>'<option value="'+i+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><button class="pill29" id="route29">'+(v.dark?'Corrupted · ':'')+biomes[v.land]+' · Change</button><div id="risk65" role="status"></div><div id="best36"></div><button class="main" id="go36">Go →</button></div>');
+ if(sudden){$('route29').hidden=true;$('go36').textContent='Start Sudden Death →'}
  const mode=$('huntMode'),difficulty=$('difficulty');
  mode.value=prefs.mode;difficulty.selectedIndex=prefs.level??db.level;
  function change(){
   const m=prefs.mode=+mode.value;
-  $('rule').textContent=[endless(hunter())?'Name each note. You have unlimited tries.':'Name each note. A miss costs one life.','Identify the distance between two notes.','Recognize chord quality by ear.','Identify a rhythm over four beats.','Enter the whole phrase, starting with the first note.','Switch skills every encounter. The selected scale applies to pitch and melody.'][m];
+  $('rule').textContent=[!sudden&&endless(hunter())?'Name each note. You have unlimited tries.':'Name each note. A miss costs one life.','Identify the distance between two notes.','Recognize chord quality by ear.','Identify a rhythm over four beats.','Enter the whole phrase, starting with the first note.','Switch skills every encounter. The selected scale applies to pitch and melody.'][m];
   $('huntKey').hidden=m===3;
   $('huntKey').innerHTML=m===3?'':chooseKey([0,1,2,0,4,4][m]);
   const k=$('keyChoice');
-  if(k){k.value=prefs.keys[m];k.onchange=()=>{prefs.keys[m]=+k.value;huntSummary36()}}
-  huntSummary36()
+  if(k){k.value=prefs.keys[m];k.onchange=()=>{prefs.keys[m]=+k.value;huntSummary36(sudden)}}
+  huntSummary36(sudden)
  }
- mode.onchange=change;difficulty.onchange=()=>{prefs.level=difficulty.selectedIndex;huntSummary36()};change();
+ mode.onchange=change;difficulty.onchange=()=>{prefs.level=difficulty.selectedIndex;huntSummary36(sudden)};change();
  function dismiss(){closeSheet();modal.replaceChildren()}
  modal.requestExit=dismiss;
  $('route29').onclick=()=>{dismiss();worldMap();$('prev').onclick=()=>{lodge();setup36()}};
  $('go36').onclick=()=>{
   const m=+mode.value,k=+($('keyChoice')?.value||0),l=difficulty.selectedIndex;
-  dismiss();huntRun(m,k,l)
+  dismiss();huntRun(m,k,l,sudden)
  }
 }
 
@@ -5235,7 +5272,7 @@ function lodge(){
  $('campFit').onclick=()=>closetRoom(refreshCamp);$('tag').textContent='Arcade';$('prev').onclick=()=>menu(0);
  huntSummary36();
  $('nestLink').onclick=()=>hatchery();$('petList').onclick=()=>hatchery(true);$('tavern').onclick=tavern;
- $('begin').onclick=setup36;$('seeRelics').onclick=()=>wardrobe();$('prestige').onclick=prestigeRoom;$('dex').onclick=()=>bestiary();$('store').onclick=()=>shop();$('badges').onclick=()=>titleRoom();$('trainer').onclick=()=>training()
+ $('begin').onclick=()=>setup36();$('seeRelics').onclick=()=>wardrobe();$('prestige').onclick=prestigeRoom;$('dex').onclick=()=>bestiary();$('store').onclick=()=>shop();$('badges').onclick=()=>titleRoom();$('trainer').onclick=()=>training()
 }
 function bestiary(royal=false){
  const data=hunter(),x=royal?{seen:data.royals,recent:[]}:data,seen=Object.keys(x.seen).length,total=royal?6250:3510;
@@ -5392,16 +5429,16 @@ function huntQuestion(mode,k,l){
  };
  return a
 }
-function huntRun(mode,key,l){
- const x=hunter(),rk=mode+'-'+l+'-'+key,before=huntBest(mode,l,key);
- const v=campaign(x),weapon=gearId(x,'Sword'),startZone=v.land,corrupt=v.dark;
+function huntRun(mode,key,l,sudden=false){
+ const x=hunter(),rk=mode+'-'+l+'-'+key,before=huntBest(mode,l,key,sudden);
+ const v=campaign(x),weapon=sudden?null:gearId(x,'Sword'),startZone=sudden?0:v.land,corrupt=!sudden&&v.dark;
  let bonusText='',shiny=false,shadow=false;
  let stage,score=0,earned=0,code=-1,rank,boss,hp,zone,miss=null,streak=0;
- const runPet=x.pet,runMax=stock(x),ranked=Number.isFinite(runMax),bonus=buff41(x),cool=n=>Math.max(1,Math.round(n*(1-bonus.cool/100))),pace=n=>n/bonus.speed;
+ const runPet=sudden?-1:x.pet,runMax=sudden?1:stock(x),ranked=Number.isFinite(runMax),bonus=sudden?{rare:1,speed:1,cool:0,damage:0,crit:0,stun:false}:buff41(x),cool=n=>Math.max(1,Math.round(n*(1-bonus.cool/100))),pace=n=>n/bonus.speed;
  let stun=bonus.stun;
  const damage=()=>boss?1+bonus.damage:1;
- const payout=m=>loot41(drops[rank]+(boss?5:0),bonus,boss,shiny,runPet===10,runPet<0?0:evolution(v.bond[runPet]),m);
- let lives=runMax,blade=0;const power=bladePower(x);
+ const payout=m=>sudden?coins((drops[rank]+(boss?5:0))*multiplier66(score)):loot41(drops[rank]+(boss?5:0),bonus,boss,shiny,runPet===10,runPet<0?0:evolution(v.bond[runPet]),m);
+ let lives=runMax,blade=0;const power=sudden?0:bladePower(x);
   const ally=petBook[runPet],talent=ally?.[2],manual=['hint','swap','cut'].includes(talent);
  const clock=turnPet41(talent,cool), queued=()=>clock.pending+blade;
  let turns=0,readyAt=0,revived=false;
@@ -5414,10 +5451,11 @@ function huntRun(mode,key,l){
  $('talent').onclick=()=>openSheet(ally[0],'<h2>'+ally[3]+'</h2><p>'+ally[4]+'</p><p>Evolution · +'+25*evolution(v.bond[runPet])+'% gems</p>'+(bonus.cool?'<p>Sigil active · '+cool(10)+' turns instead of 10</p>':'')+'<p>Turn '+(turns+1)+' · '+state+'</p>')
  }
  function petFeedback(){petMove(stage,manual?talent:'attack')}
- const runLabel=hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key);
+ const runLabel=(sudden?'Sudden Death · ':'')+hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key);
  function finish(){
-  renderLearn('<section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+badgeName()+'<small>'+(!ranked?'UNRANKED':score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+(ranked?' · Best '+huntBest(mode,l,key):' · Infinite lives')+'</p></section><p class="center">'+runLabel+'</p><button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
-  $('retry').onclick=()=>huntRun(mode,key,l);$('leave').onclick=()=>menu(0);$('toCamp').onclick=lodge;if(miss)$('redemption').onclick=()=>training(miss)
+  renderLearn('<section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+badgeName()+'<small>'+(!ranked?'UNRANKED':score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+(ranked?' · Best '+huntBest(mode,l,key,sudden):' · Infinite lives')+'</p></section><p class="center">'+runLabel+'</p><button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
+  if(sudden){$('retry').classList.add('danger66');$('retry').textContent='Retry Sudden Death'}
+  $('retry').onclick=()=>huntRun(mode,key,l,sudden);$('leave').onclick=()=>menu(0);$('toCamp').onclick=lodge;if(miss)$('redemption').onclick=()=>training(miss)
  }
  function encounter(oldStage){
   zone=Math.min(6,startZone+Math.floor(score/5));shadow=corrupt&&v.clears[zone]>=5;rank=drawRarity(bonus.rare);boss=(score+1)%10===0;hp=boss?3:1;
@@ -5426,8 +5464,12 @@ function huntRun(mode,key,l){
   const alts=boss?v.royal:v.shiny;if(shiny&&!alts.includes(code))alts.push(code);
   if(!boss)x.recent=[code,...x.recent.filter(n=>n!==code)].slice(0,30);save();
   if(!oldStage){
-   renderLearn(lessonBar(hunts[mode]+' Hunt')+'<div class="huntHud"><span class="bank">'+crystal+'<strong id="gemCount">0</strong></span><span id="kills">0 slain</span><span id="hpLeft"></span><span id="edge"></span><span>'+(ranked?'Best <strong id="gemBest">'+before+'</strong>':'Unranked')+'</span></div><section class="ask center huntStage '+equipClass()+'">'+huntPanel(code,score)+'</section><div class="flex zoneRow"><strong id="locationName"></strong><span id="hearts"></span></div><div id="questionBox">'+(ally?'<button id="talent" class="'+(manual?'activeSkill':'')+'"></button><div id="petClue" aria-live="polite"></div>':'')+'<p id="challengeText"></p><button class="main" id="listen">▷ Play sound</button><div id="lineUp"></div><div id="pickNotes"></div></div><div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
+   renderLearn(lessonBar(sudden?'<span class="title66">Sudden Death</span>':hunts[mode]+' Hunt')+'<div class="huntHud"><span class="bank">'+crystal+'<strong id="gemCount">0</strong></span><span id="kills">0 slain</span><span id="hpLeft"></span><span id="edge"></span><span>'+(ranked?'Best <strong id="gemBest">'+before+'</strong>':'Unranked')+'</span></div><section class="ask center huntStage '+equipClass()+'">'+huntPanel(code,score,sudden)+'</section><div class="flex zoneRow"><strong id="locationName"></strong><span id="hearts"></span></div><div id="questionBox">'+(ally?'<button id="talent" class="'+(manual?'activeSkill':'')+'"></button><div id="petClue" aria-live="polite"></div>':'')+'<p id="challengeText"></p><button class="main" id="listen">▷ Play sound</button><div id="lineUp"></div><div id="pickNotes"></div></div><div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
    stage=page.querySelector('.huntStage');stage.dataset.runPet=runPet;stage.dataset.speed=bonus.speed;stage.dataset.dmg=1+bonus.damage;
+   if(sudden){
+    stage.classList.add('death66');
+    stage.insertAdjacentHTML('beforebegin','<div class="meter66"><span>Next drop</span><i></i><strong id="mult66"></strong></div>')
+   }
    stage.insertAdjacentHTML('beforeend','<button id="emote" aria-label="Emote">☺</button>');
    $('emote').onclick=()=>emote(x.wear.find(i=>goods[i][0]==='Emote')??-1);
    $('gear').hidden=false;$('tag').textContent='Hunt settings';
@@ -5438,7 +5480,7 @@ function huntRun(mode,key,l){
   delete stage.dataset.power;stage.dataset.zone=zone;stage.dataset.track=boss?7:rank===4?8:zone;stage.style.setProperty('--rare',tints[rank]);
   stage.classList.toggle('elite',rank>=2);stage.classList.toggle('boss',boss);stage.classList.toggle('legend',rank===4);
   dressScene(stage,code);scenery(stage,zone);
-  $('locationName').textContent=(shadow?'☾ ':'')+biomes[zone];$('hearts').textContent=boss?'♥ ♥ ♥':(fresh?'New · ':'')+payout(1)+' gems'+(shiny?' · ✦3×':'');
+  $('locationName').textContent=(shadow?'☾ ':'')+biomes[zone];$('hearts').textContent=boss?'♥ ♥ ♥':(fresh?'New · ':'')+payout(1)+(payout(1)===1?' gem':' gems')+(shiny&&!sudden?' · ✦3×':'');
   $('hearts').style.color=boss?'#ff91ac':tints[rank];garden.sync();
   const arrive=()=>{
    if(!reduce()&&boss){
@@ -5452,6 +5494,10 @@ function huntRun(mode,key,l){
   if(oldStage)nextEncounter(stage,code,score,arrive);else arrive()
  }
  function hud(){
+ if(sudden){
+  $('mult66').textContent=multiplier66(score).toFixed(1)+'×'+(score>=25?' MAX':'');
+  $('mult66').parentElement.style.setProperty('--fill',Math.min(100,score*4)+'%')
+ }
  $('hpLeft').textContent='♥ '+(lives===Infinity?'∞':lives);
  $('edge').textContent=queued()?'⚔ '+blade+' · 🐾 '+clock.pending:power?'⚔ ×'+power:''
  }
@@ -5461,8 +5507,8 @@ function huntRun(mode,key,l){
  score++;earned=coins(earned+prize);x.wallet=coins(x.wallet+prize);x.kills++;(boss?x.royals:x.seen)[code][1]++;if(boss){x.roundWins=Math.min(bossGoal41(x),bossWins41(x)+1);x.bosses++}
  // All kills, including automatic sword and pet attacks, pass through here.
  if(ranked){
-  const records=mode?x.best:(db.records??={});
-  const id=mode?rk:'hunt-'+l+'-'+key;
+  const records=sudden?(x.sudden66??={}):mode?x.best:(db.records??={});
+  const id=sudden||mode?rk:'hunt-'+l+'-'+key;
   records[id]=Math.max(records[id]||0,score)
  }
  $('kills').textContent=score+' slain';return prize
@@ -5484,7 +5530,7 @@ function huntRun(mode,key,l){
  combat(stage,Math.max(streak,3),dead,boss,fromPet?'pet':'blade');cue(true,true,{pet:runPet,n:code,boss,source:fromPet?'pet':'blade',slain:dead,assist:dead&&talent==='gold'});
  accelerate41(stage);if(dead){
  stage.querySelector('.loot strong').textContent='+'+prize;
- strike(stage,true,earned,huntBest(mode,l,key));
+ strike(stage,true,earned,huntBest(mode,l,key,sudden));
  $('advance').disabled=false;
  travel(encounter,performance.now()+pace(1280))
  }else{
@@ -5592,7 +5638,7 @@ function huntRun(mode,key,l){
    // Accuracy is tracked independently of ranked scores.
    record('hunt-'+l+'-'+(mode?0:key),score,+ok,1,note,true);
    const newly=honors.filter((row,j)=>!previous[j]&&row[2](x)).map(a=>a[0]);
-   const best=huntBest(mode,l,key);
+   const best=huntBest(mode,l,key,sudden);
    $('questionBox').hidden=true;$('listen').hidden=true;
    if(boss){phaseChange(stage,hp);$('hearts').textContent='♥ '.repeat(hp)+'♡ '.repeat(3-hp)}
    const ready=performance.now()+pace(1250);
@@ -5601,8 +5647,8 @@ function huntRun(mode,key,l){
    if((!ok&&!lives)||slain){stage.querySelector('.loot strong').textContent='+'+prize;strike(stage,ok,earned,best,ok&&mult>1)}
    if(ok)accelerate41(stage);if(slain)$('kills').textContent=score+' slain';
    let solution=mel?item.target.map(n=>names[n]).join(' '):note!==undefined?letter(item.seq[0][0]):item.label(item.target);
-   $('review').innerHTML=(message?'<div class="petNotice">'+(stunned?'✦':ally?.[0]||'')+' · '+message+'</div>':'')+'<strong>'+(!ok?(lives?'Miss · '+(lives===Infinity?'∞':lives)+' left':'Run over'):!slain?'Boss hit · '+hp+' hearts left':(boss?'Boss chest · +':'Victory · +')+prize+' gems')+'</strong><p>'+solution+(ok?' · '+streak+' combo':' · You picked '+(mel?answer.map(n=>names[n]).join(' '):item.label(answer)))+'</p>'+(boss&&slain&&x.bosses%3===0?'<p style="color:#ffde77">★ Prestige ready in Hunter Camp!</p>':'')+(newly.length?'<p class="mint">Title unlocked · '+newly.join(' · ')+'</p>':'')+'<div class="duo"><button id="rightSound">▷ Answer</button>'+(ok?'':'<button id="mySound">▷ Your pick</button>')+'</div>';
-   if(ok&&(mult>1||slain&&bonusText))$('review').insertAdjacentHTML('beforeend','<p class="mint">'+[mult>1?(mult===2?'Perfect':'Critical')+(slain?' · ×'+coins(mult*(1+bonus.crit/100))+' gems':''):'',slain?bonusText:''].filter(Boolean).join(' · ')+'</p>');
+   $('review').innerHTML=(message?'<div class="petNotice">'+(stunned?'✦':ally?.[0]||'')+' · '+message+'</div>':'')+'<strong>'+(!ok?(lives?'Miss · '+(lives===Infinity?'∞':lives)+' left':'Run over'):!slain?'Boss hit · '+hp+' hearts left':(boss?'Boss chest · +':'Victory · +')+prize+(prize===1?' gem':' gems'))+'</strong><p>'+solution+(ok?' · '+streak+' combo':' · You picked '+(mel?answer.map(n=>names[n]).join(' '):item.label(answer)))+'</p>'+(boss&&slain&&x.bosses%3===0?'<p style="color:#ffde77">★ Prestige ready in Hunter Camp!</p>':'')+(newly.length?'<p class="mint">Title unlocked · '+newly.join(' · ')+'</p>':'')+'<div class="duo"><button id="rightSound">▷ Answer</button>'+(ok?'':'<button id="mySound">▷ Your pick</button>')+'</div>';
+   if(ok&&(mult>1||slain&&bonusText))$('review').insertAdjacentHTML('beforeend','<p class="mint">'+[mult>1?(mult===2?'Perfect':'Critical')+(slain&&!sudden?' · ×'+coins(mult*(1+bonus.crit/100))+' gems':''):'',slain?bonusText:''].filter(Boolean).join(' · ')+'</p>');
    $('rightSound').onclick=()=>sound(item.seq,item.step);if(!ok)$('mySound').onclick=()=>sound(...item.alternative(answer));
    const adv=$('advance');adv.hidden=false;adv.textContent=!ok?(lives?'Continue →':'See results →'):slain?(queued()?'Auto-slash ×'+queued()+' →':'Next monster →'):'Next heart →';
    if(!reduce()&&!slain){adv.disabled=true;setTimeout(()=>{if(adv.isConnected)adv.disabled=false},ok?pace(550):1250)}
