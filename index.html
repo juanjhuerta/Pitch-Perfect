@@ -809,6 +809,21 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .campHero{padding-right:38%}
 #hub .dressed .traveler{width:69%;left:15%;height:94%;bottom:0}
 #welcome.welcomeLook{display:block;padding:0;margin:0;background:none;box-shadow:none;border:0;min-height:0;height:auto}#savePrompt{max-width:min(92vw,390px);margin:auto;border-radius:24px;text-align:center;padding:20px}
+#prompt65,#savePrompt{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content!important;width:min(92vw,390px);max-height:88dvh;overflow:auto;border:1px solid #74669e;border-radius:25px;padding:20px;text-align:center;background:#201b39;color:white}
+#prompt65::backdrop{background:#08051bbd}
+#prompt65 button{margin:6px 0;font-size:16px}
+#prompt65 .tradeLook{max-height:32dvh}
+#risk65{text-align:center;font:16px var(--round);margin:10px 0}
+#difficulty option:nth-child(2){color:#ffac53}#difficulty option:nth-child(3),#keyChoice option:first-child{color:#ff707e}
+.roadmap .major65{border-color:#f6c356;background:linear-gradient(110deg,#4e3029,#382359)}
+.roadmap button>span:first-child>svg{width:100%;height:100%;position:static}
+.stat65{padding:10px 0;border-bottom:1px solid #ffffff1a;gap:8px;text-align:left}.stat65 strong{color:#92f9d8;text-align:right}
+#totals65.loadStats{width:100%;display:flex;justify-content:space-around;gap:4px;flex-wrap:wrap;align-items:center;min-height:44px;padding:7px 4px;font-size:13px}
+#totals65 small{color:#95fada;font:14px var(--round)}
+.etched.np74,#hub #playerName.np74{--edge:#ffbb77;background:linear-gradient(222deg,#ffbb7766,#16132a 35% 65%,#ffbb7755);border-radius:4px 13px;box-shadow:inset 0 0 5px #ffbb7744}
+.etched.np79,#hub #playerName.np79{--edge:#ff985a;background:linear-gradient(237deg,#ff985a66,#16132a 35% 65%,#ff985a55);border-radius:3px 13px;box-shadow:inset 0 0 5px #ff985a44}
+.etched.np85,#hub #playerName.np85{--edge:#b7a4ff;background:linear-gradient(255deg,#b7a4ff66,#16132a 35% 65%,#b7a4ff55);border-radius:3px 13px;box-shadow:inset 0 0 5px #b7a4ff44}
+.etched.np89,#hub #playerName.np89{--edge:#ff6985;background:linear-gradient(267deg,#ff698566,#16132a 35% 65%,#ff698555);border-radius:7px 13px;box-shadow:inset 0 0 5px #ff698544}
 #savePrompt button{margin:6px 0;font-size:16px}#savePrompt .duo{align-items:stretch}
 #savePrompt::backdrop{background:#070721aa}
 #hub .playRow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -1811,7 +1826,7 @@ const names='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' '),flat={1:'D♭',3
 const modes=['Note ID','Intervals','Chord ID','Major or minor','Melody memory'],icons=['♩','↗︎','♬','±','♪♪'],levels=['Easy','Medium','Hard'],pools=[all,g,natural],poolNames=['All 12 notes','G major','Naturals only'];
 const intervals=['Unison','Minor 2nd','Major 2nd','Minor 3rd','Major 3rd','Perfect 4th','Tritone','Perfect 5th','Minor 6th','Major 6th','Minor 7th','Major 7th','Octave'];
 const chords={'Major':[0,4,7],'Minor':[0,3,7],'Diminished':[0,3,6],'Augmented':[0,4,8],'Sus2':[0,2,7],'Sus4':[0,5,7],'Major 7':[0,4,7,11],'Minor 7':[0,3,7,10],'Dominant 7':[0,4,7,10],'Half-dim 7':[0,3,6,10]};
-let db={notes:all.map(()=>[0,0]),modes:modes.map(()=>[0,0]),best:{},daily:{},level:2,pool:0},saved=true;
+let db={notes:all.map(()=>[0,0]),modes:modes.map(()=>[0,0]),best:{},daily:{},level:0,pool:0},saved=true;
 let repairWarning='',preserveRaw=null;
 let firstStep37=0;
 function restoreLocal(){
@@ -2203,7 +2218,7 @@ function scale(k,p=0){
 }
 function chooseKey(mode){
  const rootOnly=[1,2,3].includes(mode);
- return '<label class="pick">'+(rootOnly?'Starting root':'Note pool')+'<select id="keyChoice">'+(rootOnly?['Any note/key',...names]:keyLabels).map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></label>'
+ return '<label class="pick">'+(rootOnly?'Starting root':'Note pool')+'<select id="keyChoice">'+(rootOnly?['Any note/key',...names]:keyLabels).map((x,i)=>'<option '+(!rootOnly&&i===1?'selected ':'')+'value="'+i+'">'+x+'</option>').join('')+'</select></label>'
 }
 function keyed(a,k,l,p,r){
  if(!k)return a
@@ -2434,7 +2449,7 @@ function homeArt(){
 function openSheet(title,html){stop();$('pop')?.remove();
  modal.innerHTML='<div class="lessonTop"><small class="mint">'+title+'</small><button class="close" aria-label="Close">×</button></div>'+html;
  modal.requestExit=closeSheet;modal.querySelector('.close').onclick=()=>modal.requestExit();
- if(!modal.open)modal.showModal();modal.scrollTop=0
+ if(!modal.open)modal.showModal();modal.scrollTop=0;colorPicks65()
 }
 function closeSheet(){$('pop')?.remove();stop();modal.close();if(ac)mixOut(ac);garden.sync()}
 modal.oncancel=e=>{e.preventDefault();modal.requestExit()};
@@ -2459,7 +2474,7 @@ function lesson(m){
  $('begin').insertAdjacentHTML('beforebegin',chooseKey(m));
  const detail=$('begin').nextElementSibling,original=detail.textContent;
  $('keyChoice').onchange=()=>{detail.textContent=$('keyChoice').value==='0'?original:levels[db.level]+' · '+$('keyChoice').selectedOptions[0].textContent+(m>0&&m<4?' root':'')};
- $('begin').onclick=()=>{const key=+$('keyChoice').value;closeSheet();start(m,'',key)};
+ colorPicks65();$('keyChoice').onchange();$('begin').onclick=()=>{const key=+$('keyChoice').value;closeSheet();start(m,'',key)};
  function draw(j,on){
  const seq=a[4+j],notes=seq.flat();
  $('viz').innerHTML=notes.map((n,i)=>'<span style="left:'+((i+1)*100/(notes.length+1))+'%;bottom:'+(19+(n-60)*8)+'%">'+((n===63)?'E♭':names[n%12])+(Math.floor(n/12)-1)+'</span>').join('');
@@ -2899,7 +2914,7 @@ function tailoring(f,x){
  const r=f.round/100,leg=19+f.legs*.095,torso=31+18*r,arm=16+f.arms*.13;
  const w=16+f.hands*.095,boot=18+f.feet*.095;
  const cloth=({4:'#db2135',5:'#199663',16:'#3584a7',17:'#a55c41',18:'#543659',53:'#206352',54:'#8c3229',55:'#1365a1',56:'#3e0924',57:'#170e29'})[gearId(x,'Outfit')]||dyes[f.coat];
- const skin=['#80e8c2','#ffeac6','#ffc1dd','#ff965a','#a4e96b','#aaa4eb','#bad3ff','#ffe7cf','#ffc76f','#634392','#b37a56','#8292b9','#86c6ee','#975a45','#ffcf79','#634b89','#352c50','#dbcee7'][x.avatar??player().avatar];
+ const skin=['#80e8c2','#ffeac6','#ffc1dd','#ff965a','#a4e96b','#aaa4eb','#bad3ff','#ffe7cf','#ffc76f','#634392','#b37a56','#8292b9','#86c6ee','#975a45','#ffcf79','#634b89','#352c50','#dbcee7','#ff995c','#ffd174','#c89cff'][x.avatar??player().avatar];
  const vars={skin,tall:82+f.height*.20+'%',body:torso+'%',curve:18+r*42+'%',face:56+f.head*.23+'%',headH:50+f.head*.14+'%',neck:leg+34+'%',shin:leg+'%',sleeve:arm+'%',wrist:leg+29-arm*.84+'%',reach:torso*.5+6+'%',fist:w+'cqw',paw:(boot-3)+'cqw',cloth,scarf:dyes[f.trim],mitt:dyes[f.glove],shoe:dyes[f.boot]};
  return 'data-mitt="'+f.mitt+'" data-shoe="'+f.shoe+'" style="'+Object.entries(vars).map(([k,v])=>'--fit-'+k+':'+v).join(';')+'"'
 }
@@ -2932,7 +2947,7 @@ function closetRoom(back,cancel=closeSheet,scenes=false,starting=false){
   if(pending)el('discard').onclick=cancel;
   else el('undoFit').onclick=()=>{d=base();draw()}
  }
- modal.requestExit=()=>{if(JSON.stringify(d)===JSON.stringify(base()))return cancel();pending=true;peek=null;preview();el('fitNote').textContent='';actions()};
+ modal.requestExit=()=>{if(JSON.stringify(d)===JSON.stringify(base()))return cancel();ask65('Save before exit?','<p>Keep your Closet changes?</p>','Yes, save','No, discard',()=>{actions();el('saveFit').click()},cancel)};
  el('pose').onclick=()=>{
   if(reduce())return;
   const swing=(s,p)=>tweenActor(el('mirror').querySelector(s),p,770);
@@ -2970,16 +2985,16 @@ function closetRoom(back,cancel=closeSheet,scenes=false,starting=false){
     grid.querySelectorAll('[data-card]').forEach(btn=>btn.onclick=()=>{d[btn.dataset.card]=+btn.value;draw(true)});
     rack.scrollTop=scroll;return
    }
-   function option(name,art,wear,apply,lock='',info=''){
+   function option(name,art,wear,apply,lock='',info='',item=null){
     let b=document.createElement('button');b.classList.toggle('locked35',!!lock);b.setAttribute('aria-pressed',!!wear);
     b.innerHTML=(art?'<span class="fitIcon">'+art+'</span>':'')+name+'<small>'+(wear?'✓ Equipped'+(info?' · '+info:''):lock||info||'Equip')+'</small>';grid.append(b);
-    b.onclick=()=>tryOn(apply,lock,name,info)
+    b.onclick=()=>tryOn(apply,lock,name,info,item)
    }
    const key=part.toLowerCase(),off=['Aura','Wings'].includes(part)?0:-1;
    if(part==='Avatar'){
     let label=document.createElement('label');label.textContent='Screen name';let input=document.createElement('input');input.type='text';input.id='fitNick';input.maxLength=20;input.value=d.name;label.append(input);grid.before(label);
     input.oninput=()=>{d.name=cleanName(input.value)||player().name;pending=false;peek=null;actions();preview();el('fitNote').textContent=cleanName(input.value)?'':'Using your current name'};
-    crew.forEach((v,i)=>option(v,portrait(i),d.avatar===i,z=>z.avatar=i,canWear(i,x)?'':i<10?'Prestige '+25*(i-5):goods[avatarGood(i)][2]+' gems · Shop'));}
+    crew.forEach((v,i)=>option(v,portrait(i),d.avatar===i,z=>z.avatar=i,canWear(i,x)?'':avatarLock65(i),'',i>=10?avatarGood(i):null));}
    else if(part==='Camp scene'){
     grid.classList.add('scenes36');
     campScenes36.forEach((name,i)=>{
@@ -3005,16 +3020,20 @@ function closetRoom(back,cancel=closeSheet,scenes=false,starting=false){
     goods.forEach(([type,name,cost,symbol],i)=>{
      if(type!==part)return;
      const art=type==='Charm'?charm(i):type==='Sword'?masterArt(i):type==='Nameplate'?plateArt(i):type==='Frame'?borderArt(i):type==='Outfit'?outfit(i):symbol;
-     option(name+powerLabel(i),art,d.wear.includes(i),z=>equip(z,i),x.owned.includes(i)?'':gift(i)?'Prestige '+gift(i):cost+' gems · Shop')
+     option(name+powerLabel(i),art,d.wear.includes(i),z=>equip(z,i),x.owned.includes(i)?'':gift(i)?'Prestige '+gift(i):cost+' gems · Shop','',i)
     })
    }
   }
   rack.scrollTop=scroll
  }
- function tryOn(apply,lock,name,info=''){
+ function tryOn(apply,lock,name,info='',item=null){
   if(lock){
    pending=false;actions();peek=JSON.parse(JSON.stringify(d));apply(peek);preview();
-   el('fitNote').textContent='Preview only · '+lock;el('saveFit').textContent='Back to look';el('saveFit').onclick=()=>draw(true)
+   el('fitNote').textContent='Preview only · '+lock;el('saveFit').textContent='Back to look';el('saveFit').onclick=()=>draw(true);
+   if(item!=null&&goods[item]?.[2]>0&&!gift(item)){
+    const btn=el('undoFit');btn.textContent='Buy · '+goods[item][2]+' gems';
+    btn.onclick=()=>buyPreview65(x,item,()=>{apply(d);draw(true);el('fitNote').textContent='Purchased · Save look to equip'})
+   }
   }else{apply(d);draw(true);el('fitNote').textContent=info}
  }
  draw()
@@ -3061,14 +3080,14 @@ function wardrobe(back=lodge,startTier){
  }draw()
 }
 
-const crew=['Mint','Boom','Mochi','Pip','Echo','Byte',...relics.map(t=>t[0]),'Bruno','Bandit','Skipper','Bramble','Saffron','Vesper','Rook','Mordant'];
-const species=['Cat','Panda','Bunny','Fox','Frog','Robot','Wolf','Kitsune','Seraph','Reaper','Bear','Raccoon','Otter','Stag','Lynx','Moth','Raven','Warden'];
-const skins=['#60559e','#4477b0','#a25683','#a85546','#26786e','#5352a7',...relics.map(t=>t[5]),'#805140','#474574','#216572','#134936','#aa5527','#445593','#5c1528','#351257'];
+const crew=['Mint','Boom','Mochi','Pip','Echo','Byte',...relics.map(t=>t[0]),'Bruno','Bandit','Skipper','Bramble','Saffron','Vesper','Rook','Mordant','Kestrel','Fenn','Nyx'];
+const species=['Cat','Panda','Bunny','Fox','Frog','Robot','Wolf','Kitsune','Seraph','Reaper','Bear','Raccoon','Otter','Stag','Lynx','Moth','Raven','Warden','Hawk','Fox','Owl'];
+const skins=['#60559e','#4477b0','#a25683','#a85546','#26786e','#5352a7',...relics.map(t=>t[5]),'#805140','#474574','#216572','#134936','#aa5527','#445593','#5c1528','#351257','#995037','#95642c','#633f96'];
 const fallbackPlayer={name:'Player',avatar:0};
 const cleanName=s=>s.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\u200b\ufeff]/gu,'').trim().replace(/\s+/gu,' ');
 function validPlayer(o){return o&&typeof o.name==='string'&&o.name.length<=20&&cleanName(o.name)===o.name&&o.name.length>0&&Number.isInteger(o.avatar)&&o.avatar>=0&&o.avatar<crew.length}
 function player(){return validPlayer(db.player)?db.player:fallbackPlayer}
-function portrait(n){
+function portrait(n){if(n>=18)return pathArt65(avatarGood(n));
  if(n>=13)return panelFace(n-13);if(n>=10)return storeFace(n-10);if(n>=6)return ascendant(n-6);
  if(n===0)return cat;
  const [fur,trim,band]=[[],['#fff5db','#ffce52','#ff9955'],['#ffbbde','#93eaff','#7082ff'],['#ff9b51','#93ffcf','#3dcab7'],['#a5ef65','#ffb5cb','#ea649c'],['#b5b2ff','#ffdf78','#ff9869']][n];
@@ -3190,7 +3209,7 @@ function editPlayer(returnTo){
  <div class="switch33" id="tabs33" role="group" aria-label="Profile category">${['Avatar','Titles','Frames','Card'].map(t=>'<button type="button" aria-controls="pane'+t+'">'+t+'</button>').join('')}</div>
  <div id="scroll33">
  <div id="paneAvatar"><div class="flex"><label for="screenName">Screen name</label><small id="remaining"></small></div><input id="screenName" autocomplete="nickname" placeholder="Enter your name" maxlength="20" dir="auto" required>
- <div id="crew">${crew.map((nickname,i)=>'<button type="button" data-slot="Avatar" data-pick="'+i+'" '+(!canWear(i,x)?'disabled ':'')+'style="--skin:'+skins[i]+'" aria-label="'+nickname+' the '+species[i]+'">'+portrait(i)+'<span>'+(!canWear(i,x)?i>=10?'Shop':'★ '+(i-5)*25:nickname)+'</span></button>').join('')}</div></div>
+ <div id="crew">${crew.map((nickname,i)=>'<button type="button" data-slot="Avatar" data-pick="'+i+'" '+(!canWear(i,x)?'disabled ':'')+'style="--skin:'+skins[i]+'" aria-label="'+nickname+' the '+species[i]+'">'+portrait(i)+'<span>'+(!canWear(i,x)?i>=18?'★ '+gift(avatarGood(i)):i>=10?'Shop':'★ '+(i-5)*25:nickname)+'</span></button>').join('')}</div></div>
  <div id="paneTitles" class="titles33">${titles}</div>
  <div id="paneFrames"><div class="switch33" id="slot33" role="group" aria-label="Frame type"><button type="button" aria-controls="gridFrame">Avatar frame</button><button type="button" aria-controls="gridNameplate">Name frame</button></div>
  ${slots.map(frames).join('')}</div><div id="paneCard">${picker38(card)}</div></div>
@@ -3236,17 +3255,21 @@ function editPlayer(returnTo){
   form.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(draft[b.dataset.slot]===+b.dataset.pick)));
   namePreview()
  }
- form.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{
-  const k=b.dataset.slot,i=+b.dataset.pick;
-  if(!available(k,i))return;
-  draft[k]=i;update()
+ form.querySelectorAll('[data-slot]').forEach(b=>{
+  const k=b.dataset.slot,i=+b.dataset.pick,id=k==='Avatar'&&i>=10?avatarGood(i):slots.includes(k)?i:null;
+  if(b.disabled&&id!=null&&goods[id]?.[2]>0){b.disabled=false;b.classList.add('locked35')}
+  b.onclick=()=>{
+   const use=()=>{draft[k]=i;b.classList.remove('locked35');if(k==='Avatar')b.querySelector('span').textContent=crew[i];else b.querySelector('small')?.remove();update()};
+   if(!available(k,i)){if(id!=null&&goods[id]?.[2]>0)buyPreview65(x,id,use);return}
+   draft[k]=i;update()
+  }
  });
  input.oninput=namePreview;input.onfocus=()=>{if(input.value==='Player')input.select()};
  $('discard33').onclick=()=>goingToCloset?openCloset():closeSheet();
  function leaveProfile(toCloset){
   if(Object.keys(card).every(k=>card[k]===original[k])&&cleanName(input.value)===old.name&&draft.Avatar===old.avatar&&draft.Title===x.title&&slots.every(k=>draft[k]===current(k)))return toCloset?openCloset():closeSheet();
   if(!cleanName(input.value)){switchTo('tabs33',0);input.focus()}
-  goingToCloset=toCloset;exitPrompt(true)
+  ask65(toCloset?'Save before Closet?':'Save before exit?','<p>Keep your profile changes?</p>','Yes, save','No, discard',()=>{goingToCloset=toCloset;confirm.click()},()=>toCloset?openCloset():closeSheet(),!cleanName(input.value))
  }
  $('playerPreview').onclick=$('profileFit').onclick=()=>leaveProfile(true);
  modal.requestExit=()=>leaveProfile(false);
@@ -4025,9 +4048,9 @@ function flash41(stage,mult){
  }
 }
 const milestones=[1,25,50,75,100];
-const lifebonus=id=>id>=53&&id<=57?goods[id][5]:[1,2,3,5][id-26]||0;
-const slashes=id=>id>=47&&id<=52?goods[id][5]:[1,2,3][id-30]||0;
-const gift=id=>id>=37&&id<=41?milestones[id-37]:0;
+const lifebonus=id=>id>=74&&goods[id]?.[0]==='Outfit'?goods[id][5]:id>=53&&id<=57?goods[id][5]:[1,2,3,5][id-26]||0;
+const slashes=id=>id>=74&&goods[id]?.[0]==='Sword'?goods[id][5]:id>=47&&id<=52?goods[id][5]:[1,2,3][id-30]||0;
+const gift=id=>id>=74?(path65[id-74]?.[0]||0):id>=37&&id<=41?milestones[id-37]:0;
 const gearId=(x,type)=>x.wear.find(i=>goods[i][0]===type);
 const passive=x=>milestones.slice(0,4).filter(v=>x.prestige>=v).length;
 const endless=x=>x.prestige>=100&&x.infinite!==false;
@@ -4043,20 +4066,25 @@ function charm(i){if(stone41(i))return stoneArt41(i);
  const j=i-26,c=['#fe5352','#27d6d6','#ff72c0','#ab6aff'][j];
  return '<svg viewBox="0 0 110 100" class="jewel"><g stroke="#462036" stroke-width="3"><path fill="#ffc441" d="M50 94L10 51L3 19L27 33L55 4L83 33L107 19L100 51L60 94Z"/><path fill="#863431" d="M55 89L21 57L21 35L55 17L89 35L89 57Z"/><path fill="'+c+'" stroke="#ffe488" d="M55 79L25 49C13 26 44 20 55 39C66 20 97 26 85 49Z"/></g><path fill="#ffffffae" d="M27 43Q31 26 46 35L35 39L30 49Z"/><path fill="#2d0b3633" d="M55 76L82 48L57 57Z"/><text x="55" y="59" text-anchor="middle" style="font:21px var(--round)" fill="white" stroke="#46132d" stroke-width="3" paint-order="stroke">'+lifebonus(i)+'</text></svg>'
 }
-function borderArt(i){if(i>=58&&i<=61)return crest(i);
+function borderArt(i){if(i>=74)return pathArt65(i);if(i>=58&&i<=61)return crest(i);
  if(!(i>=33&&i<=41))return '';
  const j=i-33,col=['#6bf3b6','#ff9965','#74b9ff','#ff5a92','#ffd657','#24e6ff','#ff4a4a','#ffdf58','#cf69ff'][j];
  const shape=['M50 5A45 45 0 1 0 50.1 5Z','M50 4L95 28V72L50 96L5 72V28Z','M19 7H81L93 19V81L81 93H19L7 81V19Z','M50 4L90 14L94 64L80 83L50 96L20 83L6 64L10 14Z'][j%4];
  return '<svg viewBox="0 0 100 100" class="borderArt" style="color:'+col+'" aria-hidden="true"><path d="'+shape+'" stroke="#160c27" stroke-width="10" fill="none"/><path d="'+shape+'" stroke="currentColor" stroke-width="6" fill="none"/><path d="'+shape+'" stroke="#fff8bf" stroke-width="1.4" fill="none"/>'+(j>=4?'<path d="M5 50L0 13L19 33L10 29L17 57ZM95 50L100 13L81 33L90 29L83 57ZM36 8L32 0L44 5L50 0L56 5L68 0L64 8L50 14Z" stroke="#251438" fill="currentColor"/>':'')+'<path d="M50 81L59 91L50 99L41 91Z" fill="currentColor" stroke="#fff3ac"/></svg>'
 }
-function journey(x){
- return '<section class="roadmap"><div class="flex"><strong>Prestige path</strong><small>'+x.bosses+' boss wins</small></div>'+milestones.map((v,j)=>'<button data-tier="'+j+'" class="'+(v<=x.prestige?'reached':'')+'"><span>'+borderArt(37+j)+'<b>'+v+'</b></span><span><strong>'+['First light','Storm Chaser','Crimson Ronin','Seraph of Sound','Void Sovereign'][j]+'</strong><small>'+ (j===0?'Gold frame': 'Full set + frame')+' · '+(v<=x.prestige?'Unlocked':Math.max(0,v*3-x.bosses)+' wins left')+'</small></span><em>'+(j===4?'∞ lives':'+1 life')+'</em></button>').join('')+'<p>Life bonuses stay active without gear. Each milestone grants one bonus, even if you wear the whole set.</p></section>'
-}
+function journey(x){return pathGrid65(x)}
 function prestigeRoom(){
  const x=hunter(),v=x.prestige,need=bossGoal41(x),wins=bossWins41(x),ready=wins>=need;
  openSheet('Hunter prestige','<section class="ascend center">'+medal(v)+'<h2>Prestige '+v+'</h2><p>'+wins+' / '+need+' bosses · Resets each prestige</p><p>3 wins per level, 5 from Prestige 50. Extra wins don’t carry over.</p>'+bar(wins,need)+'<p class="resetText">Prestiging resets your gem balance to zero.</p><button class="main" id="rise" '+(ready?'':'disabled')+'>'+(ready?'Prestige to '+(v+1)+' →':need-wins+' more boss wins')+'</button>'+(v>=100?'<label class="line flex">Infinite lives<input id="infinite" type="checkbox" class="toggle" '+(endless(x)?'checked':'')+' aria-describedby="rankInfo55"></label><p class="sub" id="rankInfo55">With infinite lives on, hunts don’t count toward personal bests. Your saved records stay intact.</p>':'')+'</section>'+journey(x)+'<button id="relicLink">View reward wardrobe</button><button class="ghost" id="dismissRank">Back to camp</button>');
  if($('infinite'))$('infinite').onchange=()=>{x.infinite=$('infinite').checked;save();lodge()};
- modal.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{closeSheet();const t=+b.dataset.tier;if(!t)shopFrame();else wardrobe(lodge,t)});
+ modal.querySelectorAll('[data-reward65]').forEach(b=>b.onclick=()=>{
+ const id=+b.dataset.reward65,t=milestones.indexOf(gift(id));
+ if(t>0){closeSheet();wardrobe(lodge,t);return}
+ const [type,name]=goods[id];
+ openSheet('Prestige '+gift(id),fittingCard(x,id)+'<h2>'+name+'</h2>'+powerLabel(id)+'<p>'+(id===37?'First reward · +1 passive life':'+5% permanent boss gems')+'</p><button id="wear65" class="main" '+(x.owned.includes(id)?'':'disabled')+'>'+(x.owned.includes(id)?'Equip':'Unlock at Prestige '+gift(id))+'</button><button id="pathBack65">Back to rewards</button>');
+ $('pathBack65').onclick=prestigeRoom;
+ $('wear65').onclick=()=>{if(!x.owned.includes(id))return;if(type==='Avatar')db.player={...player(),avatar:goodAvatar(id)};else x.wear=x.wear.filter(i=>goods[i][0]!==type).concat(id);save();closeSheet();lodge()}
+ });
  $('relicLink').onclick=()=>{closeSheet();wardrobe()};$('dismissRank').onclick=closeSheet;
  $('rise').onclick=()=>{
  if(x.prestige!==v||bossWins41(x)<need)return;
@@ -4065,8 +4093,8 @@ function prestigeRoom(){
  $('confirmRise').onclick=()=>{
  if(x.prestige!==v||bossWins41(x)<need)return;
  const previous=x.wallet;x.wallet=0;x.prestige++;x.roundWins=0;
- if(milestones.includes(x.prestige))x.owned.push(37+milestones.indexOf(x.prestige));
- save();if(!saved){x.wallet=previous;if(milestones.includes(x.prestige))x.owned.pop();x.prestige--;x.roundWins=wins; $('confirmRise').textContent='Save failed · Retry reset';return}
+ const oldCount=x.owned.length;grant65(x);
+ save();if(!saved){x.wallet=previous;x.owned.length=oldCount;x.prestige--;x.roundWins=wins; $('confirmRise').textContent='Save failed · Retry reset';return}
  closeSheet();lodge();prestigeRoom();
  const panel=modal.querySelector('.ascend');panel.querySelector('h2').textContent='★ Prestige '+x.prestige+' earned!';
  if(!reduce())panel.querySelector('svg').animate([{transform:'scale(.45) rotate(-65deg)'},{transform:'scale(1.24) rotate(8deg)'},{transform:'none'}],{duration:620});
@@ -4109,7 +4137,8 @@ const vaultStock=[
  ['Frame','Sea glass',300,'','sea'],['Frame','Solar gate',750,'','gate'],['Frame','Blood briar',1700,'','briarRing'],['Frame','Hollow moon',3900,'','hollow'],
  ['Nameplate','Reef song',280,'','reef'],['Nameplate','Gilded verse',780,'','gild'],['Nameplate','Scarlet vow',1850,'','scarlet'],['Nameplate','Death knell',4200,'','death']
 ];
-const avatarGood=n=>n<13?n+9:n+29,goodAvatar=i=>i<42?i-9:i-29;
+const faces65=[76,81,86],avatarGood=n=>n>=18?faces65[n-18]:n<13?n+9:n+29,goodAvatar=i=>i>=74?18+faces65.indexOf(i):i<42?i-9:i-29;
+function avatarLock65(i){return i<10?'Prestige '+25*(i-5):gift(avatarGood(i))?'Prestige '+gift(avatarGood(i)):goods[avatarGood(i)][2]+' gems · Shop'}
 const nightTints=['#6ef5dc','#ffd467','#ff446c','#c39aff'];
 const forged=['#79efff','#ff754b','#d8a4ff','#ffdc60','#ff345e','#c572ff'];
 function panelFace(j){
@@ -4173,9 +4202,9 @@ const stones41=[
  ['Amber lure',2500,'10% Legendary',10],['Siren compass',5500,'20% Legendary',20],['Phoenix beacon',10000,'35% Legendary',35],['Crown of the hunt',20000,'50% Legendary',50],
  ['Miner’s prism',2500,'+15% gems',0,15],['Star mine',5500,'+30% gems',0,30],['Dragon hoard',10000,'+50% gems',0,50],['Midas sun',20000,'+100% gems',0,100]
 ];
-function stone41(i){return stones41[i-(goods.length-stones41.length)]}
+function stone41(i){return stones41[i-66]}
 function stoneArt41(i){
- const j=i-goods.length+8,c=['#82fadc','#79c6ff','#fa61cf','#ffe35d'][j%4];
+ const j=i-66,c=['#82fadc','#79c6ff','#fa61cf','#ffe35d'][j%4];
  return '<svg class="jewel" viewBox="0 0 100 100"><path stroke="'+c+'" stroke-width="4" fill="#221340" d="M50 4L66 21L94 17L82 54L90 69L50 96L10 69L18 54L6 17L34 21Z"/><path fill="'+c+'" d="'+(j<4?'M10 48Q50 3 90 48Q50 96 10 48ZM50 25Q21 50 50 73Q79 50 50 25Z':'M14 40L32 21H68L86 40L50 82Z')+'"/><path stroke="#fff" stroke-width="3" fill="none" d="'+(j<4?'M50 37L54 48L50 60L46 48Z':'M14 40H86M32 21L50 82L68 21')+'"/>'+Array.from({length:1+j%4},(_,k)=>'<circle cx="'+(50+(k-j%4/2)*11)+'" cy="13" r="4" fill="#fff3bb"/>').join('')+'</svg>'
 }
 function bossGoal41(x){return x.prestige>=50?5:3}
@@ -4191,23 +4220,65 @@ function sigText41(i){
 }
 function relicText41(kind,i){return kind==='Wings'?'+'+i*10+'% attack speed':['','Stun on first miss','+25% gems','+50% boss gems · stun on first miss','Infinite lives · toggle in Prestige'][Math.min(4,i)]}
 // Derive permanent rewards from unique ownership so older saves need no migration.
+function totals65(x){
+ const b=buff41(x),c=collection64(x),e=x.pet<0?0:evolution(campaign(x).bond[x.pet]);
+ const base=(1+c.total/100)*(1+b.gem/100)*(1+e*.25)*(x.pet===10?2:1);
+ const pct=n=>'+'+coins((n-1)*100)+'%',times=n=>'×'+coins(n);
+ const row=(label,value)=>'<div class="flex stat65"><span>'+label+'</span><strong>'+value+'</strong></div>';
+ const sig=sigBuffs41[x.sigil],ch=stone41(gearId(x,'Charm')),legend=[ch?.[3]&&'Charm '+ch[3]+'%',sig?.[0]==='rare'&&'Sigil '+sig[1]+'%',x.pet===12&&'Seraphel 15%'].filter(Boolean);
+ const extra=1+b.boss/100,crit=1+b.crit/100;
+ openSheet('Hunter stats','<h2>Active bonuses</h2>'+row('Legendary chance',b.rare+'%')+'<p class="sub">'+(legend.join(' + ')||'Base chance · 1%')+'</p>'+
+ row('Total gem bonus',pct(base))+row('Boss bonus alone','+'+b.boss+'%')+
+ '<p class="sub">Charms +'+c.charms*5+'% · Prestige +'+c.steps*5+'% · Equipped effects +'+(b.boss-c.boss)+'%</p>'+
+ row('Total boss gem bonus',pct(base*extra))+row('Critical / perfect',times(1.5*crit)+' / '+times(2*crit))+row('Shiny enemy','×3')+
+ '<p class="sub">Total boss bonus includes your regular gem bonus. The five-gem boss chest is added before multipliers.</p>'+
+ row('Equipped gem effects','+'+b.gem+'%')+row('Pet evolution','+'+25*e+'%')+row('Pet gem multiplier',x.pet===10?'×2':'×1')+
+ row('Starting lives',endless(x)?'∞':stock(x))+row('Weapon + sigil slashes',bladePower(x))+row('Boss damage per answer',1+b.damage)+row('Attack speed',times(b.speed))+row('Pet cooldown reduction',b.cool+'%')+row('First miss stun',b.stun?'Active':'Off')+
+ (x.pet>=0?'<p>'+petBook[x.pet][0]+' · '+petBook[x.pet][4]+'</p>':'')+collectionCard64(x)+'<h3>Gem drops by rarity</h3>'+trailInfo41(x,true))
+}
+function ask65(title,body,yes,no,accept,decline,disabled=false){
+ if($('prompt65'))return;
+ document.activeElement?.blur();
+ const d=document.createElement('dialog');d.id='prompt65';d.setAttribute('aria-labelledby','title65');
+ d.innerHTML='<h2 id="title65"></h2>'+body+'<div class="duo"><button id="no65"></button><button class="main" id="yes65"></button></div><button class="ghost" id="stay65">Keep editing</button>';
+ document.body.append(d);$('title65').textContent=title;$('no65').textContent=no;$('yes65').textContent=yes;$('yes65').disabled=disabled;
+ function end(cb){d.close();d.remove();cb?.()}
+ d.oncancel=e=>{e.preventDefault();end()};$('stay65').onclick=()=>end();$('yes65').onclick=()=>end(accept);$('no65').onclick=()=>end(decline);
+ if(!decline)$('stay65').hidden=true;
+ d.showModal()
+}
+function purchase65(x,i){
+ const cost=goods[i]?.[2];if(!cost||gift(i)||x.owned.includes(i)||x.wallet<cost)return false;
+ const old=x.wallet;x.wallet=coins(old-cost);x.owned.push(i);save();
+ if(!saved){x.wallet=old;x.owned.pop();$('alert').textContent='Could not save purchase. Gems returned.';return false}
+ return true
+}
+function buyPreview65(x,i,apply,forge=false){
+ const [type,name,price]=goods[i];
+ ask65(name,fittingCard(x,i)+'<p>'+price.toLocaleString('en-US')+' gems · '+x.wallet+' available</p><p class="mint">+5% hunt gems'+(type==='Charm'?' · +5% boss gems':'')+'</p>'+(forge?'':'<p class="sub">Purchase saves immediately. Save your look to equip.</p>'),x.wallet<price?'Need '+coins(price-x.wallet)+' more':forge?'Buy weapon':'Buy & try','Back',()=>{if(purchase65(x,i))apply()},null,x.wallet<price)
+}
+
 function collection64(x){
  const items=new Set(x.owned.filter(i=>goods[i]?.[2]>0&&!gift(i))).size;
  const pets=new Set(x.pets).size,shiny=new Set(x.voyage?.pets).size;
- return {items,pets,shiny,total:5*(items+pets)+15*shiny}
+ const owned=new Set(x.owned),count=t=>[...owned].filter(i=>goods[i]?.[0]===t&&!gift(i)).length;
+ const charms=count('Charm'),emotes=count('Emote'),steps=Math.min(20,Math.floor((x.prestige||0)/5));
+ return {items,pets,shiny,charms,emotes,steps,boss:(charms+steps)*5,total:5*(items+pets)+15*shiny}
 }
 function collectionCard64(x){
  const c=collection64(x),count=goods.filter((g,i)=>g[2]>0&&!gift(i)).length;
  return '<details class="collect64"><summary>Collection bonus <strong>+'+c.total+'% gems</strong></summary>'+
- [['Shop items',c.items,count,5],['Pet species',c.pets,petBook.length,5],['Shiny forms',c.shiny,petBook.length,15]].map(([label,n,max,rate])=>
+ [['Emotes',c.emotes,goods.filter(g=>g[0]==='Emote').length,5],['Charms',c.charms,goods.filter(g=>g[0]==='Charm').length,5],['Other shop items',c.items-c.charms-c.emotes,count-goods.filter(g=>['Emote','Charm'].includes(g[0])).length,5],['Pet species',c.pets,petBook.length,5],['Shiny forms',c.shiny,petBook.length,15]].map(([label,n,max,rate])=>
  '<div class="flex"><span>'+label+' · '+n+'/'+max+'</span><b>+'+n*rate+'%</b></div>').join('')+
- '<p>Each purchase and new pet species adds 5%. Each first shiny form adds another 15%. Duplicates don’t stack. These hunt bonuses stay active through prestige, even when unequipped.</p></details>'
+ '<div class="flex"><span>Boss gems only</span><b>+'+c.boss+'%</b></div><p>Every charm and every 5th prestige through 100 adds 5% boss gems. Each purchase and new pet species adds 5%. Each first shiny form adds another 15%. Duplicates don’t stack. These hunt bonuses stay active through prestige, even when unequipped.</p></details>'
 }
 function buff41(x){
- const z={collection:collection64(x).total,life:0,slash:0,damage:0,crit:0,gem:0,rare:0,boss:0,cool:0,speed:1+(x.wings||0)*.1,stun:[1,3].includes(x.aura)};
+ const collection=collection64(x);
+ const z={collection:collection.total,life:0,slash:0,damage:0,crit:0,gem:0,rare:0,boss:0,cool:0,speed:1+(x.wings||0)*.1,stun:[1,3].includes(x.aura)};
  const sig=sigBuffs41[x.sigil],ch=stone41(gearId(x,'Charm'));
  if(sig)z[sig[0]]=sig[1];
  z.gem+=(ch?.[4]||0)+(x.aura===2?25:0);
+ z.boss+=collection.boss;
  if(x.aura===3)z.boss+=50;
  z.rare=Math.min(100,z.rare+(ch?.[3]||0)+(x.pet===12?15:0)||1);
  return z
@@ -4246,11 +4317,47 @@ function turnPet41(talent,cool){
  };
  roll();return clock
 }
-function trailInfo41(x){
+function trailInfo41(x,compact=false){
  const b=buff41(x),gold=x.pet===10,level=x.pet<0?0:evolution(campaign(x).bond[x.pet]);
  const info=[x.pet>=0?petBook[x.pet][0]+' · +'+25*level+'% evolution gems':'',gold?'2× pet gems':'',b.gem?'+'+b.gem+'% bonus gems':'',b.crit?'+'+b.crit+'% critical gems':'',b.boss?'+'+b.boss+'% boss gems':'',b.damage?'+1 boss damage':'',b.stun?'First miss stuns':'',b.cool?'30% shorter pet cooldown':'',x.wings?'+'+x.wings*10+'% attack speed':''].filter(Boolean);
  const table=rarity.map((r,j)=>'<div class="line flex" style="color:'+tints[j]+'"><span>'+r+' · '+(j===4?b.rare:coins(odds[j]*(100-b.rare)/99))+'%</span><small>'+loot41(drops[j],b,false,false,gold,level,1)+' gems</small></div>').join('');
- return collectionCard64(x)+'<div class="perks41">'+info.map(t=>'<span>'+t+'</span>').join('')+'</div><p>Current drops per monster, before critical bonuses. Shiny monsters and bosses pay 3×.</p>'+table
+ if(compact)return table;
+ return collectionCard64(x)+'<div class="perks41">'+info.map(t=>'<span>'+t+'</span>').join('')+'</div><p>Current drops per monster, before critical bonuses. Shiny enemies pay 3×. Bosses add a chest and your boss bonus.</p>'+table
+}
+
+// Indexed after all legacy items to preserve existing inventory and mastery IDs.
+const path65=[
+ [5,'Nameplate','Dawn patrol','#ffbb77'],[10,'Frame','Tidepool','#60e8de'],[15,'Avatar','Kestrel','#ff995c'],[20,'Frame','Rose window','#ff85bb'],
+ [30,'Sword','Twin current','#61ecff',2],[35,'Nameplate','Copper sky','#ff985a'],[40,'Outfit','Harbor guard','#64eaca',2],[45,'Avatar','Fenn','#ffd174'],
+ [55,'Sword','Rift talon','#ed59ff',3],[60,'Frame','Storm glass','#85b8ff'],[65,'Outfit','Ash sentinel','#ff725a',4],[70,'Nameplate','Night signal','#b7a4ff'],
+ [80,'Avatar','Nyx','#c89cff'],[85,'Frame','Black ice','#a6eeff'],[90,'Outfit','Eclipse mail','#d685fa',5],[95,'Nameplate','Blood moon','#ff6985']
+];
+function pathArt65(i){
+ const [lv,type,name,c,n]=path65[i-74],ink='#171129';
+ if(type==='Avatar'){
+  const mask=lv===15?'M14 44L8 11L56 36H72L120 11L114 44L99 95L64 118L29 95Z':lv===45?'M11 64L21 4L52 29H76L107 4L117 64L100 99L64 117L28 99Z':'M12 38L33 43L64 10L95 43L116 38L105 96L64 116L23 96Z';
+  return '<svg class="kitty" viewBox="0 0 128 128" aria-label="'+name+'" stroke="'+ink+'" stroke-width="5" stroke-linejoin="round"><path fill="'+c+'" d="'+mask+'"/><path d="M19 47L64 60L109 47L95 80L64 98L33 80Z" fill="#362544"/><g class="lid" fill="#fffacb" stroke="none"><path d="M33 59L54 68Q36 83 33 59M95 59L74 68Q92 83 95 59"/></g><path fill="'+(lv===15?'#ffcb4f':'#fff')+'" d="M50 82H78L64 '+(lv===15?109:95)+'Z"/><path fill="#fff9ca" d="M64 21L74 36L64 48L54 36Z"/></svg>'
+ }
+ if(type==='Frame'){
+  const sides=({10:10,20:8,60:6,85:12})[lv];
+  return '<svg class="borderArt" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="'+ink+'" stroke-width="10"/><circle cx="50" cy="50" r="45" stroke="'+c+'" stroke-width="5"/>'+Array.from({length:sides},(_,j)=>'<path transform="rotate('+j*360/sides+' 50 50)" d="M39 6L50 1L61 6L50 12Z" fill="'+(j%2?c:'#fff1b4')+'" stroke="'+ink+'" stroke-width="2"/>').join('')+'</svg>'
+ }
+ if(type==='Sword')return '<svg class="sword slash'+n+'" viewBox="0 0 60 120" stroke="'+ink+'" stroke-width="3" stroke-linejoin="round"><path d="M26 80H34V116H26Z" fill="#ffa946"/><path fill="'+c+'" d="'+(n===2?'M18 85L8 31L23 5L30 61L37 5L52 31L42 85Z':'M23 88L3 38L20 52L13 15L26 31L30 2L40 38L54 25L39 85Z')+'"/><path fill="#fff6d9" d="M3 74L30 83L57 74L48 90H12Z"/><path fill="'+c+'" d="M30 74L40 86L30 98L20 86Z"/></svg>';
+ if(type==='Outfit')return vestment(52+n).replaceAll(['','','#ffe979','','#fa2456','#c780ff'][n],c).replace('</svg>','<path d="M42 27L60 35L78 27L60 54Z" fill="'+ink+'" stroke="'+c+'"/><path fill="#ffdf91" d="M60 33L66 39L60 47L54 39Z"/></svg>');
+ return plateArt(i)
+}
+function grant65(x){
+ if(!x?.owned)return;
+ goods.forEach((g,i)=>{if(gift(i)&&gift(i)<=x.prestige&&!x.owned.includes(i))x.owned.push(i)})
+}
+function pathGrid65(x){
+ const ids=goods.map((g,i)=>i).filter(i=>gift(i)).sort((a,b)=>gift(a)-gift(b));
+ return '<section class="roadmap"><strong>Prestige path</strong><p>Every 5 levels adds 5% boss gems permanently. Full sets arrive every 25 levels. Prestige 1 grants a free life. Only the 25-level milestones add passive lives after that.</p>'+ids.map(i=>{
+ const lv=gift(i),major=milestones.indexOf(lv),open=x.prestige>=lv;
+ const [type,name]=goods[i],title=major<0?name:['First light','Storm Chaser','Crimson Ronin','Seraph of Sound','Void Sovereign'][major];
+ const effect=major>=0?(major===4?'∞ lives':'+1 life'):type==='Sword'?slashes(i)+' slashes':type==='Outfit'?'+'+lifebonus(i)+' lives':type==='Nameplate'?'Calling card':type;
+ return '<button data-reward65="'+i+'" class="'+(open?'reached ':'')+(major>0?'major65':'')+'"><span>'+(major<0?pathArt65(i):borderArt(i))+'<b>'+lv+'</b></span><span><strong>'+title+'</strong><small>'+(open?'Unlocked':'Prestige '+lv)+(major>0?' · Full set':'')+'</small></span><em>'+effect+'</em></button>'
+ }).join('')+'</section>'
 }
 
 const goods=[
@@ -4267,7 +4374,7 @@ const goods=[
  ['Charm','Heart of Ash',2500,'','heart1'],['Charm','Tidal heart',5500,'','heart2'],['Charm','Rose heart',10000,'','heart3'],['Charm','Immortal heart',20000,'','heart5'],
  ['Sword','Frostbite',200,'','hit1'],['Sword','Hellsplitter',500,'','hit2'],['Sword','Nightfall',5000,'','hit3'],
  ['Frame','Mint halo',35,'','circle'],['Frame','Copper crest',90,'','hex'],['Frame','Glacier',220,'','iceframe'],['Frame','Ruby guard',650,'','ruby'],
- ['Frame','First light',0,'','firstFrame'],['Frame','Thunder seal',0,'','stormFrame'],['Frame','Crimson crest',0,'','redFrame'],['Frame','Sun throne',0,'','sunFrame'],['Frame','Void crown',0,'','voidFrame'],...vaultStock,...stones41.map(([name,cost],i)=>['Charm',name,cost,'','stone'+i])
+ ['Frame','First light',0,'','firstFrame'],['Frame','Thunder seal',0,'','stormFrame'],['Frame','Crimson crest',0,'','redFrame'],['Frame','Sun throne',0,'','sunFrame'],['Frame','Void crown',0,'','voidFrame'],...vaultStock,...stones41.map(([name,cost],i)=>['Charm',name,cost,'','stone'+i]),...path65.map(([lv,t,n,c,p])=>[t,n,0,'','p'+lv,p])
 ];
 const honors=[
  ['Tone Deaf','Miss your first encounter.',x=>x.first>0],
@@ -4502,9 +4609,9 @@ function masterArt(i){
 function armory(selected=gearId(hunter(),'Sword'),back=lodge){
  const x=hunter(),v=campaign(),swords=goods.map((g,i)=>i).filter(i=>goods[i][0]==='Sword');
  const id=selected??x.owned.find(i=>swords.includes(i))??0,count=v.master[id]||0,rank=masteryLevel(id);
- renderLearn(lessonBar('Weapon mastery')+'<div class="top29"><small>THE FORGE · '+rank+'/5</small><h2>'+goods[id][1]+'</h2><div class="forge29">'+masterArt(id)+'</div><strong>'+count+' kills</strong>'+bar(Math.min(count,steps29[rank]||5000),steps29[rank]||5000)+'</div><select id="blade29" aria-label="Weapon">'+swords.map(i=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+goods[i][1]+(x.owned.includes(i)?' · '+(v.master[i]||0):' · Shop')+'</option>').join('')+'</select><button class="main" id="wear29">'+(!x.owned.includes(id)?'Visit weapon shop':gearId(x,'Sword')===id?'Equipped ✓':'Equip weapon')+'</button><p>Hunter and automatic weapon kills count for the equipped weapon. Pet kills are separate. Upgrades change the look only.</p>'+steps29.map((n,i)=>'<div class="flex line '+(rank>i?'':'locked35')+'"><span>'+(rank>i?'✦ ':'◇ ')+perks29[i]+'</span><strong>'+n+'</strong></div>').join(''));
+ renderLearn(lessonBar('Weapon mastery')+'<div class="top29"><small>THE FORGE · '+rank+'/5</small><h2>'+goods[id][1]+'</h2><div class="forge29">'+masterArt(id)+'</div><strong>'+count+' kills</strong>'+bar(Math.min(count,steps29[rank]||5000),steps29[rank]||5000)+'</div><select id="blade29" aria-label="Weapon">'+swords.map(i=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+goods[i][1]+(x.owned.includes(i)?' · '+(v.master[i]||0):gift(i)?' · Prestige '+gift(i):' · Shop')+'</option>').join('')+'</select><button class="main" id="wear29">'+(!x.owned.includes(id)?gift(id)?'Prestige '+gift(id):'Buy · '+goods[id][2]+' gems':gearId(x,'Sword')===id?'Equipped ✓':'Equip weapon')+'</button><p>Hunter and automatic weapon kills count for the equipped weapon. Pet kills are separate. Upgrades change the look only.</p>'+steps29.map((n,i)=>'<div class="flex line '+(rank>i?'':'locked35')+'"><span>'+(rank>i?'✦ ':'◇ ')+perks29[i]+'</span><strong>'+n+'</strong></div>').join(''));
  $('tag').textContent='Hunter Camp';$('prev').onclick=back;$('blade29').onchange=e=>armory(+e.target.value,back);
- $('wear29').onclick=()=>{if(!x.owned.includes(id))return shop();x.wear=x.wear.filter(i=>goods[i][0]!=='Sword').concat(id);save();armory(id,back)}
+ $('wear29').onclick=()=>{if(!x.owned.includes(id))return gift(id)?prestigeRoom():buyPreview65(x,id,()=>armory(id,back),true);x.wear=x.wear.filter(i=>goods[i][0]!=='Sword').concat(id);save();armory(id,back)}
 }
 function evolution(n){return n>=150?2:n>=35?1:0}
 const stages29=['Hatchling','Guardian','Ascended'];
@@ -4698,11 +4805,13 @@ function duel29(j){
  round29()
 }
 
+const migrated65=new WeakSet();
 function hunter(){
  if(!db.quest){
   const prior=db.arcade?.hunt?.[0]||0;
   db.quest={wallet:prior,kills:prior,pets:[],pet:-1,bosses:0,royals:{},prestige:0,aura:0,wings:0,first:0,sharps:0,seen:{},best:{},owned:[],wear:[],title:-1,errors:{},practice:{},recent:[],auto:false}
  }
+ if(db.quest.prestige>=1&&!migrated65.has(db.quest)){grant65(db.quest);migrated65.add(db.quest)}
  return db.quest
 }
 function verifyHunter(x,map,int,check){
@@ -4728,7 +4837,7 @@ function verifyHunter(x,map,int,check){
  check(Array.isArray(x.recent)&&x.recent.length<=30&&x.recent.every(n=>int(n,3509)));
  check([x.owned,x.wear].every(a=>Array.isArray(a)&&a.length<=goods.length&&a.every(n=>int(n,goods.length-1))&&new Set(a).size===a.length)&&x.wear.every(n=>x.owned.includes(n)));
  check(x.owned.every(i=>gift(i)<=x.prestige));
- milestones.forEach((v,j)=>{if(x.prestige>=v&&!x.owned.includes(37+j))x.owned.push(37+j)});
+ grant65(x);
  verifyVoyage(x,map,int,check);
  for(const key of Object.keys(goals41))check(!lock41(key,x[key],x));
  check(x.title===-1||int(x.title,honors.length-1));if(x.fit!==undefined)check(validFit(x.fit,x));
@@ -5052,7 +5161,7 @@ function landscape36(n=0,tag='card'){
 const selections36=new WeakMap();
 function setupState36(){
  const x=hunter();
- if(!selections36.has(x))selections36.set(x,{mode:0,level:null,keys:[0,0,0,0,0,0]});
+ if(!selections36.has(x))selections36.set(x,{mode:0,level:0,keys:[1,0,0,0,1,1]});
  return selections36.get(x)
 }
 function huntSummary36(){
@@ -5060,11 +5169,27 @@ function huntSummary36(){
  const unranked=endless(hunter());
  $('scorePreview').textContent=unranked?'Unranked':'Best · '+best;
  $('run30').textContent=hunts[m]+' · '+levels[l]+' · '+huntPoolName(m,k);
+ if(modal.open&&$('best36')){
+ const any=m!==3&&!k,pro=any&&l===2,colors=['#85edbc','#ffac53','#ff707e'];
+ $('difficulty').style.color=colors[l];
+ [...$('difficulty').options].forEach((o,i)=>o.style.color=colors[i]);
+ if($('keyChoice')){$('keyChoice').style.color=any?colors[2]:'';$('keyChoice').options[0].style.color=colors[2]}
+ $('risk65').style.color=colors[any?2:l];$('risk65').textContent=pro?'Pro challenge · Hard with any note/key':any?'Extra challenge · Any note/key':levels[l]+' · '+huntPoolName(m,k);
+ }
  if(modal.open&&$('best36'))$('best36').textContent=unranked?'∞ Infinite lives · Unranked. You still earn gems, but this hunt won’t count toward your personal best.':'Personal best · '+best+' slain'
+}
+function colorPicks65(){
+ const colors=['#85edbc','#ffac53','#ff707e'];
+ for(const key of ['level','difficulty','keyChoice']){
+  const sel=modal.querySelector('#'+key);if(!sel)continue;
+  const paint=()=>sel.style.color=key==='keyChoice'?(sel.selectedIndex===0?colors[2]:''):colors[sel.selectedIndex];
+  if(key!=='keyChoice')[...sel.options].forEach((opt,i)=>opt.style.color=colors[i]);
+  sel.addEventListener('change',paint);paint()
+ }
 }
 function setup36(){
  const v=campaign(),prefs=setupState36();
- openSheet('Hunt setup','<div class="campBox" id="setup36"><label>Hunt<select id="huntMode">'+hunts.map((n,i)=>'<option value="'+i+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><button class="pill29" id="route29">'+(v.dark?'Corrupted · ':'')+biomes[v.land]+' · Change</button><div id="best36"></div><button class="main" id="go36">Go →</button></div>');
+ openSheet('Hunt setup','<div class="campBox" id="setup36"><label>Hunt<select id="huntMode">'+hunts.map((n,i)=>'<option value="'+i+'">'+n+' Hunt</option>').join('')+'</select></label><p class="sub" id="rule"></p><div class="duo"><label>Difficulty<select id="difficulty">'+levels.map((s,j)=>'<option '+(j===db.level?'selected':'')+'>'+s+'</option>').join('')+'</select></label><div id="huntKey"></div></div><button class="pill29" id="route29">'+(v.dark?'Corrupted · ':'')+biomes[v.land]+' · Change</button><div id="risk65" role="status"></div><div id="best36"></div><button class="main" id="go36">Go →</button></div>');
  const mode=$('huntMode'),difficulty=$('difficulty');
  mode.value=prefs.mode;difficulty.selectedIndex=prefs.level??db.level;
  function change(){
@@ -5089,7 +5214,7 @@ function setup36(){
 function campMarkup(x){
  const ready=bossWins41(x)>=bossGoal41(x),v=campaign(x);
  return '<div class="lodge"><section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+'<small>HUNTER CAMP</small>'+badgeName()+'<p>'+crystal+' '+x.wallet+' gems · '+x.kills+' slain</p><div class="bubble36"><button id="campFit">'+campArt('closet')+'Closet</button><button id="changeScene36" aria-label="Change player card scene"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="9" r="2" fill="#ffe276"/><path d="M3 18L9 12L12 15L17 9L22 18Z" fill="#b9fff0"/></svg>Scenes</button></div></section>'+
- '<div class="loadStats"><span>♥ '+(endless(x)?'∞':stock(x))+(stock(x)===1?' life':' lives')+'</span><span>⚔ '+bladePower(x)+(bladePower(x)===1?' auto-slash':' auto-slashes')+'</span><span id="scorePreview"></span></div>'+
+ '<button type="button" id="totals65" class="loadStats"><span>♥ '+(endless(x)?'∞':stock(x))+(stock(x)===1?' life':' lives')+'</span><span>⚔ '+bladePower(x)+(bladePower(x)===1?' auto-slash':' auto-slashes')+'</span><span id="scorePreview"></span><small>Stats ›</small></button>'+
  '<div class="launch30"><button class="main" id="begin">Start hunt →<small id="run30"></small></button></div>'+
  '<div class="dest30"><button id="nestLink">'+vista32('nest')+'Hatchery<small>50 gems</small></button><button id="tavern">'+vista32('inn')+'Tavern<small>Test your luck</small></button><button id="prestige" class="'+(ready?'ready':'')+'">'+vista32('royal')+medal(x.prestige)+'Prestige<small>'+(ready?'Claim level '+(x.prestige+1):bossWins41(x)+'/'+bossGoal41(x)+' bosses')+'</small></button></div>'+
  '<button id="store">'+vista32('shop')+'<span>Shop<small>Collection · +'+collection64(x).total+'% gems</small></span>›</button>'+
@@ -5099,7 +5224,7 @@ function campMarkup(x){
 function lodge(){
  const x=hunter();
  renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map · '+buff41(x).rare+'% Legendary · Bonuses</summary><p>'+(endless(x)?'Infinite lives are on. Turn them off in Prestige to set personal bests.':'A miss costs one life. All lives refill each hunt. Only defeated monsters count toward your best.')+' Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+trailInfo41(x)+'</details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
- campLinks();
+ campLinks();$('totals65').onclick=()=>totals65(x);
  function refreshCamp(){
   const top=window.scrollY;lodge();window.scrollTo(0,top)
  }
@@ -5159,13 +5284,13 @@ function storeFace(j){
  const both=s=>s+'<g transform="translate(128 0) scale(-1 1)">'+s+'</g>';
  return '<svg class="kitty" viewBox="0 0 128 128" stroke="#22193b" stroke-width="4" stroke-linejoin="round">'+both(['<circle cx="28" cy="36" r="19" fill="'+fur+'"/>','<path d="M20 57L24 14L52 39Z" fill="'+fur+'"/>','<path d="M27 48Q1 20 6 70L28 87Z" fill="'+cap+'"/>'][j])+'<ellipse cx="64" cy="72" rx="51" ry="42" fill="'+fur+'"/><path d="M21 52Q24 12 67 14Q108 15 108 53Q73 37 21 52" fill="'+cap+'"/><path d="M21 52Q57 41 112 52" stroke="'+light+'" stroke-width="7"/>'+both('<circle cx="43" cy="70" r="12" fill="'+(j===1?'#453e58':light)+'" stroke="none"/><g class="lid"><ellipse cx="43" cy="70" rx="6" ry="8" fill="#211c38" stroke="none"/><circle cx="41" cy="67" r="2" fill="white" stroke="none"/></g><rect x="5" y="56" width="17" height="33" rx="7" fill="'+cap+'"/>')+'<ellipse cx="64" cy="91" rx="21" ry="14" stroke="none" fill="'+light+'"/><path d="M57 84H71L64 90Z" fill="#20152e"/><path d="M54 94Q64 101 74 94" fill="none"/></svg>'
 }
-function sword(id){if(id>=47&&id<=52)return forgeArt(id);
+function sword(id){if(id>=74)return pathArt65(id);if(id>=47&&id<=52)return forgeArt(id);
  const n=[0,1,12,13,14,15,30,31,32].indexOf(id);if(n<0)return '';
  const [a,b]=[['#7dcfff','#354d97'],['#ffda33','#bf4313'],['#4effbc','#135e70'],['#ff4649','#620d30'],['#fc70ff','#1a0d3a'],['#ffce38','#100b20'],['#71faff','#084282'],['#ff6012','#34001c'],['#da77ff','#060019']][n];
  const blade=['M16 77V19L25 4L34 19V77Z','M11 74L8 24L25 3L42 24L39 74Z','M21 76Q-1 29 39 4Q21 42 34 76Z','M17 75L8 42L16 48L13 25L28 2L40 45L32 37L36 75Z','M17 76L4 32L17 43L25 2L33 43L46 32L33 76Z','M14 77L4 48L14 53L8 23L20 32L25 1L30 32L42 23L36 53L46 48L36 77Z','M20 77L9 42L17 46L25 3L33 46L41 42L30 77Z','M17 77L4 39L16 50L8 16L25 34L40 4L35 44L46 28L32 77Z','M14 77L2 37L15 52L6 8L20 32L25 1L30 32L44 8L35 52L48 37L36 77Z'][n];
  return '<svg class="sword slash'+slashes(id)+'" viewBox="0 0 50 112" stroke-linejoin="round" stroke="#160d2b" stroke-width="3" style="color:'+a+'"><path d="M21 76H29V109H21Z" fill="#a35b36"/><path d="'+blade+'" fill="'+b+'" stroke="'+a+'"/><path d="M24 73L21 45L26 22L29 56Z" fill="'+a+'" stroke="none"/><path d="M3 66L25 74L47 66L40 81L25 86L10 81Z" fill="'+a+'"/><path d="M25 68L33 78L25 87L17 78Z" fill="'+b+'"/><circle cx="25" cy="106" r="5" fill="'+a+'"/><path d="M25 45L29 53L25 60L21 53Z" fill="white" stroke="none"/>'+(id===32?'<g class="voidStars" fill="white" stroke="none"><path d="M5 22L7 30L13 32L7 34L5 43L3 34L-3 32L3 30ZM40 55L42 62L49 64L42 66L40 73L38 66L32 64L38 62Z"/></g>':'')+'</svg>'
 }
-function outfit(id){if(id>=53&&id<=57)return vestment(id);
+function outfit(id){if(id>=74)return pathArt65(id);if(id>=53&&id<=57)return vestment(id);
  const n=[4,5,16,17,18].indexOf(id);if(n<0)return '';
  const [cloth,edge,trim]=[['#ec102b','#900b18','#ffc400'],['#14965e','#00472c','#caf763'],['#23567a','#102036','#8df8fe'],['#874537','#351526','#d69249'],['#211831','#0f091b','#e1406a']][n];
  return '<svg class="cape" viewBox="0 0 120 68" stroke="#160e28" stroke-width="3" stroke-linejoin="round"><path d="M35 4L85 4L128 60Q62 71 -8 60Z" fill="'+cloth+'"/><path d="M39 11L21 60L39 54L50 39L61 63L80 47L95 59L79 10Z" fill="'+edge+'" stroke="none"/><path d="M-4 56Q60 69 124 56" fill="none" stroke="'+trim+'" stroke-width="5"/><path d="M34 9L60 16L86 9L80 44L60 53L40 44Z" fill="'+(n===0?trim:cloth)+'"/><path d="M32 15L60 27L88 15M32 41H88" stroke="'+(n===0?'#b56a00':trim)+'" fill="none" stroke-width="6"/><path d="M32 11L14 15L9 30L37 25L48 16L60 34L72 16L83 25L111 30L106 15L88 11Z" fill="'+trim+'"/><path d="M60 14L68 24L60 33L52 24Z" fill="'+edge+'"/>'+ (n===0?'<path class="shine" d="M24 4L26 17L40 19L26 21L24 34L21 21L9 19L21 17Z" stroke="none" fill="white"/>':'')+'</svg>'
@@ -5221,8 +5346,8 @@ function shop(initial='Sword'){
  save();draw()
  }
  if(x.owned.includes(i))return equip();if(gift(i))return prestigeRoom();
- openSheet('Gem shop',(['Avatar','Sword','Outfit','Frame','Nameplate','Charm'].includes(category)?fittingCard(x,i):'<div class="displayCase large">'+icon(i)+'</div>')+'<h2>'+label+'</h2>'+powerLabel(i)+'<p class="mint">+5% permanent hunt gems · No need to equip</p><p>'+price.toLocaleString('en-US')+' gems · '+x.wallet+' available</p><button class="main" id="buy" '+(x.wallet<price?'disabled':'')+'>'+(x.wallet<price?(price-x.wallet)+' more gems needed':'Buy')+'</button>');
- $('buy').onclick=()=>{if(x.wallet<price||x.owned.includes(i))return;x.wallet=coins(x.wallet-price);x.owned.push(i);closeSheet();save();draw()}
+ openSheet('Gem shop',(['Avatar','Sword','Outfit','Frame','Nameplate','Charm'].includes(category)?fittingCard(x,i):'<div class="displayCase large">'+icon(i)+'</div>')+'<h2>'+label+'</h2>'+powerLabel(i)+'<p class="mint">+5% permanent hunt gems'+(category==='Charm'?' · +5% boss gems':'')+' · No need to equip</p><p>'+price.toLocaleString('en-US')+' gems · '+x.wallet+' available</p><button class="main" id="buy" '+(x.wallet<price?'disabled':'')+'>'+(x.wallet<price?(price-x.wallet)+' more gems needed':'Buy')+'</button>');
+ $('buy').onclick=()=>{if(purchase65(x,i)){closeSheet();draw()}}
  })
  }draw()
 }
