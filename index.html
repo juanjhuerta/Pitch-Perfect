@@ -1348,7 +1348,6 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 .bossIntro29 h2{margin:0}
 .hollow29 .loot{display:none}
 #scorecard29 #listen{width:100%}
-.veil29{inset:0;z-index:0!important;background:radial-gradient(ellipse at 66% 52%,transparent 5%,#0f0326 83%);border-radius:inherit}
 .perfect29{color:#ffe994;left:6%;top:28%;font:clamp(14px,4.6cqw,21px) var(--round);text-shadow:0 2px 0 #471a42,0 0 5px #2e153f;animation:word29 .92s both}
 @keyframes word29{0%{opacity:0;transform:scale(.58)}21%{opacity:1;transform:scale(1.09) rotate(-4deg)}68%{opacity:1;transform:translateY(-5px)}100%{opacity:0;transform:translateY(-16px)}}
 #page .huntStage .traveler.echo29{filter:brightness(.25) drop-shadow(0 0 6px #b468ff);animation:ghost29 .8s both!important}
@@ -1679,20 +1678,21 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
  #page .compact40 .medal{width:24px;height:24px}
  #page .compact40 .traveler{width:47px;height:59px}
 }
-#page .huntStage:has(.black41){z-index:120;position:relative}
-.shade41{position:fixed;inset:0;z-index:110;pointer-events:none;background:#020005;animation:dim43 .37s .13s both}
+/* Undo the screen filter on foreground effects, including the lightning. */
+html.negative50,html.negative50 .noteSky,html.negative50 .huntStage > :is(.stageFX,.impact,.burst,.loot){
+ filter:invert(1)!important;transition:none!important
+}
+html.negative50 .huntStage > :is(.swipe,.contactV,.castV){filter:drop-shadow(0 0 5px currentColor) invert(1)!important}
 .huntStage .black41{inset:0;z-index:26;overflow:hidden}
-.huntStage .black41:before{content:"";position:absolute;inset:0;animation:dim43 .37s .13s both;background:radial-gradient(ellipse at 69% 52%,#f91b38,#380612 26%,#000 72%)}
 .huntStage .black41 svg{width:100%;height:100%;max-width:none}
-.bolt41{opacity:0;animation:cut41 .4s .13s both;filter:drop-shadow(0 0 3px #ff1434)}
+.bolt41{opacity:0;animation:bolt49 .5s linear .13s;filter:drop-shadow(0 0 3px #ff1434)}
 .word41{font:1000 italic 31px/1 var(--round);fill:#ff303b;stroke:#0b0010;stroke-width:7;paint-order:stroke;letter-spacing:-1px;filter:drop-shadow(3px 4px #ff123b);animation:cry41 .88s .14s both}
-@keyframes dim43{0%,100%{opacity:0}10%,36%{opacity:.8}}
-@keyframes cut41{0%,100%{opacity:0}10%,46%{opacity:1}}
+@keyframes bolt49{from,to{opacity:1}}
 @keyframes cry41{0%{transform:translateY(30px);opacity:0}19%,64%{opacity:1}25%,64%{transform:translateY(0)}100%{transform:translateY(-4px);opacity:0}}
-body #pop{top:39%;max-width:91vw;text-align:center}
-body:has(.black41) #pop{top:49%;animation-delay:.65s;animation-fill-mode:both}
-body dialog #pop{top:33%}
-body #pop.roast{top:25%;translate:0 -50%}
+body #pop{opacity:.85;top:35%;max-width:91vw;text-align:center}
+body:has(.black41) #pop{top:45%;animation-delay:.65s;animation-fill-mode:both}
+body dialog #pop{top:29%}
+body #pop.roast{top:21%;translate:0 -50%}
 #reward41{margin:auto;max-height:78dvh;width:min(91vw,370px);border:2px solid #ffdc88;text-align:center;color:#fdf6ff;padding:18px;border-radius:28px;background:radial-gradient(ellipse at 50% -10%,#713876,#241939 54%);box-shadow:0 0 42px #fc7dfe40}
 #reward41::backdrop{background:#08051caa}
 #reward41 section{border-radius:19px;background:#15102fa6;padding:10px;margin:6px 0}
@@ -3797,7 +3797,7 @@ function accelerate41(stage){
  const v=+stage.dataset.speed;
  if(reduce()||!(v>1)||!stage.getAnimations)return;
  requestAnimationFrame(()=>{if(stage.isConnected)for(const a of stage.getAnimations({subtree:true})){
- const time=a.effect?.getTiming();if(a.id!=="impact44"&&time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
+ const time=a.effect?.getTiming();if(a.id!=="impact44"&&a.animationName!=="bolt49"&&time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
  }})
 }
 function electric41(fx,t){
@@ -3824,6 +3824,25 @@ function electric41(fx,t){
  }
  fx.arc(t+.13,798,784,.48,.08);fx.arc(t+.145,1181,1175,.36,.028)
 }
+function negative50(layer){
+ const root=document.documentElement;
+ const bolt=layer.querySelector('.bolt41').getAnimations?.().find(a=>a.animationName==='bolt49');
+ const start=performance.now();
+ function onContact(){
+  if(!layer.isConnected||document.hidden||reduce()||modal.open)return;
+  const elapsed=bolt?.currentTime??performance.now()-start;
+  if(elapsed<130){requestAnimationFrame(onContact);return}
+  if(elapsed>=630)return;
+  root.classList.add('negative50');
+  function clear(){
+   root.classList.remove('negative50');
+   document.removeEventListener('visibilitychange',clear)
+  }
+  document.addEventListener('visibilitychange',clear,{once:true});
+  requestAnimationFrame(clear)
+ }
+ requestAnimationFrame(onContact)
+}
 function flash41(stage,mult){
  if(reduce())return;
  const id='arc41'+(++artSeq41);
@@ -3836,12 +3855,12 @@ function flash41(stage,mult){
   }
   return '<path d="'+path+'" stroke="#ff172d" stroke-width="9"/><path d="'+path+'" stroke="#06000c" stroke-width="5"/>'
  }).join('');
- const shade=document.createElement('div');shade.className='shade41';document.body.append(shade);setTimeout(()=>shade.remove(),500);
  const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" fill="none">'+rays+'</g><path id="'+id+'" d="M175 67Q258 8 379 48" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1090);
+ negative50(layer);
  if(reduce()||!stage.animate)return;
  const force=Math.max(11,Math.min(18,stage.clientWidth*.042)),side=Math.random()<.5?-1:1;
  const delay=132/(+stage.dataset.speed||1);
- // Sharp contact, recoil, then a smaller kick as the blackout clears.
+ // Sharp contact, recoil, then a smaller kick after the impact frame.
  const beats=[
   [0,0,0,0,1,0],[.055,-1,.48,-1.8,1.085,3.8],[.13,-.86,.36,-1.4,1.08,3],
   [.22,.91,-.53,1.5,1.064,.35],[.31,-.67,.28,-1.2,1.056,1.9],
@@ -4405,7 +4424,6 @@ function finisher(stage,mult,kill,weapon,activePet,won){
  if(activePet>=0)tweenActor(stage.querySelector('.buddy'),won?['none','translateY(-36%) rotate(-11deg)','translateY(-4%)','none']:['none','translateY(8%) rotate(12deg) scale(.95,.8)','none'],495,330);
  if(mult===2){
   tweenActor(stage.querySelector('.encounter'),['none','scale(1.045)','scale(1.045)','none'],406);
-  const veil=sceneFx(stage,'veil29','',480);veil.animate([{opacity:0},{opacity:.68,offset:.4},{opacity:0}],{duration:455})
  }
  if(won&&mult>1)flash41(stage,mult);
  if(kill&&weapon!=null&&masteryLevel(weapon)===5){
