@@ -1917,6 +1917,21 @@ svg.tierStar4>path:nth-child(2){animation:foil41 5s infinite alternate}
 #detail71 summary{cursor:pointer;padding:10px 0;color:#c9baff}
 #detail71 details p{font-size:14px;line-height:1.4}
 #forge71 header,#detail71 header{justify-content:flex-start}#forge71 header>div{flex:1;text-align:right}
+/* Prestige invitation */
+#rise73{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;margin:0 0 15px;min-height:82px;border-radius:21px;border:2px solid #ffdf83;text-align:left;color:#fff5c6;background:radial-gradient(ellipse at 5% 80%,#ba5739,transparent 46%),linear-gradient(120deg,#702e56,#542277 51%,#32163f);box-shadow:inset 0 2px #fff8b947,0 4px #7b4025,0 0 19px #ffad493f;text-shadow:0 2px 2px #300a37}
+#rise73 .rank73{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:repeating-conic-gradient(#ffd68254 0deg 12deg,transparent 12deg 24deg);box-shadow:0 0 16px #ffc84970}
+#rise73 .medal{width:52px;height:52px;margin:0;filter:drop-shadow(0 3px 2px #59204b)}
+#rise73 strong{display:block;font:clamp(16px,5vw,22px)/1.16 var(--round);color:#ffe793}
+#rise73 small{display:block;font:14px/1.25 var(--round);letter-spacing:0;color:#fff5ff;margin-top:4px}
+#rise73 b{margin-left:auto;border-radius:50%;background:linear-gradient(#fff2a5,#ffb537);box-shadow:0 3px #ad5916;color:#6c3015;font:bold 27px/28px sans-serif;text-align:center;width:29px;flex:none;text-shadow:none}
+#rise73:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 38%,#fff6cd55 49%,transparent 59%);transform:translateX(-110%)}
+#rise73:after{content:'✦';position:absolute;top:4px;left:8px;color:#fff9c8;text-shadow:0 0 8px gold;font-size:19px}
+.lodge .dest30 #prestige.ready small,.won73,.ascend .prize73{font:15px var(--round);color:#ffe180;text-shadow:0 0 9px #ff9b3475}
+.lodge .dest30 #prestige.ready{border-color:#ffdd78;box-shadow:inset 0 0 10px #ffcc5888,0 0 14px #ffa44470}
+@keyframes sweep73{0%,50%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}
+@keyframes lift73{to{transform:translateY(-3px) rotate(4deg)}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) #rise73:before{animation:sweep73 4.5s infinite}body:not(.still) #rise73 .medal{animation:lift73 1.65s ease-in-out infinite alternate}}
+@media(max-width:360px){#rise73{padding:10px 8px;gap:8px}#rise73 .rank73,#rise73 .medal{width:44px;height:44px}#rise73 small{font-size:13px}}
 </style>
 <main><header><h1><span>♫</span>Pitch <em>Perfect</em></h1><small id="tag">Ear training</small><button id="gear" aria-label="Settings"><svg width="23" height="23" viewBox="0 0 24 24" stroke="#c4baff" stroke-width="2" stroke-linecap="round" fill="#10111b"><path d="M3 7H21M3 17H21"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
 <p id="alert" role="alert"></p><nav id="dock" aria-label="Main navigation"><button>Games</button><button>Daily</button><button>Stats</button><button>Learn</button><button>Save</button><button>Home</button></nav><div id="page"></div>
@@ -4201,9 +4216,22 @@ function borderArt(i){if(i>=74)return pathArt65(i);if(i>=58&&i<=61)return crest(
  return '<svg viewBox="0 0 100 100" class="borderArt" style="color:'+col+'" aria-hidden="true"><path d="'+shape+'" stroke="#160c27" stroke-width="10" fill="none"/><path d="'+shape+'" stroke="currentColor" stroke-width="6" fill="none"/><path d="'+shape+'" stroke="#fff8bf" stroke-width="1.4" fill="none"/>'+(j>=4?'<path d="M5 50L0 13L19 33L10 29L17 57ZM95 50L100 13L81 33L90 29L83 57ZM36 8L32 0L44 5L50 0L56 5L68 0L64 8L50 14Z" stroke="#251438" fill="currentColor"/>':'')+'<path d="M50 81L59 91L50 99L41 91Z" fill="currentColor" stroke="#fff3ac"/></svg>'
 }
 function journey(x){return pathGrid65(x)}
+function reward73(level){
+ const next=level<=1?1:Math.ceil(level/5)*5;
+ if(next>100)return 'Prestige '+level+' · New star rank';
+ const major=milestones.indexOf(next);
+ const name=major<0?path65.find(a=>a[0]===next)[2]:['First Light · +1 life','Storm Chaser set','Crimson Ronin set','Seraph of Sound set','Void Sovereign · ∞ lives'][major];
+ return next===level?'Unlock '+name:name+' at Prestige '+next
+}
+function ready73(x){return bossWins41(x)>=bossGoal41(x)}
+function banner73(x){
+ if(!ready73(x))return '';
+ const lv=x.prestige+1;
+ return '<button type="button" id="rise73"><span class="rank73" aria-hidden="true">'+medal(lv)+'</span><span><strong>Prestige '+lv+' ready!</strong><small>'+reward73(lv)+'</small></span><b aria-hidden="true">›</b></button>'
+}
 function prestigeRoom(){
  const x=hunter(),v=x.prestige,need=bossGoal41(x),wins=bossWins41(x),ready=wins>=need;
- openSheet('Hunter prestige','<section class="ascend center">'+medal(v)+'<h2>Prestige '+v+'</h2><p>'+wins+' / '+need+' bosses · Resets each prestige</p><p>3 wins per level, 5 from Prestige 50. Extra wins don’t carry over.</p>'+bar(wins,need)+'<p class="resetText">Prestiging resets your gem balance to zero.</p><button class="main" id="rise" '+(ready?'':'disabled')+'>'+(ready?'Prestige to '+(v+1)+' →':need-wins+' more boss wins')+'</button>'+(v>=100?'<label class="line flex">Infinite lives<input id="infinite" type="checkbox" class="toggle" '+(endless(x)?'checked':'')+' aria-describedby="rankInfo55"></label><p class="sub" id="rankInfo55">With infinite lives on, hunts don’t count toward personal bests. Your saved records stay intact.</p>':'')+'</section>'+journey(x)+'<button id="relicLink">View reward wardrobe</button><button class="ghost" id="dismissRank">Back to camp</button>');
+ openSheet('Hunter prestige','<section class="ascend center">'+medal(ready?v+1:v)+'<h2>'+(ready?'Prestige '+(v+1)+' ready!':'Prestige '+v)+'</h2>'+(ready?'<p class="prize73">'+reward73(v+1)+'</p>':'')+'<p>'+wins+' / '+need+' bosses · Resets each prestige</p><p>3 wins per level, 5 from Prestige 50. Extra wins don’t carry over.</p>'+bar(wins,need)+'<p class="resetText">Prestiging resets your gem balance to zero.</p><button class="main" id="rise" '+(ready?'':'disabled')+'>'+(ready?'Prestige to '+(v+1)+' →':need-wins+' more boss wins')+'</button>'+(v>=100?'<label class="line flex">Infinite lives<input id="infinite" type="checkbox" class="toggle" '+(endless(x)?'checked':'')+' aria-describedby="rankInfo55"></label><p class="sub" id="rankInfo55">With infinite lives on, hunts don’t count toward personal bests. Your saved records stay intact.</p>':'')+'</section>'+journey(x)+'<button id="relicLink">View reward wardrobe</button><button class="ghost" id="dismissRank">Back to camp</button>');
  if($('infinite'))$('infinite').onchange=()=>{x.infinite=$('infinite').checked;save();lodge()};
  modal.querySelectorAll('[data-reward65]').forEach(b=>b.onclick=()=>{
  const id=+b.dataset.reward65,t=milestones.indexOf(gift(id));
@@ -5393,7 +5421,7 @@ function campMarkup(x){
  return '<div class="lodge"><section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+'<small>HUNTER CAMP</small>'+badgeName()+'<p>'+crystal+' '+x.wallet+' gems · '+x.kills+' slain</p><div class="bubble36"><button id="campFit">'+campArt('closet')+'Closet</button><button id="changeScene36" aria-label="Change player card scene"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="9" r="2" fill="#ffe276"/><path d="M3 18L9 12L12 15L17 9L22 18Z" fill="#b9fff0"/></svg>Scenes</button></div></section>'+
  '<button type="button" id="totals65" class="loadStats"><span>♥ '+(endless(x)?'∞':stock(x))+(stock(x)===1?' life':' lives')+'</span><span>⚔ '+bladePower(x)+(bladePower(x)===1?' auto-slash':' auto-slashes')+'</span><span id="scorePreview"></span><small>Stats ›</small></button>'+
  '<div class="launch30"><button class="main" id="begin">Start hunt →<small id="run30"></small></button></div>'+
- '<div class="dest30"><button id="nestLink">'+vista32('nest')+'Hatchery<small>'+(book68(x).eggs?book68(x).eggs+' free':'50 gems')+'</small></button><button id="tavern">'+vista32('inn')+'Tavern<small>Test your luck</small></button><button id="prestige" class="'+(ready?'ready':'')+'">'+vista32('royal')+medal(x.prestige)+'Prestige<small>'+(ready?'Claim level '+(x.prestige+1):bossWins41(x)+'/'+bossGoal41(x)+' bosses')+'</small></button></div>'+
+ banner73(x)+'<div class="dest30"><button id="nestLink">'+vista32('nest')+'Hatchery<small>'+(book68(x).eggs?book68(x).eggs+' free':'50 gems')+'</small></button><button id="tavern">'+vista32('inn')+'Tavern<small>Test your luck</small></button><button id="prestige" class="'+(ready?'ready':'')+'">'+vista32('royal')+medal(x.prestige)+'Prestige<small>'+(ready?'Claim level '+(x.prestige+1):bossWins41(x)+'/'+bossGoal41(x)+' bosses')+'</small></button></div>'+
  '<button id="store">'+vista32('shop')+'<span>Shop<small>Collection · +'+collection64(x).total+'% gems</small></span>›</button>'+
  '<div id="extra30"></div><div class="links30"><button id="petList">Pet bestiary · '+x.pets.length+'/'+petBook.length+'</button><button id="seeRelics">Prestige rewards</button></div><button id="trainer" class="ghost">♫ Practice weak notes</button>'
 }
@@ -5401,7 +5429,7 @@ function campMarkup(x){
 function lodge(){
  const x=hunter();
  renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map · '+buff41(x).rare+'% Legendary · Bonuses</summary><p>'+(endless(x)?'Infinite lives are on. Turn them off in Prestige to set personal bests.':'A miss costs one life. All lives refill each hunt. Only defeated monsters count toward your best.')+' Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+trailInfo41(x)+'</details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
- campLinks();$('totals65').onclick=()=>totals65(x);
+ campLinks();if($('rise73'))$('rise73').onclick=prestigeRoom;$('totals65').onclick=()=>totals65(x);
  function refreshCamp(){
   const top=window.scrollY;lodge();window.scrollTo(0,top)
  }
@@ -5596,7 +5624,8 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
  function petFeedback(){petMove(stage,manual?talent:'attack')}
  const runLabel=(night?'Nightmare · ':sudden?'Sudden Death · ':'')+hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key);
  function finish(){
-  renderLearn('<section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+badgeName()+'<small>'+(!ranked?'UNRANKED':score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+(ranked?' · Best '+huntBest(mode,l,key,sudden,night):' · Infinite lives')+'</p></section><p class="center">'+runLabel+'</p><button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
+  renderLearn('<section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+badgeName()+'<small>'+(!ranked?'UNRANKED':score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+(ranked?' · Best '+huntBest(mode,l,key,sudden,night):' · Infinite lives')+'</p></section><p class="center">'+runLabel+'</p>'+banner73(x)+'<button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
+  if($('rise73'))$('rise73').onclick=()=>{lodge();prestigeRoom()};
   if(sudden){$('retry').classList.add('danger66');$('retry').textContent='Retry Sudden Death'}
   $('retry').onclick=()=>huntRun(mode,key,l,sudden,night);$('leave').onclick=()=>menu(0);$('toCamp').onclick=lodge;if(miss)$('redemption').onclick=()=>training(miss)
  }
@@ -5646,13 +5675,18 @@ function huntRun(mode,key,l,sudden=false,night=false){if(night&&(sudden||hunter(
  }
  function loot(mult=1,fromPet=false){
  bonusText=routeWin(x,zone,shadow,weapon,fromPet);
- let prize=payout(mult);
+ const wasReady=ready73(x);let prize=payout(mult);
  score++;x.kills++;(boss?x.royals:x.seen)[code][1]++;if(boss){x.roundWins=Math.min(bossGoal41(x),bossWins41(x)+1);x.bosses++}
  // All kills, including automatic sword and pet attacks, pass through here.
  if(ranked){
   const records=night?book68(x).best:sudden?(x.sudden66??={}):mode?x.best:(db.records??={});
   const id=night||sudden||mode?rk:'hunt-'+l+'-'+key;
   records[id]=Math.max(records[id]||0,score)
+ }
+ if(!wasReady&&ready73(x)){
+   const tag=page.querySelector('#prev + small');
+   if(tag){tag.classList.add('won73');tag.textContent='★ Prestige '+(x.prestige+1)+' ready!'}
+   bonusText='<span class="won73">★ Prestige '+(x.prestige+1)+' ready in camp!</span>'+(bonusText?' '+bonusText:'')
  }
  bonusText=[bonusText,drops68(code,boss,shiny,night,sudden,score,clean68,key,mode,(sale,delta)=>{
   prize=coins(prize+sale);
