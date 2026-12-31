@@ -1702,9 +1702,9 @@ html.negative50 .huntStage > :is(.swipe,.contactV,.castV){filter:drop-shadow(0 0
 }
 html.negative50 .black41.contact52 .bolt41{opacity:1}
 html.negative50 .huntStage:has(.contact52){filter:none!important}
-.word41{font:1000 italic 31px/1 var(--round);fill:#ff303b;stroke:#0b0010;stroke-width:7;paint-order:stroke;letter-spacing:-1px;filter:drop-shadow(3px 4px #ff123b);animation:cry41 .88s .14s both}
+.word41{font:1000 italic 31px/1 var(--round);fill:#ff303b;stroke:#0b0010;stroke-width:7;paint-order:stroke;letter-spacing:-1px;filter:drop-shadow(3px 4px #ff123b);animation:cry41 1.2s cubic-bezier(.37,0,.63,1) .12s both}
 
-@keyframes cry41{0%{transform:translateY(30px);opacity:0}19%,64%{opacity:1}25%,64%{transform:translateY(0)}100%{transform:translateY(-4px);opacity:0}}
+@keyframes cry41{0%{opacity:0;transform:translateY(0)}20%,45%{opacity:1;transform:translateY(0)}100%{transform:translateY(-1px);opacity:0}}
 html.negative50 #pop{filter:invert(1)}
 #reward41{margin:auto;max-height:78dvh;width:min(91vw,370px);border:2px solid #ffdc88;text-align:center;color:#fdf6ff;padding:18px;border-radius:28px;background:radial-gradient(ellipse at 50% -10%,#713876,#241939 54%);box-shadow:0 0 42px #fc7dfe40}
 #reward41::backdrop{background:#08051caa}
@@ -3536,7 +3536,7 @@ function huntSound(ctx,out,preview=true){
 
 function strike(stage,ok,score,best,crit=false){
  const count=$('gemCount'),peak=$('gemBest');
- const award=()=>{count.textContent=score;peak.textContent=best;count.parentElement.classList.add('banked')};
+ const award=()=>{count.textContent=score;if(peak)peak.textContent=best;count.parentElement.classList.add('banked')};
  if(!ok){counterAttack(stage);return}
  if(reduce()){stage.classList.add('quietWin');award();return}
  const angle=(random(2)?1:-1)*(12+random(32)),flip=random(2)?1:-1;
@@ -3827,7 +3827,7 @@ function accelerate41(stage){
  const v=+stage.dataset.speed;
  if(reduce()||!(v>1)||!stage.getAnimations)return;
  requestAnimationFrame(()=>{if(stage.isConnected)for(const a of stage.getAnimations({subtree:true})){
- const time=a.effect?.getTiming();if(a.id!=="impact44"&&time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
+ const time=a.effect?.getTiming();if(a.id!=="impact44"&&a.animationName!=="cry41"&&time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
  }})
 }
 function electric41(fx,t){
@@ -3922,7 +3922,7 @@ function flash41(stage,mult){
   }
   return '<path d="'+path+'" stroke="#ff172d" stroke-width="9"/><path d="'+path+'" stroke="#06000c" stroke-width="5"/>'
  }).join('');
- const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" transform="translate(272 112)" fill="none"><g stroke-linejoin="bevel">'+rays+'</g>'+ink52()+'</g>'+focus54()+'<path id="'+id+'" d="M175 67Q258 8 379 48" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1090);
+ const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" transform="translate(272 112)" fill="none"><g stroke-linejoin="bevel">'+rays+'</g>'+ink52()+'</g>'+focus54()+'<path id="'+id+'" d="M175 67Q258 8 379 48" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1550);
  negative50(layer,193/(+stage.dataset.speed||1));
  const strength=shake54();if(!strength||!stage.animate)return;
  const force=Math.max(11,Math.min(18,stage.clientWidth*.042)),side=Math.random()<.5?-1:1;
@@ -3975,7 +3975,7 @@ function journey(x){
 }
 function prestigeRoom(){
  const x=hunter(),v=x.prestige,need=bossGoal41(x),wins=bossWins41(x),ready=wins>=need;
- openSheet('Hunter prestige','<section class="ascend center">'+medal(v)+'<h2>Prestige '+v+'</h2><p>'+wins+' / '+need+' bosses · Resets each prestige</p><p>3 wins per level, 5 from Prestige 50. Extra wins don’t carry over.</p>'+bar(wins,need)+'<p class="resetText">Prestiging resets your gem balance to zero.</p><button class="main" id="rise" '+(ready?'':'disabled')+'>'+(ready?'Prestige to '+(v+1)+' →':need-wins+' more boss wins')+'</button>'+(v>=100?'<label class="line flex">Infinite lives<input id="infinite" type="checkbox" class="toggle" '+(endless(x)?'checked':'')+'></label>':'')+'</section>'+journey(x)+'<button id="relicLink">View reward wardrobe</button><button class="ghost" id="dismissRank">Back to camp</button>');
+ openSheet('Hunter prestige','<section class="ascend center">'+medal(v)+'<h2>Prestige '+v+'</h2><p>'+wins+' / '+need+' bosses · Resets each prestige</p><p>3 wins per level, 5 from Prestige 50. Extra wins don’t carry over.</p>'+bar(wins,need)+'<p class="resetText">Prestiging resets your gem balance to zero.</p><button class="main" id="rise" '+(ready?'':'disabled')+'>'+(ready?'Prestige to '+(v+1)+' →':need-wins+' more boss wins')+'</button>'+(v>=100?'<label class="line flex">Infinite lives<input id="infinite" type="checkbox" class="toggle" '+(endless(x)?'checked':'')+' aria-describedby="rankInfo55"></label><p class="sub" id="rankInfo55">With infinite lives on, hunts don’t count toward personal bests. Your saved records stay intact.</p>':'')+'</section>'+journey(x)+'<button id="relicLink">View reward wardrobe</button><button class="ghost" id="dismissRank">Back to camp</button>');
  if($('infinite'))$('infinite').onchange=()=>{x.infinite=$('infinite').checked;save();lodge()};
  modal.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{closeSheet();const t=+b.dataset.tier;if(!t)shopFrame();else wardrobe(lodge,t)});
  $('relicLink').onclick=()=>{closeSheet();wardrobe()};$('dismissRank').onclick=closeSheet;
@@ -4954,9 +4954,10 @@ function setupState36(){
 }
 function huntSummary36(){
  const {mode:m,level,keys}=setupState36(),l=level??db.level,k=keys[m],best=huntBest(m,l,k);
- $('scorePreview').textContent='Best · '+best;
+ const unranked=endless(hunter());
+ $('scorePreview').textContent=unranked?'Unranked':'Best · '+best;
  $('run30').textContent=hunts[m]+' · '+levels[l]+' · '+huntPoolName(m,k);
- if(modal.open&&$('best36'))$('best36').textContent='Personal best · '+best+' slain'
+ if(modal.open&&$('best36'))$('best36').textContent=unranked?'∞ Infinite lives · Unranked. You still earn gems, but this hunt won’t count toward your personal best.':'Personal best · '+best+' slain'
 }
 function setup36(){
  const v=campaign(),prefs=setupState36();
@@ -4965,7 +4966,7 @@ function setup36(){
  mode.value=prefs.mode;difficulty.selectedIndex=prefs.level??db.level;
  function change(){
   const m=prefs.mode=+mode.value;
-  $('rule').textContent=['Name each note. A miss costs one life.','Identify the distance between two notes.','Recognize chord quality by ear.','Identify a rhythm over four beats.','Enter the whole phrase, starting with the first note.','Switch skills every encounter. The selected scale applies to pitch and melody.'][m];
+  $('rule').textContent=[endless(hunter())?'Name each note. You have unlimited tries.':'Name each note. A miss costs one life.','Identify the distance between two notes.','Recognize chord quality by ear.','Identify a rhythm over four beats.','Enter the whole phrase, starting with the first note.','Switch skills every encounter. The selected scale applies to pitch and melody.'][m];
   $('huntKey').hidden=m===3;
   $('huntKey').innerHTML=m===3?'':chooseKey([0,1,2,0,4,4][m]);
   const k=$('keyChoice');
@@ -4994,7 +4995,7 @@ function campMarkup(x){
 
 function lodge(){
  const x=hunter();
- renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map · '+buff41(x).rare+'% Legendary · Bonuses</summary><p>A miss costs one life. All lives refill each hunt. Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest. Only defeated monsters count toward your best.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+trailInfo41(x)+'</details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
+ renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map · '+buff41(x).rare+'% Legendary · Bonuses</summary><p>'+(endless(x)?'Infinite lives are on. Turn them off in Prestige to set personal bests.':'A miss costs one life. All lives refill each hunt. Only defeated monsters count toward your best.')+' Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+trailInfo41(x)+'</details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
  campLinks();
  function refreshCamp(){
   const top=window.scrollY;lodge();window.scrollTo(0,top)
@@ -5168,7 +5169,7 @@ function huntRun(mode,key,l){
  const v=campaign(x),weapon=gearId(x,'Sword'),startZone=v.land,corrupt=v.dark;
  let bonusText='',shiny=false,shadow=false;
  let stage,score=0,earned=0,code=-1,rank,boss,hp,zone,miss=null,streak=0;
- const runPet=x.pet,runMax=stock(x),bonus=buff41(x),cool=n=>Math.max(1,Math.round(n*(1-bonus.cool/100))),pace=n=>n/bonus.speed;
+ const runPet=x.pet,runMax=stock(x),ranked=Number.isFinite(runMax),bonus=buff41(x),cool=n=>Math.max(1,Math.round(n*(1-bonus.cool/100))),pace=n=>n/bonus.speed;
  let stun=bonus.stun;
  const damage=()=>boss?1+bonus.damage:1;
  const payout=m=>loot41(drops[rank]+(boss?5:0),bonus,boss,shiny,runPet===10,runPet<0?0:evolution(v.bond[runPet]),m);
@@ -5187,7 +5188,7 @@ function huntRun(mode,key,l){
  function petFeedback(){petMove(stage,manual?talent:'attack')}
  const runLabel=hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key);
  function finish(){
-  renderLearn('<section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+badgeName()+'<small>'+(score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+' · Best '+huntBest(mode,l,key)+'</p></section><p class="center">'+runLabel+'</p><button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
+  renderLearn('<section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+badgeName()+'<small>'+(!ranked?'UNRANKED':score>before?'NEW RECORD':'HUNT COMPLETE')+'</small><h2>'+score+' slain</h2><p>'+crystal+' +'+earned+(ranked?' · Best '+huntBest(mode,l,key):' · Infinite lives')+'</p></section><p class="center">'+runLabel+'</p><button class="main" id="retry">Hunt again</button>'+(miss?'<button class="unit" id="redemption">Practice '+names[miss[0]]+' vs '+names[miss[1]]+' →</button>':'')+'<button class="unit" id="toCamp">Hunter Camp</button><button id="leave" class="ghost">All games</button>');
   $('retry').onclick=()=>huntRun(mode,key,l);$('leave').onclick=()=>menu(0);$('toCamp').onclick=lodge;if(miss)$('redemption').onclick=()=>training(miss)
  }
  function encounter(oldStage){
@@ -5197,7 +5198,7 @@ function huntRun(mode,key,l){
   const alts=boss?v.royal:v.shiny;if(shiny&&!alts.includes(code))alts.push(code);
   if(!boss)x.recent=[code,...x.recent.filter(n=>n!==code)].slice(0,30);save();
   if(!oldStage){
-   renderLearn(lessonBar(hunts[mode]+' Hunt')+'<div class="huntHud"><span class="bank">'+crystal+'<strong id="gemCount">0</strong></span><span id="kills">0 slain</span><span id="hpLeft"></span><span id="edge"></span><span>Best <strong id="gemBest">'+before+'</strong></span></div><section class="ask center huntStage '+equipClass()+'">'+huntPanel(code,score)+'</section><div class="flex zoneRow"><strong id="locationName"></strong><span id="hearts"></span></div><div id="questionBox">'+(ally?'<button id="talent" class="'+(manual?'activeSkill':'')+'"></button><div id="petClue" aria-live="polite"></div>':'')+'<p id="challengeText"></p><button class="main" id="listen">▷ Play sound</button><div id="lineUp"></div><div id="pickNotes"></div></div><div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
+   renderLearn(lessonBar(hunts[mode]+' Hunt')+'<div class="huntHud"><span class="bank">'+crystal+'<strong id="gemCount">0</strong></span><span id="kills">0 slain</span><span id="hpLeft"></span><span id="edge"></span><span>'+(ranked?'Best <strong id="gemBest">'+before+'</strong>':'Unranked')+'</span></div><section class="ask center huntStage '+equipClass()+'">'+huntPanel(code,score)+'</section><div class="flex zoneRow"><strong id="locationName"></strong><span id="hearts"></span></div><div id="questionBox">'+(ally?'<button id="talent" class="'+(manual?'activeSkill':'')+'"></button><div id="petClue" aria-live="polite"></div>':'')+'<p id="challengeText"></p><button class="main" id="listen">▷ Play sound</button><div id="lineUp"></div><div id="pickNotes"></div></div><div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
    stage=page.querySelector('.huntStage');stage.dataset.runPet=runPet;stage.dataset.speed=bonus.speed;stage.dataset.dmg=1+bonus.damage;
    stage.insertAdjacentHTML('beforeend','<button id="emote" aria-label="Emote">☺</button>');
    $('emote').onclick=()=>emote(x.wear.find(i=>goods[i][0]==='Emote')??-1);
@@ -5230,8 +5231,12 @@ function huntRun(mode,key,l){
  bonusText=routeWin(x,zone,shadow,weapon,fromPet);
  const prize=payout(mult);
  score++;earned=coins(earned+prize);x.wallet=coins(x.wallet+prize);x.kills++;(boss?x.royals:x.seen)[code][1]++;if(boss){x.roundWins=Math.min(bossGoal41(x),bossWins41(x)+1);x.bosses++}
- if(mode)x.best[rk]=Math.max(x.best[rk]||0,score);
- else{db.records??={};const keyName='hunt-'+l+'-'+key;db.records[keyName]=Math.max(db.records[keyName]||0,score)}
+ // All kills, including automatic sword and pet attacks, pass through here.
+ if(ranked){
+  const records=mode?x.best:(db.records??={});
+  const id=mode?rk:'hunt-'+l+'-'+key;
+  records[id]=Math.max(records[id]||0,score)
+ }
  $('kills').textContent=score+' slain';return prize
  }
  function freeHit(){
@@ -5356,8 +5361,8 @@ function huntRun(mode,key,l){
    else if(extra)petFeedback();
    petStatus();hud();
    if(slain&&talent==='gold')petMove(stage,'gold');
-   if(mode)x.best[rk]=Math.max(x.best[rk]||0,score);
-   record('hunt-'+l+'-'+(mode?0:key),score,+ok,1,note,mode!==0);
+   // Accuracy is tracked independently of ranked scores.
+   record('hunt-'+l+'-'+(mode?0:key),score,+ok,1,note,true);
    const newly=honors.filter((row,j)=>!previous[j]&&row[2](x)).map(a=>a[0]);
    const best=huntBest(mode,l,key);
    $('questionBox').hidden=true;$('listen').hidden=true;
