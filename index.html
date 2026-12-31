@@ -31,14 +31,17 @@ nav button{min-width:0;font-size:clamp(12px,3.5vw,14px);padding:8px 0}
 #importFile{background:#253e3b;color:var(--mint)}
 .restoreNow{background:var(--mint);color:#132921}
 #saveNote:not(:empty){padding:12px;border-radius:12px;background:#2b2944;color:#f0eaff}
-#pop{pointer-events:none;z-index:9999;position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;display:flex;align-items:center;gap:9px;padding:7px 15px 7px 9px;border:1px solid currentColor;border-radius:19px;box-shadow:0 5px 20px #09081266;font-weight:750;font-size:15px;transition:opacity .3s}
-#pop img{width:43px}#pop.cheer{color:#afffe2;background:#123c35;animation:win .48s ease-out}#pop.roast{color:#ffbac7;background:#461c2d;animation:miss .38s ease-in-out}
+/* Keep the anchor independent of the animated bubble and the battle camera. */
+#pop{pointer-events:none;z-index:9999;position:fixed;left:0;right:0;top:17vh;top:max(17dvh,calc(env(safe-area-inset-top,0px) + 44px));height:0;display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .3s;text-align:center}
+#pop .bubble53{display:flex;align-items:center;gap:9px;padding:7px 15px 7px 9px;border:1px solid currentColor;border-radius:24px;box-shadow:0 5px 20px #09081266;max-width:91vw}
+#pop img{width:43px;height:43px;flex:none}
+#pop.cheer .bubble53{color:#afffe2;background:#123c35;animation:cheer53 .32s ease-out}
+#pop.roast .bubble53{color:#ffbac7;background:#461c2d;animation:roast53 .32s ease-out}
 #pop.dissolve{opacity:0}
-
 #response:has(.mistake){background:#3b202d}#response:has(.success){background:#143933}
-@keyframes win{0%{transform:translate(-50%,-100%) scale(.78)}65%{transform:translate(-50%,5%) scale(1.04)}}
-@keyframes miss{0%,100%{transform:translateX(-50%)}20%,60%{transform:translateX(calc(-50% - 7px))}40%,80%{transform:translateX(calc(-50% + 7px))}}
-@media(prefers-reduced-motion:reduce){#pop{animation:none!important;transition:none!important}}
+@keyframes cheer53{0%{transform:scale(.86)}65%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes roast53{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){#pop,#pop .bubble53{animation:none!important;transition:none!important}}
 :root{--dock:calc(80px + env(safe-area-inset-bottom));--lime:#98f8d4}
 main:has(nav:not([hidden])){padding-bottom:calc(var(--dock) + 14px)}
 nav{z-index:12;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,540px);margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:#1b1d32;border:1px solid #393956;box-shadow:0 -5px 22px #06061855}
@@ -1691,16 +1694,7 @@ html.negative50 .huntStage:has(.contact52){filter:none!important}
 .word41{font:1000 italic 31px/1 var(--round);fill:#ff303b;stroke:#0b0010;stroke-width:7;paint-order:stroke;letter-spacing:-1px;filter:drop-shadow(3px 4px #ff123b);animation:cry41 .88s .14s both}
 
 @keyframes cry41{0%{transform:translateY(30px);opacity:0}19%,64%{opacity:1}25%,64%{transform:translateY(0)}100%{transform:translateY(-4px);opacity:0}}
-body #pop,body dialog #pop{
- position:fixed;top:max(17%,calc(env(safe-area-inset-top,0px) + 44px));left:50%;
- transform:translate(-50%,-50%);opacity:.85;max-width:91vw;text-align:center
-}
-body #pop.cheer{animation:cheer51 .32s ease-out}
-body #pop.roast{animation:roast51 .32s ease-out}
-body #pop.dissolve{opacity:0}
 html.negative50 #pop{filter:invert(1)}
-@keyframes cheer51{0%{transform:translate(-50%,-50%) scale(.86)}65%{transform:translate(-50%,-50%) scale(1.04)}}
-@keyframes roast51{20%,60%{transform:translate(calc(-50% - 5px),-50%)}40%,80%{transform:translate(calc(-50% + 5px),-50%)}}
 #reward41{margin:auto;max-height:78dvh;width:min(91vw,370px);border:2px solid #ffdc88;text-align:center;color:#fdf6ff;padding:18px;border-radius:28px;background:radial-gradient(ellipse at 50% -10%,#713876,#241939 54%);box-shadow:0 0 42px #fc7dfe40}
 #reward41::backdrop{background:#08051caa}
 #reward41 section{border-radius:19px;background:#15102fa6;padding:10px;margin:6px 0}
@@ -2513,7 +2507,7 @@ function reaction(ok){
  const message=db.banter===false?(ok?'Nice work!':'Not quite.'):choices[random(choices.length)];
  previousLine=message;clearTimeout(toastTimer);$('pop')?.remove();
  const el=document.createElement('div');el.id='pop';el.className=ok?'cheer':'roast';el.setAttribute('role','status');
- el.innerHTML=cat+'<span>'+message+'</span>';
+ el.innerHTML='<div class="bubble53">'+cat+'<span>'+message+'</span></div>';
  (modal.open?modal:document.body).append(el);
  toastTimer=setTimeout(()=>{el.classList.add('dissolve');setTimeout(()=>el.remove(),320)},2450);
 }
