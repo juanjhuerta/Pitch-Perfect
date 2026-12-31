@@ -34,7 +34,7 @@ nav button{min-width:0;font-size:clamp(12px,3.5vw,14px);padding:8px 0}
 #pop{pointer-events:none;z-index:9999;position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;display:flex;align-items:center;gap:9px;padding:7px 15px 7px 9px;border:1px solid currentColor;border-radius:19px;box-shadow:0 5px 20px #09081266;font-weight:750;font-size:15px;transition:opacity .3s}
 #pop img{width:43px}#pop.cheer{color:#afffe2;background:#123c35;animation:win .48s ease-out}#pop.roast{color:#ffbac7;background:#461c2d;animation:miss .38s ease-in-out}
 #pop.dissolve{opacity:0}
-dialog #pop{position:absolute;top:8px;max-width:94%;animation:win .22s ease-out}
+
 #response:has(.mistake){background:#3b202d}#response:has(.success){background:#143933}
 @keyframes win{0%{transform:translate(-50%,-100%) scale(.78)}65%{transform:translate(-50%,5%) scale(1.04)}}
 @keyframes miss{0%,100%{transform:translateX(-50%)}20%,60%{transform:translateX(calc(-50% - 7px))}40%,80%{transform:translateX(calc(-50% + 7px))}}
@@ -1685,14 +1685,22 @@ html.negative50,html.negative50 .noteSky,html.negative50 .huntStage > :is(.stage
 html.negative50 .huntStage > :is(.swipe,.contactV,.castV){filter:drop-shadow(0 0 5px currentColor) invert(1)!important}
 .huntStage .black41{inset:0;z-index:26;overflow:hidden}
 .huntStage .black41 svg{width:100%;height:100%;max-width:none}
-.bolt41{opacity:0;animation:bolt49 .5s linear .13s;filter:drop-shadow(0 0 3px #ff1434)}
+.bolt41{opacity:0}
+html.negative50 .black41.contact52 .bolt41{opacity:1}
+html.negative50 .huntStage:has(.contact52){filter:none!important}
 .word41{font:1000 italic 31px/1 var(--round);fill:#ff303b;stroke:#0b0010;stroke-width:7;paint-order:stroke;letter-spacing:-1px;filter:drop-shadow(3px 4px #ff123b);animation:cry41 .88s .14s both}
-@keyframes bolt49{from,to{opacity:1}}
+
 @keyframes cry41{0%{transform:translateY(30px);opacity:0}19%,64%{opacity:1}25%,64%{transform:translateY(0)}100%{transform:translateY(-4px);opacity:0}}
-body #pop{opacity:.85;top:35%;max-width:91vw;text-align:center}
-body:has(.black41) #pop{top:45%;animation-delay:.65s;animation-fill-mode:both}
-body dialog #pop{top:29%}
-body #pop.roast{top:21%;translate:0 -50%}
+body #pop,body dialog #pop{
+ position:fixed;top:max(17%,calc(env(safe-area-inset-top,0px) + 44px));left:50%;
+ transform:translate(-50%,-50%);opacity:.85;max-width:91vw;text-align:center
+}
+body #pop.cheer{animation:cheer51 .32s ease-out}
+body #pop.roast{animation:roast51 .32s ease-out}
+body #pop.dissolve{opacity:0}
+html.negative50 #pop{filter:invert(1)}
+@keyframes cheer51{0%{transform:translate(-50%,-50%) scale(.86)}65%{transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes roast51{20%,60%{transform:translate(calc(-50% - 5px),-50%)}40%,80%{transform:translate(calc(-50% + 5px),-50%)}}
 #reward41{margin:auto;max-height:78dvh;width:min(91vw,370px);border:2px solid #ffdc88;text-align:center;color:#fdf6ff;padding:18px;border-radius:28px;background:radial-gradient(ellipse at 50% -10%,#713876,#241939 54%);box-shadow:0 0 42px #fc7dfe40}
 #reward41::backdrop{background:#08051caa}
 #reward41 section{border-radius:19px;background:#15102fa6;padding:10px;margin:6px 0}
@@ -3797,7 +3805,7 @@ function accelerate41(stage){
  const v=+stage.dataset.speed;
  if(reduce()||!(v>1)||!stage.getAnimations)return;
  requestAnimationFrame(()=>{if(stage.isConnected)for(const a of stage.getAnimations({subtree:true})){
- const time=a.effect?.getTiming();if(a.id!=="impact44"&&a.animationName!=="bolt49"&&time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
+ const time=a.effect?.getTiming();if(a.id!=="impact44"&&time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
  }})
 }
 function electric41(fx,t){
@@ -3824,18 +3832,37 @@ function electric41(fx,t){
  }
  fx.arc(t+.13,798,784,.48,.08);fx.arc(t+.145,1181,1175,.36,.028)
 }
-function negative50(layer){
+function ink52(){
+ // Batch tapered marks into two paths. Everything radiates from the point of contact.
+ const tau=Math.PI*2,r=Math.random;
+ const pen=(a,d,w=0)=>Math.round(d*Math.cos(a)-w*Math.sin(a))+' '+Math.round(d*Math.sin(a)+w*Math.cos(a));
+ let ink='',dry='',core='';
+ for(let i=0;i<38;i++){
+  const a=tau*(i+r()*.55)/38,len=32+r()*46,weight=1+r()*4;
+  ink+='M'+pen(a,9,-weight)+'L'+pen(a,len)+' '+pen(a,23,weight*.55)+' '+pen(a,len*.72,weight*1.25)+' '+pen(a,11,weight)+'Z';
+  for(let j=0;j<5;j++){
+   const angle=a+(r()-.5)*.17,base=15+r()*23;
+   dry+='M'+pen(angle,base,-1)+'L'+pen(angle,len*(.63+r()*.86),r()*3-1)+' '+pen(angle,base,r()*.9)+'Z'
+  }
+  if(i%2===0)core+=(i?'L':'M')+pen(a,11+r()*5)+' '+pen(a+.075,19+r()*19)
+ }
+ for(let i=0;i<84;i++){
+  const a=tau*r(),d=60+r()*76;
+  dry+='M'+pen(a,d)+'L'+pen(a,d+100,-2)+' '+pen(a,d+134,1+r()*3)+'Z'
+ }
+ return '<path d="'+ink+'" fill="#050309"/><path d="'+dry+'" fill="#07050c" opacity=".89"/><path d="'+core+'Z" fill="#fffef8"/><path fill="white" d="M-235 0L-9 -2L0 -90L2 -3L145 0L3 2L0 90L-3 2Z"/>'
+}
+function negative50(layer,delay){
  const root=document.documentElement;
- const bolt=layer.querySelector('.bolt41').getAnimations?.().find(a=>a.animationName==='bolt49');
  const start=performance.now();
  function onContact(){
   if(!layer.isConnected||document.hidden||reduce()||modal.open)return;
-  const elapsed=bolt?.currentTime??performance.now()-start;
-  if(elapsed<130){requestAnimationFrame(onContact);return}
+  const elapsed=performance.now()-start;
+  if(elapsed<delay){requestAnimationFrame(onContact);return}
   if(elapsed>=630)return;
-  root.classList.add('negative50');
+  layer.classList.add('contact52');root.classList.add('negative50');
   function clear(){
-   root.classList.remove('negative50');
+   layer.classList.remove('contact52');root.classList.remove('negative50');
    document.removeEventListener('visibilitychange',clear)
   }
   document.addEventListener('visibilitychange',clear,{once:true});
@@ -3848,15 +3875,15 @@ function flash41(stage,mult){
  const id='arc41'+(++artSeq41);
  const rays=Array.from({length:11},(_,i)=>{
   const a=i*.571+Math.random()*.32;
-  let path='M277 105';
+  let path='M0 0';
   for(let j=1;j<=9;j++){
    let radius=j*(15+i%3*6),z=(Math.random()-.5)*36;
-   path+='L'+Math.round(277+Math.cos(a)*radius-Math.sin(a)*z)+' '+Math.round(105+Math.sin(a)*radius+Math.cos(a)*z)
+   path+='L'+Math.round(Math.cos(a)*radius-Math.sin(a)*z)+' '+Math.round(Math.sin(a)*radius+Math.cos(a)*z)
   }
   return '<path d="'+path+'" stroke="#ff172d" stroke-width="9"/><path d="'+path+'" stroke="#06000c" stroke-width="5"/>'
  }).join('');
- const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" fill="none">'+rays+'</g><path id="'+id+'" d="M175 67Q258 8 379 48" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1090);
- negative50(layer);
+ const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" transform="translate(272 112)" fill="none"><g stroke-linejoin="bevel">'+rays+'</g>'+ink52()+'</g><path id="'+id+'" d="M175 67Q258 8 379 48" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1090);
+ negative50(layer,193/(+stage.dataset.speed||1));
  if(reduce()||!stage.animate)return;
  const force=Math.max(11,Math.min(18,stage.clientWidth*.042)),side=Math.random()<.5?-1:1;
  const delay=132/(+stage.dataset.speed||1);
