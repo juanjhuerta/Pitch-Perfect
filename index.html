@@ -1664,6 +1664,91 @@ button.selected,.sample.selected,.wheel button.selected{background:#90f4d5!impor
 #hub #editPlayer .identity small{line-height:1.15;font-size:clamp(11px,3.3vw,14px)}
 .sig.card36.framed38{padding-block:18px}
 @media(max-height:735px){#hub #editPlayer .medal{width:18px;height:18px}#hub #playerName{font-size:15px;padding-bottom:0}#hub #editPlayer .identity small{font-size:11px}}
+
+#page .sig.compact40:before{transform:none;background:linear-gradient(90deg,#140a2900 8%,#110a2855 23%,#100a2cc4 53%,#0c072455)}
+#page .sig.compact40{min-height:99px;padding:14px 46px 14px clamp(84px,25vw,112px);text-align:left}
+#page .compact40>.traveler{left:6%;bottom:50%;translate:0 50%;width:56px;height:70px;z-index:5}
+#page .compact40 .edit40{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;width:100%;height:100%;border:0;border-radius:0;background:none;box-shadow:none;color:var(--hi38);padding:0 5%;z-index:4}
+#page .compact40 .edit40:focus-visible{outline:3px solid var(--hi38);outline-offset:-7px}
+#page .compact40 .edit40 svg{width:18px;height:18px;filter:drop-shadow(0 1px 2px #10092a)}
+#page .compact40 .heroName{font-size:19px}
+#page .compact40 .honor{line-height:1.25;margin-top:3px}
+@media(max-width:360px){
+ #page .sig.compact40{padding-right:37px;padding-left:76px}
+ #page .compact40 .heroName{font-size:16px}
+ #page .compact40 .medal{width:24px;height:24px}
+ #page .compact40 .traveler{width:47px;height:59px}
+}
+#page .huntStage:has(.black41){z-index:120;position:relative}
+.shade41{position:fixed;inset:0;z-index:110;pointer-events:none;background:#020005;animation:cut41 .45s .13s both}
+.huntStage .black41{inset:0;z-index:26;overflow:hidden}
+.huntStage .black41:before{content:"";position:absolute;inset:0;animation:cut41 .36s .14s both;background:radial-gradient(ellipse at 69% 52%,#f91b38,#380612 26%,#000 72%)}
+.huntStage .black41 svg{width:100%;height:100%;max-width:none}
+.bolt41{opacity:0;animation:cut41 .4s .13s both;filter:drop-shadow(0 0 3px #ff1434)}
+.word41{font:1000 italic 31px/1 var(--round);fill:white;stroke:#0b0010;stroke-width:7;paint-order:stroke;letter-spacing:-1px;filter:drop-shadow(3px 4px #ff123b);animation:cry41 .88s .14s both}
+@keyframes cut41{0%,100%{opacity:0}10%,46%{opacity:1}}
+@keyframes cry41{0%{transform:translateY(30px);opacity:0}19%,64%{opacity:1}25%{transform:translateY(0)}100%{transform:translateY(-21px);opacity:0}}
+body #pop{top:39%;max-width:91vw;text-align:center}
+body:has(.black41) #pop{top:49%;animation-delay:.65s;animation-fill-mode:both}
+body dialog #pop{top:33%}
+#reward41{margin:auto;max-height:78dvh;width:min(91vw,370px);border:2px solid #ffdc88;text-align:center;color:#fdf6ff;padding:18px;border-radius:28px;background:radial-gradient(ellipse at 50% -10%,#713876,#241939 54%);box-shadow:0 0 42px #fc7dfe40}
+#reward41::backdrop{background:#08051caa}
+#reward41 section{border-radius:19px;background:#15102fa6;padding:10px;margin:6px 0}
+#reward41 small{color:#ffda75;letter-spacing:1px}
+#reward41 strong{display:block;font:21px var(--round);color:#abffe3;margin:5px}
+#reward41 p{font-size:14px;margin:4px}
+#reward41 button{margin:5px 0;padding:7px}
+#tabsFit button{font-size:clamp(11px,3.3vw,14px);padding-inline:2px;min-width:0}
+#tabsFit button:nth-child(4){flex:1.33}
+#rack .petGrid41{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rack .petGrid41 .fitIcon{height:60px;width:64px}
+#rack .petGrid41 small{white-space:normal;font-size:12px;line-height:1.25}
+#rack .cardChoices41 h3{margin:8px 0;font:16px var(--round)}
+.row38 button small{display:block;font:12px var(--round);color:#efdfb9;overflow-wrap:anywhere}
+.row38 button:disabled{opacity:.69}
+.choices-scene36 button{flex-direction:column;justify-content:flex-end;align-items:stretch}
+.choices-scene36 button small{background:#100a29e3}
+.berries41{display:grid;align-items:center;grid-template-columns:1fr 74px auto;gap:6px;background:#27203e;border:1px solid #53456d;padding:9px 12px;border-radius:20px;margin:9px auto}
+.berries41 input,.berries41 button{width:100%;min-width:0;padding:7px;border-radius:13px}
+.berries41 small{grid-column:1/-1;color:#ffcba9}
+.eye41{transform-origin:center;transform-box:fill-box;animation:eye41 4.4s infinite}
+@keyframes eye41{0%,86%,93%,100%{transform:none}55%{transform:translateX(-3px)}89%{transform:scaleY(.06)}}
+.orbit41{animation:orbit41 3.8s ease-in-out infinite alternate}
+@keyframes orbit41{to{transform:translateY(-8px)}}
+.trace41{animation:trace41 4s linear infinite}
+@keyframes trace41{to{stroke-dashoffset:-100}}
+.medal.tierStar4{filter:drop-shadow(0 0 4px #a6edff)}
+.shine41{animation:shine41 2.2s infinite;transform-origin:center;transform-box:fill-box;filter:drop-shadow(0 0 4px #fff)}
+@keyframes shine41{0%,68%,100%{transform:scale(.22) rotate(0);opacity:.3}80%{transform:scale(1.28) rotate(88deg);opacity:1}}
+.quiet .trace41,.quiet .shine41,.quiet .orbit41{animation-name:trace41!important;animation-duration:5s!important;animation-iteration-count:infinite!important}
+.quiet .shine41{animation-name:shine41!important}.quiet .orbit41{animation-name:orbit41!important;animation-direction:alternate!important}
+.still .quiet *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.trace41,.shine41,.orbit41,.eye41,.quiet *{animation:none!important}}
+.perks41{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.perks41 span{font-size:13px;padding:6px 10px;border-radius:13px;background:#3b315a;color:#caffea}
+#sheet .mixLine[for="master"]{background:#322951;border-radius:18px;padding:8px 13px 2px;color:#ffe9b1}
+#sheet .mixLine #master{accent-color:#ffcf63}
+#sheet .mixLine[for="critter"]{margin-top:13px}
+#sheet #previewCritter{font-size:14px;padding:7px 11px;margin:0 auto;display:block}
+#sheet .cardChoices41 .choices-tone38{grid-template-columns:repeat(3,minmax(0,1fr))}
+#sheet .row38 button small{line-height:1.25}
+#sheet .choices-tone38 button{padding-bottom:5px}
+#sheet #playerForm .choices-tone38 small{font-size:11px}
+@media(max-width:360px){#sheet .choices-tone38{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#hub #editPlayer.framed38:is([data-rim="4"],[data-rim="5"],[data-rim="6"]){padding-inline:6%;gap:3px}
+#page .framed38[data-rim="5"].campHero,#page .framed38[data-rim="6"].campHero{padding-left:7%}
+#page .compact40:is([data-rim="5"],[data-rim="6"])>.traveler{left:7%}
+#page .compact40[data-rim="6"] .edit40{padding-right:7%}
+.medal.tierStar4{overflow:visible}
+svg.tierStar4>path:nth-child(2){animation:foil41 5s infinite alternate}
+@keyframes foil41{from{filter:hue-rotate(-25deg)}to{filter:hue-rotate(85deg)}}
+@media(prefers-reduced-motion:reduce){svg.tierStar4>path{animation:none!important}}
+#backupPrompt{width:min(90vw,360px);margin:auto;padding:22px 18px;border-radius:28px;background:radial-gradient(ellipse at 50% 0,#493778,#211936 75%);border:2px solid #a98aff;text-align:center;box-shadow:0 14px 60px #050317ab;color:white}
+#backupPrompt::backdrop{background:#08061bbc}
+#backupPrompt img{width:66px;display:block;margin:0 auto 10px}
+#backupPrompt h2{margin:6px auto}#backupPrompt p{margin:8px auto 14px;line-height:1.45;color:#e1d8f7}
+#backupPrompt button{display:block;width:100%;margin-top:10px;min-height:44px}
+#backupPrompt #noReminders{font-size:14px;background:none;box-shadow:none;border:none;color:#c5b7e2}
 </style>
 <main><header><h1><span>♫</span>Pitch <em>Perfect</em></h1><small id="tag">Ear training</small><button id="gear" aria-label="Settings"><svg width="23" height="23" viewBox="0 0 24 24" stroke="#c4baff" stroke-width="2" stroke-linecap="round" fill="#10111b"><path d="M3 7H21M3 17H21"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button></header>
 <p id="alert" role="alert"></p><nav id="dock" aria-label="Main navigation"><button>Games</button><button>Daily</button><button>Stats</button><button>Learn</button><button>Save</button><button>Home</button></nav><div id="page"></div>
@@ -1712,7 +1797,7 @@ function restoreLocal(){
   const loaded=JSON.parse(raw);unfinished=loaded?.welcomeCloset===true;
   if(!loaded||typeof loaded!=='object'||Array.isArray(loaded))throw Error();
   const safe=data=>validateBackup({app:'pitch-perfect',version:1,created:'2026-01-01T00:00:00.000Z',progress:data});
-  for(const key of ['notes','modes','best','daily','pool','level','motion','fx','banter','taps','music','tapSound','musicVol','tapSoundVol','fxVol','vol','patch','finals','records','arcade','quest','course','player']){
+  for(const key of ['notes','modes','best','daily','pool','level','motion','fx','banter','taps','music','tapSound','musicVol','tapSoundVol','fxVol','masterVol','critterVol','saveReminder','vol','patch','finals','records','arcade','quest','course','player']){
    if(!Object.prototype.hasOwnProperty.call(loaded,key))continue;
    let part=loaded[key];
    if(key==='course'&&part&&typeof part==='object'){
@@ -1739,7 +1824,7 @@ function persist(data){
  }
  localStorage.setItem('pp3',JSON.stringify(data))
 }
-function save(){try{persist(db);saved=true}catch{saved=false}if(!saved)$('tag').textContent='Session only'}
+function save(){try{persist(db);saved=true}catch{saved=false}if(!saved)$('tag').textContent='Session only';else detect41()}
 const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 let ac,bus,timer,serial=0,ends29=0;
 // Independent menu transport on the practice audio context.
@@ -1789,7 +1874,7 @@ const garden=(()=>{
    }
    const src=ac.createBufferSource(),level=ac.createGain();
    src.buffer=buffers[index];src.loop=true;level.gain.value=0;
-   src.connect(level);level.connect(ac.destination);src.start();
+   src.connect(level);level.connect(mixOut(ac));src.start();
    fight={src,level,index,target:0}
   }
   glide(fight,listening?0:[.204,.078,.09,.208,.136,.126,.172,.09,.148,.18,.18,.18,.18][index]*mixValue('music')/100,listening?.145:.54)
@@ -1864,7 +1949,7 @@ const garden=(()=>{
    return
   }
   const src=ac.createBufferSource(),level=ac.createGain(),start=ac.currentTime;
-  src.buffer=tune;src.loop=true;src.connect(level);level.connect(ac.destination);
+  src.buffer=tune;src.loop=true;src.connect(level);level.connect(mixOut(ac));
   level.gain.value=0;level.gain.setTargetAtTime(.16*mixValue("music")/100,start,.28);
   src.start(start,offset);playing={src,level,start}
  }
@@ -1886,7 +1971,7 @@ const garden=(()=>{
    const volume=mixValue('tapSound');if(!volume)return;
    const src=ac.createBufferSource(),level=ac.createGain();
    src.buffer=pop;src.playbackRate.value=el.type==='checkbox'?(el.checked?1.32:.94):el.closest('nav')?1.06:1.18;
-   level.gain.value=.22*volume/100;src.connect(level);level.connect(ac.destination);
+   level.gain.value=.22*volume/100;src.connect(level);level.connect(mixOut(ac));
    src.onended=()=>{if(lastTap?.src===src)lastTap=null};
    lastTap={src,level};src.start()
   },0)
@@ -1906,8 +1991,21 @@ const garden=(()=>{
  window.addEventListener('pageshow',wake);
  return {sync,focus,free,unlock,press,duckForNote,flagStall:()=>{failedClock=true}}
 })();
-const channels=['music','tapSound','fx'];
-function savedLevel(key){return db[key+'Vol']??(db[key]===false?0:100)}
+const mixers41=new WeakMap();
+function mixOut(ctx){
+ let chain=mixers41.get(ctx);
+ if(!chain){
+  const level=ctx.createGain(),cap=ctx.createDynamicsCompressor();
+  cap.threshold.value=-10;cap.knee.value=9;cap.ratio.value=10;cap.attack.value=.004;cap.release.value=.19;
+  level.connect(cap);cap.connect(ctx.destination);
+  chain={level,cap};mixers41.set(ctx,chain);level.gain.value=mixValue('master')*.018
+ }
+ const gain=chain.level.gain;
+ gain.setTargetAtTime(mixValue('master')*.018,ctx.currentTime,.018);
+ return chain.level
+}
+const channels=['master','music','tapSound','fx','critter'];
+function savedLevel(key){if(key==='master')return db.masterVol??80;if(key==='critter')return db.critterVol??85;return db[key+'Vol']??(db[key]===false?0:100)}
 function mixValue(key){
  const input=modal.open&&$(key);
  return input&&input.type==='range'?Number(input.value):savedLevel(key)
@@ -1919,7 +2017,7 @@ function slider(key,title,value){
  return '<label class="mixLine" for="'+key+'"><span>'+title+'</span><output id="'+key+'Pct" for="'+key+'">'+value+'%</output><input id="'+key+'" type="range" min="0" max="100" value="'+value+'" aria-label="'+title+'"></label>'
 }
 function audioRows(){
- return setupSound()+slider('music','Background music',savedLevel('music'))+slider('tapSound','Tap sounds',savedLevel('tapSound'))+slider('fx','Feedback & combat',savedLevel('fx'))+'<div class="mixTests"><button class="soundTest" id="tryTap">Tap</button><button class="soundTest" id="tryYes">✓ Correct</button><button class="soundTest" id="tryNo">✕ Wrong</button></div><p class="sub">Set any slider to 0% to mute it. Monster Hunt music fades out for each note. Other practice stays music-free.</p>'
+ return slider('master','Master volume',savedLevel('master'))+setupSound()+slider('music','Background music',savedLevel('music'))+slider('tapSound','Tap sounds',savedLevel('tapSound'))+slider('fx','Feedback & combat',savedLevel('fx'))+slider('critter','Creature voices',savedLevel('critter'))+'<button class="soundTest" id="previewCritter">▷ Hear creature</button><div class="mixTests"><button class="soundTest" id="tryTap">Tap</button><button class="soundTest" id="tryYes">✓ Correct</button><button class="soundTest" id="tryNo">✕ Wrong</button></div><p class="sub">Creature voices follow Feedback &amp; combat. Set Master volume to 0% to mute everything. Monster Hunt music fades out for each note. Other practice stays music-free.</p>'
 }
 async function tryFeedback(ok,slash=false){
  stop();const volume=mixValue('fx');if(!volume)return;
@@ -1927,7 +2025,7 @@ async function tryFeedback(ok,slash=false){
  try{
   garden.unlock();if(ac.state!=='running')await ac.resume();
   if(token!==serial)return;
-  bus=ac.createGain();bus.gain.value=volume/100;bus.connect(ac.destination);if(slash)huntSound(ac,bus);else fxAudio(ac,bus,ok)
+  bus=ac.createGain();bus.gain.value=volume/100;bus.connect(mixOut(ac));if(slash)huntSound(ac,bus);else fxAudio(ac,bus,ok)
  }catch{garden.free()}
 }
 function stop(){garden.free();if($('perform')){$('perform').classList.remove('jam');$('riffName').textContent='Tap for a riff'}serial++;clearTimeout(timer);$('sound')?.classList.remove('playing');if(bus){bus.gain.setTargetAtTime(0,ac.currentTime,.006);bus=null}}
@@ -2017,7 +2115,7 @@ function previewSound(){
   const input=$(key);
   input.oninput=()=>{
    $(key+'Pct').textContent=input.value+'%';
-   if(key==='music'){garden.unlock();garden.sync()}
+   if(key==='master'){garden.unlock();if(ac)mixOut(ac)}if(key==='music'){garden.unlock();garden.sync()}
   }
  }
  $('tryTap').onclick=$('tapSound').onchange=()=>{garden.unlock();garden.press($('tryTap'))};
@@ -2026,11 +2124,13 @@ function previewSound(){
   $('tryYes').onclick=$('fx').onchange=()=>tryFeedback(true,true)
  }else $('tryYes').onclick=$('fx').onchange=()=>tryFeedback(true);
  $('tryNo').onclick=()=>tryFeedback(false);
+ $('previewCritter').onclick=$('critter').onchange=()=>{const id=hunter().pet;sampleCall(id>=0?id:0,true,false,true)};
+ $('master').onchange=()=>{if(!page.querySelector('.huntStage'))garden.press($('tryTap'))};
  $('audition').onclick=async()=>{
   stop();garden.focus();garden.duckForNote();const token=serial,patch=$('patch').selectedIndex,v=+$('vol').value;
   try{if(!ac||ac.state==='closed')ac=new(window.AudioContext||window.webkitAudioContext)();await ac.resume();
    if(serial!==token)return;
-   bus=ac.createGain();bus.connect(ac.destination);[48,52,55,60].forEach((m,j)=>voice(ac,bus,m,ac.currentTime+.18+j*.32,.42,.21,patch,v));garden.free(1740)
+   bus=ac.createGain();bus.connect(mixOut(ac));[48,52,55,60].forEach((m,j)=>voice(ac,bus,m,ac.currentTime+.18+j*.32,.42,.21,patch,v));garden.free(1740)
   }catch{garden.free()}
  }
 }
@@ -2060,7 +2160,7 @@ function keyed(a,k,l,p,r){
 }
 function validatePlus(d,out,requireData,integer,map){
  if('quest' in d)out.quest=verifyHunter(d.quest,map,integer,requireData);
- for(const [k,max] of [['patch',3],['vol',100],['musicVol',100],['tapSoundVol',100],['fxVol',100]])if(k in d){requireData(integer(d[k],max));out[k]=d[k]}
+ for(const [k,max] of [['patch',3],['vol',100],['musicVol',100],['tapSoundVol',100],['fxVol',100],['masterVol',100],['critterVol',100]])if(k in d){requireData(integer(d[k],max));out[k]=d[k]}
  for(const [k,pattern,max] of [['finals',/^(?:[0-9]|10)$/,8],['records',/^(?:[0-4]|hunt|dict)-[0-2]-(?:[0-9]|1[0-9]|2[0-4])$|^beat$|^click-[0-6]$/,1e9]]){
   if(k in d){requireData(map(d[k])&&Object.entries(d[k]).every(([key,v])=>pattern.test(key)&&integer(v,max)));out[k]={...d[k]}}
  }
@@ -2087,7 +2187,7 @@ async function sound(seq,step=.66,style='',home=false){
  stop();garden.focus();let id=serial;const lead=garden.duckForNote();
  try{const AC=window.AudioContext||window.webkitAudioContext;if(!ac||ac.state==='closed')ac=new AC();
  if(ac.state!=='running')await Promise.race([ac.resume(),new Promise(resolve=>setTimeout(resolve,900))]);if(id!==serial)return false;if(ac.state!=='running'){garden.flagStall();throw Error()}
- bus=ac.createGain();bus.connect(ac.destination);let length=lead+synth(ac,bus,seq,step,style,lead);ends29=performance.now()+(length+.025)*1000;
+ bus=ac.createGain();bus.connect(mixOut(ac));let length=lead+synth(ac,bus,seq,step,style,lead);ends29=performance.now()+(length+.025)*1000;
  if(home){const bed=ac.createGain();bed.gain.value=.48;bed.connect(bus);synth(ac,bed,[[43,50,59]],step,'bed')}
  garden.free(1000*Math.max(length,home?step*5.5:0)+280);$('alert').textContent='';$('sound')?.classList.add('playing');timer=setTimeout(()=>$('sound')?.classList.remove('playing'),length*1000);return true
  }catch{if(id===serial)garden.free();$('alert').textContent='Audio paused. Tap play again in Safari and check your volume.';return false}
@@ -2115,6 +2215,7 @@ let session=null,q,state,input,buttons;
 function desc(l,p){return [poolNames[p]+' · '+['C4–B4','C3–B4','C2–B4'][l],['4 ascending intervals','7 ascending intervals','12 intervals · Up or down'][l],['4 triads','6 chord types','10 chord types'][l],['C major and C minor','Random roots','Random roots and inversions'][l],[3,4,6][l]+' notes · '+['C pentatonic','White keys','All 12 notes'][l]]}
 function show(html){closeTrack?.();detachDepth?.();$('alert').textContent='';$("pop")?.remove();clearArt();document.body.classList.toggle("still",reduce());$("gear").hidden=state==="done";page.innerHTML=html;
  page.querySelectorAll('#editPlayer,.campHero.card36,.sig.card36').forEach((node,i)=>frame38(node,hunter(),'page38'+i));
+ page.querySelectorAll('.sig.quiet').forEach(compactCard40);
  garden.sync();window.scrollTo(0,0)}
 function menu(tab=0){
  stop();session=null;state='menu';page.dataset.tab=String(tab);page.dataset.day=today();$('alert').textContent='';$('tag').textContent=saved?'Ear training':'Session only';$('tag').hidden=false;document.querySelector('nav').hidden=false;
@@ -2263,27 +2364,25 @@ function homeArt(){
  list.forEach((el,i)=>{el.querySelector('b').innerHTML='<svg aria-hidden="true" viewBox="0 0 56 56">'+drawings[i]+'</svg>';el.onclick=()=>lesson(i)});
  const last=db.last??0;
  page.firstElementChild.remove();page.firstElementChild.remove();
- page.insertAdjacentHTML('afterbegin','<div id="welcome"><div><small class="mint">Games · Ear training</small><h2>Train your ear</h2><p>Explore a sound, then try to recognize it by ear.</p></div><div id="friend" aria-hidden="true"></div></div><div class="flex"><small>Pitch drills</small><button id="settings">'+levels[db.level]+' · '+instruments[db.patch||0]+'</button></div>');
+ page.insertAdjacentHTML('afterbegin','<div id="welcome" class="welcomeLook"><section></section></div><div class="flex"><small>Pitch drills</small><button id="settings">'+levels[db.level]+' · '+instruments[db.patch||0]+'</button></div>');
  $('settings').onclick=settings;
- const dailyLink=document.createElement('button');dailyLink.className='unit';dailyLink.id='gamesDaily';dailyLink.innerHTML=glyph('Daily')+'<span>Daily mix</span>›';dailyLink.onclick=()=>menu(1);list.at(-1).after(dailyLink);$('friend').innerHTML=cat;
- if(db.quest?.fit||db.quest?.pet>=0||db.quest?.title>=0||player().avatar||db.quest?.wear?.length||db.quest?.aura||db.quest?.wings){
- $('welcome').outerHTML='<div id="welcome" class="welcomeLook">'+signature(true)+'</div>'
- }
+ const dailyLink=document.createElement('button');dailyLink.className='unit';dailyLink.id='gamesDaily';dailyLink.innerHTML=glyph('Daily')+'<span>Daily mix</span>›';dailyLink.onclick=()=>menu(1);list.at(-1).after(dailyLink);
+ compactCard40($('welcome').firstElementChild);
 }
 function openSheet(title,html){stop();$('pop')?.remove();
  modal.innerHTML='<div class="lessonTop"><small class="mint">'+title+'</small><button class="close" aria-label="Close">×</button></div>'+html;
  modal.requestExit=closeSheet;modal.querySelector('.close').onclick=()=>modal.requestExit();
  if(!modal.open)modal.showModal();modal.scrollTop=0
 }
-function closeSheet(){$('pop')?.remove();stop();modal.close();garden.sync()}
+function closeSheet(){$('pop')?.remove();stop();modal.close();if(ac)mixOut(ac);garden.sync()}
 modal.oncancel=e=>{e.preventDefault();modal.requestExit()};
 modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)modal.requestExit()}}
 function settings(){
  const field=(id,title,options)=>'<label>'+title+'<select id="'+id+'">'+options.map((v,i)=>'<option '+(db[id]===i?'selected':'')+'>'+v+'</option>').join('')+'</select></label>';
- openSheet('Preferences','<button id="settingsPlayer">Edit player profile</button><h2>Practice settings</h2>'+field('level','Difficulty',levels)+'' +audioRows()+'<label class="flex line">Praise &amp; roasts (explicit)<input class="toggle" type="checkbox" id="banter" '+(db.banter!==false?'checked':'')+'></label><label class="flex line">Animations<input class="toggle" type="checkbox" id="motionOn" '+(db.motion!==false?'checked':'')+'></label><label class="flex line">Tap sparkles<input class="toggle" type="checkbox" id="tapFX" '+(db.taps!==false?'checked':'')+'></label><p class="sub">Follows your device’s Reduce Motion preference.</p><button id="apply" class="main">Save settings</button>');
+ openSheet('Preferences','<button id="settingsPlayer">Edit player profile</button><h2>Practice settings</h2>'+field('level','Difficulty',levels)+'' +audioRows()+reminderSwitch()+'<label class="flex line">Praise &amp; roasts (explicit)<input class="toggle" type="checkbox" id="banter" '+(db.banter!==false?'checked':'')+'></label><label class="flex line">Animations<input class="toggle" type="checkbox" id="motionOn" '+(db.motion!==false?'checked':'')+'></label><label class="flex line">Tap sparkles<input class="toggle" type="checkbox" id="tapFX" '+(db.taps!==false?'checked':'')+'></label><p class="sub">Follows your device’s Reduce Motion preference.</p><button id="apply" class="main">Save settings</button>');
  $('settingsPlayer').onclick=editPlayer;
  previewSound();$('tapFX').disabled=!$('motionOn').checked;$('motionOn').onchange=()=>$('tapFX').disabled=!$('motionOn').checked;
- $('apply').onclick=()=>{db.level=$('level').selectedIndex;db.patch=$('patch').selectedIndex;db.vol=+$('vol').value;storeMixer();db.banter=$('banter').checked;db.motion=$('motionOn').checked;db.taps=$('tapFX').checked;save();closeSheet();menu(Number(page.dataset.tab))}
+ $('apply').onclick=()=>{db.level=$('level').selectedIndex;db.patch=$('patch').selectedIndex;db.vol=+$('vol').value;storeMixer();setReminder($('remindToggle').checked);db.banter=$('banter').checked;db.motion=$('motionOn').checked;db.taps=$('tapFX').checked;save();closeSheet();menu(Number(page.dataset.tab))}
 }
 const lessons=[
  ['One name, two octaves','Listen for the same note higher up.','C4','C5',[[60]],[[72]],'C4 is middle C. Hum along, then tap C5.','C5 is one octave higher. Its frequency doubled, but the name stayed C.','Which example is higher?',1],
@@ -2329,7 +2428,7 @@ function validateBackup(x){
  const c=d.course;
  requireData(map(c)&&Array.isArray(c.done)&&c.done.length<=book.length&&c.done.every(v=>integer(v,book.length-1))&&new Set(c.done).size===c.done.length&&integer(c.place,book.length-1)&&(c.best===null||integer(c.best,exam.length)));
  const out={notes:d.notes,modes:d.modes,best:d.best,daily:d.daily,level:d.level,pool:d.pool,course:{done:c.done,place:c.place,best:c.best}};
- for(const k of ['fx','motion','banter','taps','music','tapSound']){requireData(d[k]===undefined||typeof d[k]==='boolean');if(k in d)out[k]=d[k]}
+ for(const k of ['fx','motion','banter','taps','music','tapSound','saveReminder']){requireData(d[k]===undefined||typeof d[k]==='boolean');if(k in d)out[k]=d[k]}
  validatePlus(d,out,requireData,integer,map);
  if('player' in d){requireData(validPlayer(d.player)&&canWear(d.player.avatar,out.quest));out.player={name:d.player.name,avatar:d.player.avatar}}
  else if(validPlayer(db.player)&&canWear(db.player.avatar,out.quest))out.player={...db.player}
@@ -2341,7 +2440,7 @@ function pack(data=db){
 }
 function download(data=db){
  const file=pack(data),a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ document.body.append(a);a.click();a.remove();resetReminder();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 function snapshot(d){
  return '<div class="snapshot">'+[['Lessons',d.course.done.length+'/'+book.length],['Quiz best',d.course.best===null?'—':d.course.best+'/'+exam.length],['Answers',d.modes.reduce((s,r)=>s+r[1],0)],['Dailies',Object.keys(d.daily).length]].map(([k,v])=>'<div><strong>'+v+'</strong><span>'+k+'</span></div>').join('')+'</div>'
@@ -2352,7 +2451,7 @@ function applyBackup(incoming){
  closeSheet();$('saveNote').textContent='Restore stopped. This browser could not save your data. Your progress is unchanged.';return
  }
  undoSave=previous;
- db=incoming;course=db.course;saved=true;closeSheet();menu(4);
+ db=incoming;course=db.course;resetRewards41();resetReminder();saved=true;closeSheet();menu(4);
  $('saveNote').textContent='Progress restored on this device. You can undo it here until you reload or close this page.'
 }
 function confirmProgress(next,heading,sub){
@@ -2362,13 +2461,13 @@ function confirmProgress(next,heading,sub){
 }
 function saveTab(){
  const icon=up=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M4 16v4h16v-4"/><path d="'+(up?'M12 15V3m-5 5 5-5 5 5':'M12 3v12m-5-5 5 5 5-5')+'"/></svg>';
- show('<section class="road"><div><small class="mint">Your data</small><h2>Save progress</h2><p>Move your progress between devices.</p></div>'+sidekick()+'</section>'+snapshot(db)+'<p id="saveNote" role="status"></p><section class="card transfer"><h2>Download a backup</h2><p>Includes your screen name, avatar, lessons, quiz best, completed games, daily scores and preferences.</p><button id="export" class="main">'+icon(false)+' Download .json</button><button id="shareBackup" hidden>Share or save to Drive</button><p class="sub">Keep the file in Files, iCloud Drive or Google Drive. Download a new copy each time you want to transfer changes.</p></section><section class="card transfer"><h2>Upload a backup</h2><p>Choose a file on this device or from your cloud drive. Preview it before replacing progress.</p><input id="backupFile" type="file" hidden><button id="importFile">'+icon(true)+' Choose backup</button><button id="undoSave" class="ghost" hidden>Undo last restore</button></section><p class="sub center">Manual transfer · No account or automatic sync</p>');
+ show('<h2>Save progress</h2><section class="sig quiet"></section>'+snapshot(db)+'<p id="saveNote" role="status"></p><section class="card transfer"><h2>Download a backup</h2><p>Includes your screen name, avatar, lessons, quiz best, completed games, daily scores and preferences.</p><button id="export" class="main">'+icon(false)+' Download .json</button><button id="shareBackup" hidden>Share or save to Drive</button><p class="sub">Keep the file in Files, iCloud Drive or Google Drive. Download a new copy each time you want to transfer changes.</p></section><section class="card transfer"><h2>Upload a backup</h2><p>Choose a file on this device or from your cloud drive. Preview it before replacing progress.</p><input id="backupFile" type="file" hidden><button id="importFile">'+icon(true)+' Choose backup</button><button id="undoSave" class="ghost" hidden>Undo last restore</button></section><p class="sub center">Manual transfer · No account or automatic sync</p>');
  const note=$('saveNote'),input=$('backupFile');
  if(!saved)note.textContent='Session only. Download your backup before closing this page.';
  $('export').onclick=()=>{download();note.textContent='Backup prepared. Keep the downloaded JSON file for your other device.'};
  const share=$('shareBackup');
  try{share.hidden=!(navigator.share&&navigator.canShare?.({files:[pack()]}))}catch{}
- share.onclick=async()=>{try{await navigator.share({files:[pack()],title:'Pitch Perfect progress'})}catch(e){if(e.name!=='AbortError')note.textContent='Sharing is unavailable. Download the file and move it to your drive.'}};
+ share.onclick=async()=>{try{await navigator.share({files:[pack()],title:'Pitch Perfect progress'});resetReminder()}catch(e){if(e.name!=='AbortError')note.textContent='Sharing is unavailable. Download the file and move it to your drive.'}};
  $('importFile').onclick=()=>{input.value='';input.click()};
  input.onchange=async()=>{
  const file=input.files[0];input.value='';if(!file)return;note.textContent='';
@@ -2382,7 +2481,11 @@ function saveTab(){
 }
 let toastTimer,previousLine='';
 function reaction(ok){
- const messages=ok?['Damn, nice ear!','Hell yeah, nailed it!','You crushed that one!','That’s the good stuff!','Sharp ears, maestro!']:['Nice try, you little shit.','Damn, you pitch gremlin!','What the hell was that, DJ?','You missed it, you little bastard.','Damn, butterfingers!'];
+ const messages=ok?['Damn, nice ear!','Hell yeah, nailed it!','You crushed that one!','That’s the good stuff!','Sharp ears, maestro!','You’re a legend!','Absolute genius!','THE GOAT!','Too easy!','Pitch wizard!','That ear is gold!','You’re on fire!','Born for this!','Clean as hell!','Studio pro!']:['Nice try, you little shit.','Damn, you pitch gremlin!','What the hell was that, DJ?','You missed it, you little bastard.','Damn, butterfingers!'];
+ if(!ok){
+ const a=['shit','trash','fart','butt','clown','crap','dumb','tone','goof'],b=['burger','sandwich','waffle','potato','muffin','goblin','nugget','noodle'];
+ for(let i=0;i<8;i++)messages.push(['Nice one, ','Oops, ','Listen up, ','Again, '][random(4)]+(random(4)?a[random(a.length)]+b[random(b.length)]:random(2)?'bastard':'idiot')+'!')
+ }
  const choices=messages.filter(m=>m!==previousLine);
  const message=db.banter===false?(ok?'Nice work!':'Not quite.'):choices[random(choices.length)];
  previousLine=message;clearTimeout(toastTimer);$('pop')?.remove();
@@ -2407,7 +2510,7 @@ async function cue(ok,hunt=false,details=null){
  const token=serial;
  try{const AC=window.AudioContext||window.webkitAudioContext;if(!ac||ac.state==='closed')ac=new AC();
  if(ac.state!=='running')await ac.resume();if(token!==serial||ac.state!=='running')return;
- bus=ac.createGain();bus.gain.value=mixValue('fx')/100;bus.connect(ac.destination);if(hunt&&details)battleMix(ac,bus,ok,details);else if(hunt&&ok)huntSound(ac,bus);else fxAudio(ac,bus,ok,hunt&&!reduce()?.3:0)
+ bus=ac.createGain();bus.gain.value=mixValue('fx')/100;bus.connect(mixOut(ac));if(hunt&&details)battleMix(ac,bus,ok,details);else if(hunt&&ok)huntSound(ac,bus);else fxAudio(ac,bus,ok,hunt&&!reduce()?.3:0)
  }catch{$('alert').textContent='Sound unavailable. Check your device audio.'}
 }
 function explain(k,ok){
@@ -2424,9 +2527,9 @@ function explain(k,ok){
  art('motion',ok?'yes':'no');$('options').hidden=true;$('memory').hidden=true;window.scrollTo(0,0)
 }
 $('gear').onclick=()=>{if((session&&state!=='done')||page.querySelector('.huntStage')){
- openSheet('Audio & motion','<h2>Session settings</h2>'+(page.querySelector('.huntStage')?'<label class="flex line">Auto-play next question<input class="toggle" type="checkbox" id="autoHunt" '+(hunter().auto?'checked':'')+'></label>':'')+audioRows()+'<label class="flex line">Praise &amp; roasts (explicit)<input class="toggle" type="checkbox" id="banter" '+(db.banter!==false?'checked':'')+'></label><label class="flex line">Animations<input class="toggle" type="checkbox" id="motionOn" '+(db.motion!==false?'checked':'')+'></label><label class="flex line">Tap sparkles<input class="toggle" type="checkbox" id="tapFX" '+(db.taps!==false?'checked':'')+'></label><button class="main" id="apply">Save &amp; continue</button>');
+ openSheet('Audio & motion','<h2>Session settings</h2>'+(page.querySelector('.huntStage')?'<label class="flex line">Auto-play next question<input class="toggle" type="checkbox" id="autoHunt" '+(hunter().auto?'checked':'')+'></label>':'')+audioRows()+reminderSwitch()+'<label class="flex line">Praise &amp; roasts (explicit)<input class="toggle" type="checkbox" id="banter" '+(db.banter!==false?'checked':'')+'></label><label class="flex line">Animations<input class="toggle" type="checkbox" id="motionOn" '+(db.motion!==false?'checked':'')+'></label><label class="flex line">Tap sparkles<input class="toggle" type="checkbox" id="tapFX" '+(db.taps!==false?'checked':'')+'></label><button class="main" id="apply">Save &amp; continue</button>');
  previewSound();$('tapFX').disabled=!$('motionOn').checked;$('motionOn').onchange=()=>$('tapFX').disabled=!$('motionOn').checked;
- $('apply').onclick=()=>{db.patch=$('patch').selectedIndex;db.vol=+$('vol').value;storeMixer();db.banter=$('banter').checked;db.motion=$('motionOn').checked;db.taps=$('tapFX').checked;if($('autoHunt'))hunter().auto=$('autoHunt').checked;save();document.body.classList.toggle('still',reduce());if(reduce()){animation?.goToAndStop(22,true);page.querySelector('.huntStage.won')?.classList.add('quietWin');page.querySelector('.huntStage.lost')?.classList.add('quietLoss')}closeSheet()}
+ $('apply').onclick=()=>{db.patch=$('patch').selectedIndex;db.vol=+$('vol').value;storeMixer();setReminder($('remindToggle').checked);db.banter=$('banter').checked;db.motion=$('motionOn').checked;db.taps=$('tapFX').checked;if($('autoHunt'))hunter().auto=$('autoHunt').checked;save();document.body.classList.toggle('still',reduce());if(reduce()){animation?.goToAndStop(22,true);page.querySelector('.huntStage.won')?.classList.add('quietWin');page.querySelector('.huntStage.lost')?.classList.add('quietLoss')}closeSheet()}
  }else if(state==='done')menu();else settings()};
 
 const cat='<img class="kitty" src="data:image/webp;base64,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" alt="Pitch Perfect cat wearing headphones">';
@@ -2739,15 +2842,18 @@ function tailoring(f,x){
 }
 function sidekick(){return '<span class="sidekick '+equipClass()+'">'+loadout()+'</span>'}
 function closetRoom(back,cancel=closeSheet,scenes=false,starting=false){
- const x=hunter(),base=()=>({scene36:x.scene36??0,sigil:x.sigil??-1,name:player().name,fit:{...fitBase,...x.fit},wear:x.wear.slice(),avatar:player().avatar,pet:x.pet,title:x.title,wings:x.wings,aura:x.aura});
+ const x=hunter(),base=()=>({rim38:x.rim38??0,tone38:x.tone38??0,scene36:x.scene36??0,sigil:x.sigil??-1,name:player().name,fit:{...fitBase,...x.fit},wear:x.wear.slice(),avatar:player().avatar,pet:x.pet,title:x.title,wings:x.wings,aura:x.aura});
  let d=base(),peek=null,tab=starting?'Style':scenes?'Identity':'Shape',part=scenes?'Camp scene':'Outfit',pending=false;
- const fields={Shape:['Height','Roundness','Head size','Arm length','Leg length','Hands','Feet'],Style:['Tunic','Scarf','Gloves','Boots'],Gear:['Outfit','Sword','Headphones','Charm','Magic','Companion','Victory','Emote'],Identity:['Avatar','Camp scene','Sigil','Frame','Nameplate','Title','Wings','Aura','Pet']};
+ const fields={Shape:['Height','Roundness','Head size','Arm length','Leg length','Hands','Feet'],Style:['Tunic','Scarf','Gloves','Boots'],Gear:['Outfit','Sword','Headphones','Charm','Magic','Companion','Victory','Emote'],Identity:['Avatar','Card','Camp scene','Sigil','Frame','Nameplate','Title','Wings','Aura'],Pets:['Pet']};
  const keyList=Object.keys(fitBase);
  openSheet(starting?'2 of 2 · Your Closet':'Closet','<div id="fitting"><div id="mirror"></div><button id="pose">Pose ♫</button><div id="fitName"></div></div><div id="tabsFit"></div><div id="rack"></div><div id="fitNote" role="status"></div><div id="fitActions"></div>');
  const el=k=>modal.querySelector('#'+k);
  function preview(){
   const z=peek||d,y={...x,...z};
-  const fitting=el('fitting'),showScene=part==='Camp scene';
+  const fitting=el('fitting'),showScene=part==='Camp scene'||part==='Card';
+  fitting.querySelector('.rim38')?.remove();
+  fitting.classList.remove('framed38');fitting.style.clipPath='';
+  if(showScene)frame38(fitting,z,'closet41');
   fitting.querySelector('.land36')?.remove();fitting.classList.toggle('showScene36',showScene);
   if(showScene)fitting.insertAdjacentHTML('afterbegin',landscape36(z.scene36,'mirror'));
   let box=el('mirror');box.className=equipClass(y);box.innerHTML=loadout({...y,inMirror:true});
@@ -2795,9 +2901,15 @@ function closetRoom(back,cancel=closeSheet,scenes=false,starting=false){
    rack.innerHTML='<select aria-label="Item category">'+fields[tab].map(t=>'<option '+(part===t?'selected':'')+'>'+t+'</option>').join('')+'</select><div class="fitGrid"></div>';
    rack.firstChild.onchange=e=>{part=e.target.value;draw()};
    const grid=rack.lastChild;
+   if(tab==='Pets'){rack.firstChild.remove();grid.classList.add('petGrid41')}
+   if(part==='Card'){
+    grid.className='cardChoices41';grid.innerHTML=picker38(d);
+    grid.querySelectorAll('[data-card]').forEach(btn=>btn.onclick=()=>{d[btn.dataset.card]=+btn.value;draw(true)});
+    rack.scrollTop=scroll;return
+   }
    function option(name,art,wear,apply,lock='',info=''){
     let b=document.createElement('button');b.classList.toggle('locked35',!!lock);b.setAttribute('aria-pressed',!!wear);
-    b.innerHTML=(art?'<span class="fitIcon">'+art+'</span>':'')+name+'<small>'+(wear?'✓ Equipped':lock||info||'Equip')+'</small>';grid.append(b);
+    b.innerHTML=(art?'<span class="fitIcon">'+art+'</span>':'')+name+'<small>'+(wear?'✓ Equipped'+(info?' · '+info:''):lock||info||'Equip')+'</small>';grid.append(b);
     b.onclick=()=>tryOn(apply,lock,name,info)
    }
    const key=part.toLowerCase(),off=['Aura','Wings'].includes(part)?0:-1;
@@ -2810,18 +2922,20 @@ function closetRoom(back,cancel=closeSheet,scenes=false,starting=false){
     campScenes36.forEach((name,i)=>{
      const b=document.createElement('button');b.setAttribute('aria-pressed',i===d.scene36);
      b.innerHTML=landscape36(i,'thumb')+'<span>'+(d.scene36===i?'✓ ':'')+name+'</span>';
+     const lock=lock41('scene36',i);
+     if(lock){b.classList.add('locked35');b.disabled=true;b.lastChild.textContent+=' · '+lock}
      b.onclick=()=>{d.scene36=i;draw(true)}
      grid.append(b)
     })
    }
    else if(part==='Sigil'){
     option('None','',d.sigil<0,z=>z.sigil=-1);
-    sigils().forEach(([n,on,,goal],i)=>option(n,crest29(i),d.sigil===i,z=>z.sigil=i,on?'':goal))
+    sigils().forEach(([n,on,,goal],i)=>option(n,crest29(i),d.sigil===i,z=>z.sigil=i,on?'':goal,sigText41(i)))
    }else if(['Pet','Title','Aura','Wings'].includes(part)){
     option('None','',d[key]===off,z=>z[key]=off);
-    if(part==='Pet')petBook.forEach(([name,,,talent,tip],i)=>option(name,petLook(i),d.pet===i,z=>z.pet=i,x.pets.includes(i)?'':'Hatchery',talent+' · '+tip));
+    if(part==='Pet')petBook.forEach(([name,,,talent,tip],i)=>option(name,petLook(i),d.pet===i,z=>z.pet=i,x.pets.includes(i)?'':'Hatchery',talent+' · +'+25*evolution(campaign().bond[i])+'% gems · '+tip));
     if(part==='Title')honors.forEach(([name,goal,earned],i)=>option(labelArt(i),'',d.title===i,z=>z.title=i,earned(x)?'':goal));
-    if(off===0)for(let i=1;i<=Math.max(4,part==='Aura'?Math.floor(x.prestige/25):4);i++)option(i<=4?relics[i-1][part==='Aura'?2:3]:'Eclipse '+i*25,'',d[key]===i,z=>z[key]=i,x.prestige>=25*i?'':'Prestige '+25*i)
+    if(off===0)for(let i=1;i<=Math.max(4,part==='Aura'?Math.floor(x.prestige/25):4);i++)option(i<=4?relics[i-1][part==='Aura'?2:3]:'Eclipse '+i*25,'',d[key]===i,z=>z[key]=i,x.prestige>=25*i?'':'Prestige '+25*i,relicText41(part,i))
    }else{
     const equip=(z,i)=>{z.wear=z.wear.filter(n=>goods[n][0]!==part);if(i!=null)z.wear.push(i)};
     option('None','',gearId(d,part)==null,z=>equip(z));
@@ -2843,6 +2957,13 @@ function closetRoom(back,cancel=closeSheet,scenes=false,starting=false){
  draw()
 }
 
+function compactCard40(host){
+ const x=hunter();
+ host.className='sig quiet card36 compact40 '+equipClass();
+ host.innerHTML=landscape36(x.scene36,'compact40')+loadout()+'<div>'+badgeName()+'</div><button type="button" class="edit40" aria-label="Edit player profile"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17"><path d="M4 16 16 4l4 4L8 20l-5 1zM13 7l4 4" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/></svg></button>';
+ frame38(host,x,'compact40');
+ host.querySelector('.edit40').onclick=()=>editPlayer(()=>compactCard40(host))
+}
 function signature(quiet=false){
  return '<section class="sig '+(quiet?'quiet ':'card36 ')+equipClass()+'">'+(quiet?'':landscape36(hunter().scene36,'stats'))+loadout()+'<div>'+badgeName()+(quiet?'':'<button id="statsFit">Closet</button><button id="closet">Prestige rewards ›</button>')+'</div></section>'
 }
@@ -2854,7 +2975,7 @@ function wardrobe(back=lodge,startTier){
  const auraName=tier>4?'Eclipse '+level:energy;
  const choices=[['Aura',auraName,x.aura===tier],['Wings',wing,x.wings===tier],['Avatar',nick,player().avatar===6+i],['Title',title,x.title===16+i]];
  const next=tier>4?choices.slice(0,1):choices;
- renderLearn(lessonBar('Prestige rewards')+'<div class="vault" style="--accent:'+a+'"><div class="flex"><button id="tierDown" aria-label="Previous reward" '+(tier===1?'disabled':'')+'>‹</button><div><small>PRESTIGE '+level+'</small><h2>'+(tier>4?auraName:labelArt(16+i))+'</h2></div><button id="tierUp" aria-label="Next reward" '+(tier>=Math.max(4,max+1)?'disabled':'')+'>›</button></div><div class="model">'+loadout(tier>4?{aura:tier}:{aura:tier,wings:i+1,avatar:6+i})+'</div>'+(tier<=4?'<div class="passive">'+(tier===4?'∞ Infinite lives · optional':'+1 passive life')+'</div>':'')+'<p>'+(open?'Unlocked · Prestige '+x.prestige:'Prestige '+x.prestige+' / '+level+' · '+(level-x.prestige)+' levels to go')+'</p>'+bar(Math.min(x.prestige,level),level)+'</div><div class="relicGrid">'+next.map(([kind,name,on],j)=>'<button '+(!open?'disabled':'')+' aria-pressed="'+on+'"><small>'+kind+'</small><strong>'+name+'</strong><em>'+(!open?'Locked':on?'Remove':'Equip')+'</em></button>').join('')+'</div>'+(open&&tier<=4?'<button id="wearSet" class="main">Equip full set</button>':'')+'<p class="sub">Earn one prestige level for every three boss wins. After 100, every 25 levels unlocks a new eclipse aura color.</p><div id="outfit"></div>');
+ renderLearn(lessonBar('Prestige rewards')+'<div class="vault" style="--accent:'+a+'"><div class="flex"><button id="tierDown" aria-label="Previous reward" '+(tier===1?'disabled':'')+'>‹</button><div><small>PRESTIGE '+level+'</small><h2>'+(tier>4?auraName:labelArt(16+i))+'</h2></div><button id="tierUp" aria-label="Next reward" '+(tier>=Math.max(4,max+1)?'disabled':'')+'>›</button></div><div class="model">'+loadout(tier>4?{aura:tier}:{aura:tier,wings:i+1,avatar:6+i})+'</div>'+(tier<=4?'<div class="passive">'+(tier===4?'∞ Infinite lives · optional':'+1 passive life')+'</div>':'')+'<p>'+(open?'Unlocked · Prestige '+x.prestige:'Prestige '+x.prestige+' / '+level+' · '+(level-x.prestige)+' levels to go')+'</p>'+bar(Math.min(x.prestige,level),level)+'</div><div class="relicGrid">'+next.map(([kind,name,on],j)=>'<button '+(!open?'disabled':'')+' aria-pressed="'+on+'"><small>'+kind+'</small><strong>'+name+'</strong>'+(j<2?'<small>'+relicText41(kind,tier)+'</small>':'')+'<em>'+(!open?'Locked':on?'Remove':'Equip')+'</em></button>').join('')+'</div>'+(open&&tier<=4?'<button id="wearSet" class="main">Equip full set</button>':'')+'<p class="sub">Win 3 bosses per prestige, or 5 from Prestige 50. Extra wins reset. After 100, every 25 levels unlocks a new eclipse aura color.</p><div id="outfit"></div>');
  $('tag').textContent='Hunter Camp';$('prev').onclick=back;
  page.querySelector('.vault').redrawLook=$('outfit').redrawLook=draw;
  $('tierDown').onclick=()=>{tier--;draw()};$('tierUp').onclick=()=>{tier++;draw()};
@@ -2912,12 +3033,16 @@ const rims38=[
  'M2 22H14V11H29V2H55L39 8H35L22 16L15 27H9L3 46Z','M148 2L163 10L177 9L191 15L200 5L209 15L223 9L237 10L252 2L222 5L208 8L200 1L192 8L178 5Z'],
  ['Eclipse',[[0,26],[3,9],[10,0],[32,0],[36,4],[43,4],[46,0],[54,0],[57,4],[64,4],[68,0],[90,0],[97,9],[100,26],[100,74],[97,91],[90,100],[68,100],[64,96],[57,96],[54,100],[46,96],[43,96],[36,100],[32,100],[10,100],[3,91],[0,74]],
  'M1 48L12 15L40 1H73L32 12L22 23L26 12L14 23L9 43L8 32Z','M124 0L151 15L175 11L186 18L200 4L214 18L225 11L249 15L276 0L252 6L219 8L205 0H195L181 8L148 6Z']
+,
+ ['Fang',[[0,4],[13,0],[17,5],[83,5],[87,0],[100,4],[97,48],[100,96],[87,100],[83,95],[17,95],[13,100],[0,96],[3,48]],'M2 6L50 0L79 10L30 8L9 31Z','M129 7L185 7L200 14L215 7H271L200 20Z'],
+ ['Citadel',[[0,25],[5,25],[5,6],[12,6],[15,0],[85,0],[88,6],[95,6],[95,25],[100,25],[100,75],[95,75],[95,94],[88,94],[85,100],[15,100],[12,94],[5,94],[5,75],[0,75]],'M2 42H20V10H48L62 0L85 3L54 16H26V48H8Z','M140 2H260L242 11L220 5L200 15L180 5L158 11Z'],
+ ['Seraph',[[0,50],[5,24],[0,0],[17,6],[23,0],[77,0],[83,6],[100,0],[95,24],[100,50],[95,76],[100,100],[83,94],[77,100],[23,100],[17,94],[0,100],[5,76]],'M1 1L69 9L92 0L63 18L20 8L48 28L10 12L32 36L20 43Z','M113 1L200 16L287 1L211 7L200 1L189 7Z']
 ];
 const tones38=[
  ['Moonstone','#bffcff','#57dcff','#255c9b'],['Emerald','#ceffb0','#38efb8','#06585c'],
  ['Solar gold','#fff7ab','#ffb838','#973b14'],['Rose','#ffe3eb','#ff81b5','#a13064'],
  ['Crimson','#ffccb0','#ff343f','#680723'],['Amethyst','#f1d6ff','#b882ff','#592998'],
- ['Void','#f892ff','#8c31fc','#1c072f'],['Silver','#ffffff','#bac9e5','#454569']
+ ['Void','#f892ff','#8c31fc','#1c072f'],['Silver','#ffffff','#bac9e5','#454569'],['Mango','#fffcb8','#ff9329','#e2364a'],['Spectral','#7cfffe','#c062ff','#4c1acb'],['Diamond','#fff','#99eeff','#885ebf']
 ];
 function rimArt38(shape,tone,id){
  const [,points,corner,trim]=rims38[shape],[,hi,base,shade]=tones38[tone];
@@ -2925,11 +3050,12 @@ function rimArt38(shape,tone,id){
  const metal='url(#'+id+')';
  const jewel=`<path fill="${metal}" d="M181 2L200 17L219 2Z"/><path d="M191 3L200 13L209 3Z" fill="${shade}"/><path d="M196 4L200 10L204 4Z" fill="${hi}"/>`;
  const band=`<path d="${corner}" fill="${metal}"/><path d="${corner}" transform="translate(400 0) scale(-1 1)" fill="${metal}"/><g transform="scale(1 .68)"><path d="${trim}" fill="${hi}"/>${jewel}</g>`;
- return `<svg class="rim38" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+ return `<svg class="rim38 ${shape===6||tone>=9?'rare41':''}" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
  <defs><linearGradient id="${id}" x2="0.62" y2="1"><stop stop-color="${hi}"/><stop offset=".23" stop-color="${base}"/><stop offset=".45" stop-color="${shade}"/><stop offset=".62" stop-color="${hi}"/><stop offset=".86" stop-color="${base}"/><stop offset="1" stop-color="${shade}"/></linearGradient></defs>
  <polygon points="${sides}" fill="none" stroke="${shade}" stroke-width="9" vector-effect="non-scaling-stroke"/>
  <polygon points="${sides}" fill="none" stroke="${metal}" stroke-width="6" vector-effect="non-scaling-stroke"/>
  <g stroke="${shade}" stroke-width="1" stroke-linejoin="round">${band}<g transform="translate(0 160) scale(1 -1)">${band}</g></g>
+ ${tone>=9||shape===6?'<polygon class="trace41" points="'+sides+'" pathLength="100" fill="none" stroke="white" stroke-width="4" stroke-dasharray="7 43"/>':''}
  <path class="glints32" fill="#fff" d="M42 0L46 5L56 6L46 8L42 16L40 8L31 6L40 5ZM356 144L359 151L369 153L359 155L356 160L353 155L343 153L353 151Z"/>
  </svg>`
 }
@@ -2938,7 +3064,7 @@ function frame38(host,look,tag){
  const [,hi,base,shade]=tones38[t];
  host.style.setProperty('--hi38',hi);host.style.setProperty('--color38',base);host.style.setProperty('--dark38',shade);
  host.style.clipPath='polygon('+rims38[r][1].map(([x,y])=>x+'% '+y+'%').join(',')+')';
- host.classList.add('framed38');
+ host.classList.add('framed38');host.dataset.rim=r;
  host.querySelector('.rim38')?.remove();
  if(host.matches('#preview33,#editPlayer')){
   const land=host.querySelector('.land36');
@@ -2948,13 +3074,28 @@ function frame38(host,look,tag){
  }
  host.insertAdjacentHTML('beforeend',rimArt38(r,t,'rim'+tag))
 }
+const goals41={
+ rim38:[[4,'10 kills',x=>x.kills>=10],[5,'5 bosses',x=>x.bosses>=5],[6,'Prestige 50',x=>x.prestige>=50]],
+ tone38:[[8,'3 pets',x=>x.pets.length>=3],[9,'Prestige 1',x=>x.prestige>=1],[10,'Prestige 100',x=>x.prestige>=100]],
+ scene36:[[4,'25 kills',x=>x.kills>=25],[5,'Prestige 25',x=>x.prestige>=25],[6,'Prestige 75',x=>x.prestige>=75]]
+};
+function lock41(key,i,x=hunter()){const g=goals41[key].find(a=>a[0]===i);return g&&!g[2](x)?g[1]:''}
 function picker38(d){
- const group=(label,key,rows,art)=>'<h3>'+label+'</h3><div class="row38 choices-'+key+'">'+rows.map((r,i)=>'<button type="button" data-card="'+key+'" value="'+i+'" aria-label="'+r[0]+'" aria-pressed="'+(d[key]===i)+'">'+art(r,i)+'</button>').join('')+'</div>';
+ const group=(label,key,rows,art)=>'<h3>'+label+'</h3><div class="row38 choices-'+key+'">'+rows.map((r,i)=>{
+  const lock=lock41(key,i);
+  return '<button type="button" data-card="'+key+'" value="'+i+'" aria-label="'+r[0]+(lock?' · '+lock:'')+'" aria-pressed="'+(d[key]===i)+'" '+(lock?'class="locked35" disabled':'')+'>'+art(r,i)+(lock?'<small>'+lock+'</small>':'')+'</button>'
+ }).join('')+'</div>';
  return group('Card shape','rim38',rims38,([name],i)=>'<span class="shape38">'+rimArt38(i,d.tone38,'sample38'+i)+'</span>'+name)+
- group('Frame color','tone38',tones38,([name,light,base,dark])=>'<span style="background:linear-gradient(135deg,'+light+','+base+' 48%,'+dark+')"></span>')+
+ group('Frame color','tone38',tones38,([name,light,base,dark])=>'<span style="background:linear-gradient(135deg,'+light+','+base+' 48%,'+dark+')"></span><small>'+name+'</small>')+
  group('Scenery','scene36',campScenes36.map(n=>[n]),([name],i)=>landscape36(i,'pick38')+'<span>'+name+'</span>')
 }
-
+function sceneArt41(n){
+ const paths=[
+ '<g fill="#281336" stroke="#ffb076" stroke-width="1.4"><path d="M110 120L192 37L212 54L237 11L304 120Z"/><path fill="#ff6a29" d="M237 11L268 66L236 34L220 54Z"/><path d="M174 116L214 70L246 117Z"/></g>',
+ '<g class="orbit41"><ellipse cx="217" cy="54" rx="94" ry="13" transform="rotate(-15 217 54)" stroke="#76fffd" stroke-width="3" fill="none"/><path fill="#0b3848" stroke="#a0ffed" d="M145 66L189 44L262 41L297 59L222 100ZM194 42V14H202V41M228 41L243 8L254 41Z"/><path d="M195 61V129M208 62V115M215 61V120" stroke="#99ffff" stroke-width="4"/></g>',
+ '<g class="orbit41">'+Array.from({length:11},(_,i)=>'<g transform="translate('+(115+i*19)+' '+(30+i*37%70)+') scale('+(i===5?2:.45+i%3*.29)+')"><path fill="#664ee4" stroke="#f2ffff" d="M0 -24L12 -4L0 25L-12 -4Z"/><path fill="#affbff" d="M0 -24L12 -4L0 5Z"/><path fill="#ffacfc" d="M-12 -4L0 25V5Z"/></g>').join('')+'</g>'];
+ return paths[n-4]
+}
 function editPlayer(returnTo){
  const finish=typeof returnTo==='function'?returnTo:()=>menu(5);
  let goingToCloset=false;
@@ -3012,7 +3153,7 @@ function editPlayer(returnTo){
  const cardPane=$('paneCard');
  function previewCard(){frame38($('preview33'),card,'profile38')}
  cardPane.querySelectorAll('[data-card]').forEach(btn=>btn.onclick=()=>{
-  const key=btn.dataset.card;
+  if(btn.disabled)return;const key=btn.dataset.card;
   card[key]=+btn.value;
   cardPane.querySelectorAll('[data-card]').forEach(b=>b.setAttribute('aria-pressed',+b.value===card[b.dataset.card]));
   if(key==='tone38')cardPane.querySelectorAll('.shape38').forEach((b,i)=>b.innerHTML=rimArt38(i,card.tone38,'sample38'+i));
@@ -3250,7 +3391,7 @@ function travel(next,ready){
  const stage=page.querySelector('.huntStage'),advance=$('advance');
  if(!stage||advance.disabled)return;
  advance.disabled=true;
- if(reduce()){next(stage);return}
+ if(reduce()){setTimeout(()=>{if(stage.isConnected)next(stage)},32);return}
  advance.textContent='On the trail…';
  const walk=()=>{
   if(!stage.isConnected)return;
@@ -3314,7 +3455,7 @@ function combat(stage,streak,slain,boss,source='hunter'){
  stage.dataset.power=type;
  const fx=document.createElement('div');fx.className='impact';fx.setAttribute('aria-hidden','true');
  const big=boss&&slain||streak>=10;
- fx.innerHTML='<b>'+(big?'✦ ':'')+'−1</b>'+(source!=='pet'&&streak>=3&&streak<7?'<i></i>':'')+(source!=='pet'&&streak>=7?'<svg viewBox="0 0 100 100"><path d="M75 1L26 51H51L20 94L83 40H56Z" stroke="#daebff" fill="#81dfef" stroke-width="3"/></svg>':'');
+ fx.innerHTML='<b>'+(big?'✦ ':'')+'−'+(boss?(stage.dataset.dmg||1):1)+'</b>'+(source!=='pet'&&streak>=3&&streak<7?'<i></i>':'')+(source!=='pet'&&streak>=7?'<svg viewBox="0 0 100 100"><path d="M75 1L26 51H51L20 94L83 40H56Z" stroke="#daebff" fill="#81dfef" stroke-width="3"/></svg>':'');
  if(slain&&(boss||hunter().wear.some(i=>i===10||i===11)||streak>=20))fx.innerHTML+=Array.from({length:13},(_,j)=>'<span style="left:'+random(98)+'%;animation-delay:'+(300+random(280))+'ms">'+(hunter().wear.includes(11)?'✿':'✧')+'</span>').join('');
  if(boss&&slain)fx.innerHTML+='<div class="treasure"><svg viewBox="0 0 72 56"><path fill="#d06e36" stroke="#301b40" stroke-width="4" d="M4 20Q4 4 19 4H53Q68 4 68 20V52H4Z"/><path stroke="#ffdb61" stroke-width="7" d="M4 25H68M14 7V50M58 7V50"/><path fill="#ffe8a3" d="M26 19H46V36H26Z"/><circle cx="36" cy="27" r="4"/></svg></div>';
  stage.append(fx);setTimeout(()=>fx.remove(),1600);
@@ -3361,7 +3502,7 @@ function strike(stage,ok,score,best){
  const src=stage.querySelector('.loot').getBoundingClientRect(),dest=count.getBoundingClientRect();
  stage.style.setProperty('--gx',dest.x-src.x-34+'px');stage.style.setProperty('--gy',dest.y-src.y-18+'px');
  stage.classList.add('won');
- setTimeout(()=>{if(stage.isConnected)award()},1130);
+ setTimeout(()=>{if(stage.isConnected)award()},1130/(+stage.dataset.speed||1));
  setTimeout(()=>burst.remove(),1200)
 }
 function beast(code){if(code>=3125)return spirit(code);
@@ -3449,7 +3590,7 @@ function petBolt(id){
  'M1 24Q11 4 40 2L16 19 28 22ZM47 24Q37 44 8 46L32 29 20 26Z','M4 9L24 2 44 9 40 32 24 46 8 32Z',
  'M24 2L31 16 47 19 35 30 38 45 24 37 10 45 13 30 1 19 17 16Z','M24 45Q-12 22 9 8Q18 3 24 14Q32 2 40 9Q59 24 24 45Z',
  'M24 2L46 24 24 46 2 24ZM24 12L13 24 24 36 35 24Z','M41 7Q5 14 32 45Q-6 44 6 15Q14 -2 41 7ZM35 12L39 21 47 25 38 29 34 38 30 29 21 25 30 21Z',
- 'M24 38Q8 37 2 9L24 23 46 9Q39 37 24 38Z'
+ 'M24 38Q8 37 2 9L24 23 46 9Q39 37 24 38Z','M28 1L6 27H21L14 46L43 17H28L37 1Z'
  ][id];
  return '<svg viewBox="0 0 48 48"><path d="'+d+'" fill="currentColor" stroke="#fff9e2" stroke-width="2.7" stroke-linejoin="round"/></svg>'
 }
@@ -3466,26 +3607,26 @@ function phaseChange(stage,hp){
 // All voices route through the existing cancellable feedback bus. No tails cross a replay.
 const familiarVoices=[
  [344,1.42,.76,1.17],[228,1.77,.75],[169,.81,1.4,.82],[412,1.16,1.33],[298,1.38,1.09,.85,1.31],[247,.66,1.52],
- [214,1.62,.8,1.44],[126,.72,1.13],[366,1.31,.71,1.21],[384,.9,1.28,1.45],[274,1.24,1.51,1.72],[145,1.73,.72,.64],[314,1.18,1.48,1.78]
+ [214,1.62,.8,1.44],[126,.72,1.13],[366,1.31,.71,1.21],[384,.9,1.28,1.45],[274,1.24,1.51,1.72],[145,1.73,.72,.64],[314,1.18,1.48,1.78],[207,1.5,.74,1.9,1.27]
 ];
 const foeVoices=[
  [123,.63,.91],[264,1.09,.65],[183,1.43,.6],[225,.72,.49],[105,1.13,.54],
  [150,1.68,.64],[84,.74,.48],[281,.8,1.28,.53],[290,1.39,1.62],[116,1.53,.67,.41]
 ];
 function paintSound(ctx,out){
- const warm=ctx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=1250;warm.Q.value=-4;warm.connect(out);
+ const warm=ctx.createBiquadFilter();warm.type='lowpass';warm.frequency.value=1250;warm.Q.value=-4;warm.connect(out);let target=warm;
  function arc(t,f,to,d,level,shape='sine',rise=.009){
   const osc=ctx.createOscillator(),g=ctx.createGain();osc.type=shape;
   osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(to,t+d*.82);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+rise);g.gain.exponentialRampToValueAtTime(.00008,t+d);
-  osc.connect(g);g.connect(warm);osc.start(t);osc.stop(t+d+.01)
+  osc.connect(g);g.connect(target);osc.start(t);osc.stop(t+d+.01)
  }
  function air(t,from,to,d,level){
   const src=ctx.createBufferSource(),noise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*d),ctx.sampleRate),data=noise.getChannelData(0);
   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/data.length)**2;
   const f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='bandpass';f.Q.value=.82;
   f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+d);
-  src.buffer=noise;g.gain.value=level;src.connect(f);f.connect(g);g.connect(warm);src.start(t)
+  src.buffer=noise;g.gain.value=level;src.connect(f);f.connect(g);g.connect(target);src.start(t)
  }
  function thud(t,heavy=false){
   const p=.94+Math.random()*.12;
@@ -3500,18 +3641,18 @@ function paintSound(ctx,out){
   const [base,...tune]=familiarVoices[id],hz=base*(.96+Math.random()*.08);
   tune.forEach((pitch,i)=>{
    const at=t+i*(power?.048:.082),f=hz*pitch;
-   arc(at,i?hz*tune[i-1]:hz,f,.14,.033,id%3===0?'triangle':'sine');
-   arc(at+.007,f*1.5,f*1.45,.087,.009)
+   arc(at,i?hz*tune[i-1]:hz,f,.14,.077,id%3===0?'triangle':'sine');
+   arc(at+.007,f*1.5,f*1.45,.087,.019)
   });
   if(power){air(t,234,810,.14,.075);arc(t+.105,hz*1.3,hz*.48,.18,.029)}
  }
  function monster(n,boss,t,attack=false){
-  const j=familyKey(n,boss),[base,...shape]=foeVoices[j];
+  const j=familyKey(n,boss),[base,...shape]=!boss&&n>=3335?[[149,1.41,.56],[321,.92,1.53,.8],[117,.61,1.27],[194,1.48,.67,.52],[233,1.25,1.5,2]][Math.floor((n-3335)/35)]:foeVoices[j];
   const hz=base*(boss?.87:1.22)*(.89+Math.random()*.22)*(1+n%9*.021);
   shape.forEach((ratio,i)=>{
    const at=t+i*(attack?.063:.074),bend=ratio*(.94+Math.random()*.12);
-   arc(at,hz*(i?shape[i-1]:1),hz*bend,.18,boss?.044:.026,'triangle',.017);
-   arc(at+.005,hz*1.49,hz*bend*1.51,.14,.014)
+   arc(at,hz*(i?shape[i-1]:1),hz*bend,.18,boss?.082:.058,'triangle',.017);
+   arc(at+.005,hz*1.49,hz*bend*1.51,.14,.029)
   });
   air(t,450,170,.22,boss?.067:.038);
   if(!attack)return;
@@ -3521,19 +3662,27 @@ function paintSound(ctx,out){
   for(let i=0;i<d;i++)arc(t+.116+i*.052,a*q,b*q,.215,.033,i%2?'triangle':'sine');
   if(boss&&j===9)arc(t+.272,305,291,.5,.036)
  }
- return {arc,air,thud,pet,monster}
+ function creature(fn,args){
+   const v=mixValue('critter');if(!v)return;
+   const destination=warm;const local=ctx.createGain();local.gain.value=v/85;local.connect(destination);
+   target=local;
+   try{fn(...args)}finally{target=destination}
+  }
+  return {arc,air,thud,pet:(...a)=>creature(pet,a),monster:(...a)=>creature(monster,a)}
 }
 function sampleCall(id,pet,boss=false,attack=false){
  if(!mixValue('fx')||document.hidden)return;
  stop();garden.unlock();if(!ac)return;
- const out=bus=ac.createGain();out.gain.value=mixValue('fx')/100;out.connect(ac.destination);
+ const out=bus=ac.createGain();out.gain.value=mixValue('fx')/100;out.connect(mixOut(ac));
  const kit=paintSound(ac,out),t=ac.currentTime+.017;
  if(pet)kit.pet(id,t,attack);else kit.monster(id,boss,t,attack)
 }
 function battleMix(ctx,out,ok,details){
  const {n,boss,source,slain,assist,blocked}=details;
  const fx=paintSound(ctx,out),t=ctx.currentTime+.012,pet=details.pet??hunter().pet;
- const hit=t+(reduce()?.054:ok?.181:.316);
+ const hit=t+(reduce()?.054:ok?.181/(+page.querySelector('.huntStage')?.dataset.speed||1):.316);
+ if(details.critical)electric41(fx,hit);
+ if(details.stunned){fx.arc(t,525,286,.26,.066);return}
  if(ok){
   if(source==='pet')fx.pet(pet,t,true);
   else{
@@ -3597,9 +3746,64 @@ function royalArt(n){
  face+helm+mirror('<g class="gaze">'+path('M89 69L124 79Q115 100 89 69Z',gem,ink,5)+path('M89 69L124 79Q115 100 89 69Z',gem,'none')+'</g>'+path('M87 55L123 73L116 61Z',light,'none'))+
  path('M130 40L139 55L130 70L121 55Z',gem)+path('M130 120L161 149L130 182L99 149Z',ink,gold)+'<g class="core" style="color:'+gem+'">'+path(heart,gem,shine,1.7)+'</g></svg>'
 }
+let artSeq41=0;
 function medal(level){
- const color=['#ffc43f','#56e6ff','#d996ff','#ff839e','#81ffb9'][Math.floor(Math.max(level-1,0)/3)%5];
- return '<svg class="medal" viewBox="0 0 80 80" role="img" aria-label="Prestige '+level+'" style="color:'+color+'"><path d="M40 4L51 25L76 30L58 48L62 73L40 62L18 73L22 48L4 30L29 25Z" stroke="#9b512a" stroke-width="6" stroke-linejoin="round" fill="currentColor"/><path d="M40 4L51 25L76 30L58 48L62 73L40 62L18 73L22 48L4 30L29 25Z" stroke="#fffaab" stroke-width="3" stroke-linejoin="round" fill="none"/><path fill="#ffffffaa" d="M40 9L40 39L10 31L31 27Z"/><path fill="#51106544" d="M40 40L58 68L40 59L22 68Z"/><text x="40" y="53" text-anchor="middle" fill="#301640" style="font:900 '+(level<10?34:level<100?27:20)+'px var(--round)">'+level+'</text></svg>'
+ const t=Math.min(4,Math.floor(level/25)),id='foil41'+(++artSeq41),c=[
+ ['#ffefad','#ffae24','#b05217'],['#eefffb','#36dbff','#185595'],['#fff4f9','#ff466e','#7f0032'],['#fffeb6','#fdab24','#5f147a'],['#f9ffff','#98faff','#7728d2']][t];
+ const star='M40 3L51 24L77 29L58 48L63 74L40 62L17 74L22 48L3 29L29 24Z';
+ const stops=t<4?[c[0],c[1],c[2],c[1],c[0]]:['#fff','#c5fcff','#7ebcff','#f3b7ff','#fff','#7bfff3','#a8b4ff','#fffbdc','#febaff'];
+ return `<svg class="medal tierStar${t}" viewBox="0 0 80 80" role="img" aria-label="Prestige ${level}" style="overflow:visible;color:${c[1]}">
+ <defs><linearGradient id="${id}" x2=".78" y2="1">${stops.map((v,j)=>'<stop offset="'+j/(stops.length-1)+'" stop-color="'+v+'"/>').join('')}</linearGradient></defs>
+ <path fill="url(#${id})" stroke="${c[2]}" stroke-width="6" stroke-linejoin="round" d="${star}"/>
+ ${t?'<path d="M40 3L40 41L29 24ZM3 29L40 41L22 48ZM17 74L40 41L40 62ZM63 74L40 41L58 48ZM77 29L40 41L51 24Z" fill="'+c[0]+'" opacity=".73"/>':''}
+ ${t>=2?'<path d="M40 3L51 24L40 41L77 29L58 48L40 41L63 74L40 62L40 41L17 74L22 48L40 41L3 29L29 24L40 41Z" fill="'+c[2]+'" fill-opacity=".29" stroke="#fff" stroke-width="1"/>':''}
+ ${t>=3?'<path d="M2 47L12 63L10 51L18 56L14 46L4 42ZM78 47L68 63L70 51L62 56L66 46L76 42Z" fill="url(#'+id+')" stroke="'+c[0]+'"/>':''}
+ <path d="${star}" fill="none" stroke="${c[0]}" stroke-width="2"/>
+ <text x="40" y="54" text-anchor="middle" font-family="${['sans-serif','system-ui','Georgia','serif','system-ui'][t]}" font-weight="1000" font-style="${t===1||t===3?'italic':'normal'}" font-size="${level>=100?29:35}" textLength="${level<10?23:level<100?44:56}" lengthAdjust="spacingAndGlyphs" stroke="#160c34" stroke-width="7" paint-order="stroke" fill="${t===4?'url(#'+id+')':'#fff'}">${level}</text>
+ ${t===4?[[9,24],[60,14],[69,64],[28,70]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><path class="shine41" style="animation-delay:-'+i*.54+'s" d="M0 -13L2 -2L10 0L2 2L0 13L-2 2L-10 0L-2 -2Z" fill="white" stroke="#87faff"/></g>').join(''):''}</svg>`
+}
+function wildName41(n){return ['Tide','Ruby','Frost','Violet','Sun','Night','Jade'][n%7]+' '+['Sawfin','Bellspire','Cinderclaw','Mooncoil','Hexwheel'][Math.floor((n-3335)/35)]}
+function wildArt41(n){
+ const k=Math.floor((n-3335)/35),r=rankOf(n),h=[188,349,220,275,35,307,155][n%7],c='hsl('+h+',78%,57%)',b='hsl('+h+',55%,25%)',g=tints[r],ink='#170f2e';
+ const p=(d,f=c)=>'<path d="'+d+'" fill="'+f+'"/>',mirror=u=>u+'<g transform="translate(240 0) scale(-1 1)">'+u+'</g>';
+ const body=[
+ ()=>p('M80 120Q51 144 8 99L28 65L5 34Q74 26 62 89L75 85L99 17L122 60L148 54L156 40L167 62L188 56L181 77L224 88L185 96L189 110L146 137L115 156Z')+p('M64 97L27 65L49 70L58 57Z M169 83L210 88L169 94Z',g)+p('M93 117Q130 145 179 109L149 142H110Z','#ffeab8'),
+ ()=>mirror(p('M115 126L112 160L85 143L62 161L49 121L29 149L14 125L63 89Z',b))+p('M17 117L44 96Q39 37 106 28L120 5L134 28Q201 36 196 96L223 117Q192 138 165 118Q120 145 75 118Q45 137 17 117Z')+p('M46 84Q120 65 194 84L186 111Q120 130 54 111Z',b)+p('M86 43L120 28L154 43L120 62Z',g),
+ ()=>mirror('<g class="ears">'+p('M83 123L31 115L8 62L22 19L45 55L68 13L74 72L51 94L90 86Z')+p('M13 60L30 82L66 63L47 92Z',g)+'</g>'+p('M72 124L41 139L22 164L28 129L63 100Z',b))+p('M55 91L85 69L95 40L119 66L150 38L157 72L185 91L167 141L120 157L74 141Z')+p('M96 127H144L120 144Z',g),
+ ()=>p('M140 119Q212 76 188 29Q235 66 211 123Q188 181 64 151Q17 129 45 79Q43 10 95 18L156 31L171 62Q194 111 119 119L92 113Q89 144 140 119Z')+p('M47 75L24 32L78 49L130 13L170 71L142 59L116 79L84 54Z',b)+p('M169 119L193 101L199 128L142 149Z',g),
+ ()=>Array.from({length:6},(_,j)=>'<g transform="rotate('+j*60+' 120 87)">'+p('M99 40L83 12L120 5L148 32L133 51Z',b)+p('M109 29L106 14L130 24Z',g)+'</g>').join('')+p('M54 87L89 32L151 32L186 87L151 142L89 142Z')+p('M66 89L120 52L175 89L120 125Z',b)
+ ][k]();
+ return '<svg class="beast wild41" viewBox="0 0 240 180" role="img" aria-label="'+wildName41(n)+'"><g stroke="'+ink+'" stroke-width="4" stroke-linejoin="round">'+mirror('<ellipse class="foot" cx="88" cy="151" rx="17" ry="11" fill="'+b+'"/>')+'<g class="bodyRig">'+body+mirror('<g class="eye41"><ellipse cx="97" cy="96" rx="12" ry="14" fill="'+ink+'"/><circle cx="99" cy="96" r="6" stroke="none" fill="'+g+'"/><circle cx="95" cy="92" r="3" fill="white" stroke="none"/></g>')+Array.from({length:r+1},(_,i)=>'<circle cx="'+(120+(i-r/2)*10)+'" cy="73" r="4" fill="'+g+'" stroke-width="2"/>').join('')+'</g></g></svg>'
+}
+function accelerate41(stage){
+ const v=+stage.dataset.speed;
+ if(reduce()||!(v>1)||!stage.getAnimations)return;
+ requestAnimationFrame(()=>{if(stage.isConnected)for(const a of stage.getAnimations({subtree:true})){
+ const time=a.effect?.getTiming();if(time&&time.iterations!==Infinity&&time.duration<=1400&&a.playbackRate===1)a.playbackRate=v
+ }})
+}
+function electric41(fx,t){
+ fx.arc(t,151,42,.28,.14,'triangle');
+ for(let i=0;i<7;i++){
+  const s=t+i*.018+Math.random()*.009;
+  fx.air(s,460+Math.random()*750,210,.06,.23);fx.arc(s,227+Math.random()*330,89,.047,.047,'sawtooth')
+ }
+ fx.arc(t+.13,798,784,.48,.08);fx.arc(t+.145,1181,1175,.36,.028)
+}
+function flash41(stage,mult){
+ const id='arc41'+(++artSeq41);
+ const rays=Array.from({length:11},(_,i)=>{
+  const a=i*.571+Math.random()*.32;
+  let path='M277 105';
+  for(let j=1;j<=9;j++){
+   let radius=j*(15+i%3*6),z=(Math.random()-.5)*36;
+   path+='L'+Math.round(277+Math.cos(a)*radius-Math.sin(a)*z)+' '+Math.round(105+Math.sin(a)*radius+Math.cos(a)*z)
+  }
+  return '<path d="'+path+'" stroke="#ff172d" stroke-width="9"/><path d="'+path+'" stroke="#06000c" stroke-width="5"/>'
+ }).join('');
+ const shade=document.createElement('div');shade.className='shade41';document.body.append(shade);setTimeout(()=>shade.remove(),620);
+ const layer=sceneFx(stage,'black41','<svg viewBox="0 0 400 200" preserveAspectRatio="none"><g class="bolt41" fill="none">'+rays+'</g><path id="'+id+'" d="M175 67Q258 8 379 48" fill="none"/><text class="word41"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle">CRITICAL!</textPath></text></svg>',1090);
+ stage.animate([{transform:'none'},{transform:'translate(-4px,2px) scale(1.02)',filter:'blur(1.4px)'},{transform:'translate(4px,-3px)'},{transform:'translate(-2px,1px)'},{transform:'none'}],{delay:146,duration:206});
 }
 const milestones=[1,25,50,75,100];
 const lifebonus=id=>id>=53&&id<=57?goods[id][5]:[1,2,3,5][id-26]||0;
@@ -3608,14 +3812,15 @@ const gift=id=>id>=37&&id<=41?milestones[id-37]:0;
 const gearId=(x,type)=>x.wear.find(i=>goods[i][0]===type);
 const passive=x=>milestones.slice(0,4).filter(v=>x.prestige>=v).length;
 const endless=x=>x.prestige>=100&&x.infinite!==false;
-const stock=x=>endless(x)?Infinity:1+passive(x)+lifebonus(gearId(x,'Charm'))+lifebonus(gearId(x,'Outfit'));
-const bladePower=x=>slashes(gearId(x,'Sword'));
+const stock=x=>endless(x)?Infinity:1+buff41(x).life+passive(x)+lifebonus(gearId(x,'Charm'))+lifebonus(gearId(x,'Outfit'));
+const bladePower=x=>slashes(gearId(x,'Sword'))+buff41(x).slash;
 const coins=n=>Math.round(n*100)/100;
 function powerLabel(i){
+ if(stone41(i))return '<strong class="power">'+stone41(i)[2]+'</strong>';
  const n=lifebonus(i),s=slashes(i);
  return n?'<strong class="power">+ '+n+(n===1?' life':' lives')+'</strong>':s?'<strong class="power">'+s+' auto-slash'+(s===1?'':'es')+'</strong>':''
 }
-function charm(i){
+function charm(i){if(stone41(i))return stoneArt41(i);
  const j=i-26,c=['#fe5352','#27d6d6','#ff72c0','#ab6aff'][j];
  return '<svg viewBox="0 0 110 100" class="jewel"><g stroke="#462036" stroke-width="3"><path fill="#ffc441" d="M50 94L10 51L3 19L27 33L55 4L83 33L107 19L100 51L60 94Z"/><path fill="#863431" d="M55 89L21 57L21 35L55 17L89 35L89 57Z"/><path fill="'+c+'" stroke="#ffe488" d="M55 79L25 49C13 26 44 20 55 39C66 20 97 26 85 49Z"/></g><path fill="#ffffffae" d="M27 43Q31 26 46 35L35 39L30 49Z"/><path fill="#2d0b3633" d="M55 76L82 48L57 57Z"/><text x="55" y="59" text-anchor="middle" style="font:21px var(--round)" fill="white" stroke="#46132d" stroke-width="3" paint-order="stroke">'+lifebonus(i)+'</text></svg>'
 }
@@ -3629,20 +3834,20 @@ function journey(x){
  return '<section class="roadmap"><div class="flex"><strong>Prestige path</strong><small>'+x.bosses+' boss wins</small></div>'+milestones.map((v,j)=>'<button data-tier="'+j+'" class="'+(v<=x.prestige?'reached':'')+'"><span>'+borderArt(37+j)+'<b>'+v+'</b></span><span><strong>'+['First light','Storm Chaser','Crimson Ronin','Seraph of Sound','Void Sovereign'][j]+'</strong><small>'+ (j===0?'Gold frame': 'Full set + frame')+' · '+(v<=x.prestige?'Unlocked':Math.max(0,v*3-x.bosses)+' wins left')+'</small></span><em>'+(j===4?'∞ lives':'+1 life')+'</em></button>').join('')+'<p>Life bonuses stay active without gear. Each milestone grants one bonus, even if you wear the whole set.</p></section>'
 }
 function prestigeRoom(){
- const x=hunter(),v=x.prestige,need=3*(v+1),ready=x.bosses>=need;
- openSheet('Hunter prestige','<section class="ascend center">'+medal(v)+'<h2>Prestige '+v+'</h2><p>3 boss wins per level · Extra wins carry over</p>'+bar(Math.min(3,x.bosses-v*3),3)+'<p class="resetText">Prestiging resets your gem balance to zero.</p><button class="main" id="rise" '+(ready?'':'disabled')+'>'+(ready?'Prestige to '+(v+1)+' →':need-x.bosses+' more boss wins')+'</button>'+(v>=100?'<label class="line flex">Infinite lives<input id="infinite" type="checkbox" class="toggle" '+(endless(x)?'checked':'')+'></label>':'')+'</section>'+journey(x)+'<button id="relicLink">View reward wardrobe</button><button class="ghost" id="dismissRank">Back to camp</button>');
+ const x=hunter(),v=x.prestige,need=bossGoal41(x),wins=bossWins41(x),ready=wins>=need;
+ openSheet('Hunter prestige','<section class="ascend center">'+medal(v)+'<h2>Prestige '+v+'</h2><p>'+wins+' / '+need+' bosses · Resets each prestige</p><p>3 wins per level, 5 from Prestige 50. Extra wins don’t carry over.</p>'+bar(wins,need)+'<p class="resetText">Prestiging resets your gem balance to zero.</p><button class="main" id="rise" '+(ready?'':'disabled')+'>'+(ready?'Prestige to '+(v+1)+' →':need-wins+' more boss wins')+'</button>'+(v>=100?'<label class="line flex">Infinite lives<input id="infinite" type="checkbox" class="toggle" '+(endless(x)?'checked':'')+'></label>':'')+'</section>'+journey(x)+'<button id="relicLink">View reward wardrobe</button><button class="ghost" id="dismissRank">Back to camp</button>');
  if($('infinite'))$('infinite').onchange=()=>{x.infinite=$('infinite').checked;save();lodge()};
  modal.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{closeSheet();const t=+b.dataset.tier;if(!t)shopFrame();else wardrobe(lodge,t)});
  $('relicLink').onclick=()=>{closeSheet();wardrobe()};$('dismissRank').onclick=closeSheet;
  $('rise').onclick=()=>{
- if(x.prestige!==v||x.bosses<need)return;
- openSheet('Confirm prestige','<section class="ascend center">'+medal(v+1)+'<h2>Prestige to '+(v+1)+'?</h2><p class="resetText">You will lose all '+x.wallet+' gems. Your balance will be 0.</p><p>All items, cosmetics, records, lessons and extra boss wins stay yours. This reset is permanent.</p><button id="cancelRise" class="main">Keep my gems</button><button id="confirmRise">Yes, reset gems &amp; prestige</button></section>');
+ if(x.prestige!==v||bossWins41(x)<need)return;
+ openSheet('Confirm prestige','<section class="ascend center">'+medal(v+1)+'<h2>Prestige to '+(v+1)+'?</h2><p class="resetText">You will lose all '+x.wallet+' gems. Your balance will be 0.</p><p>All items, cosmetics, records, lessons and lifetime stats stay yours. Boss progress resets to zero. This reset is permanent.</p><button id="cancelRise" class="main">Keep my gems</button><button id="confirmRise">Yes, reset gems &amp; prestige</button></section>');
  $('cancelRise').onclick=prestigeRoom;
  $('confirmRise').onclick=()=>{
- if(x.prestige!==v||x.bosses<need)return;
- const previous=x.wallet;x.wallet=0;x.prestige++;
+ if(x.prestige!==v||bossWins41(x)<need)return;
+ const previous=x.wallet;x.wallet=0;x.prestige++;x.roundWins=0;
  if(milestones.includes(x.prestige))x.owned.push(37+milestones.indexOf(x.prestige));
- save();if(!saved){x.wallet=previous;if(milestones.includes(x.prestige))x.owned.pop();x.prestige--; $('confirmRise').textContent='Save failed · Retry reset';return}
+ save();if(!saved){x.wallet=previous;if(milestones.includes(x.prestige))x.owned.pop();x.prestige--;x.roundWins=wins; $('confirmRise').textContent='Save failed · Retry reset';return}
  closeSheet();lodge();prestigeRoom();
  const panel=modal.querySelector('.ascend');panel.querySelector('h2').textContent='★ Prestige '+x.prestige+' earned!';
  if(!reduce())panel.querySelector('svg').animate([{transform:'scale(.45) rotate(-65deg)'},{transform:'scale(1.24) rotate(8deg)'},{transform:'none'}],{duration:620});
@@ -3728,8 +3933,8 @@ function crest(i){
 function nameClass(x){const i=gearId(x,'Nameplate');return i?'etched np'+i:''}
 function plateArt(i){return '<span class="etched np'+i+'">Aa</span>'}
 const spiritNames=['Mochi','Snapcap','Bellwing','Gargoyle','Dirge'];
-function spiritName(n){let v=n-3125;return ['Fern','Sun','Ash','Mist','Snow','Ink','Dusk'][n%7]+['','lit','song','fall','bloom','veil'][Math.floor(v/35)]+' '+spiritNames[rankOf(n)]}
-function spirit(n){
+function spiritName(n){if(n>=3335)return wildName41(n);let v=n-3125;return ['Fern','Sun','Ash','Mist','Snow','Ink','Dusk'][n%7]+['','lit','song','fall','bloom','veil'][Math.floor(v/35)]+' '+spiritNames[rankOf(n)]}
+function spirit(n){if(n>=3335)return wildArt41(n);
  const k=rankOf(n),v=Math.floor((n-3125)/35),c=['#8dffa7','#ffb552','#6bf3ff','#ff365d','#cb85ff'][k],b=['#51956d','#b73943','#4851ac','#391a38','#150f29'][k],gem=['#88f4c8','#ffd173','#f78982','#87d8ff','#e7edff','#ec8fff','#ae91ff'][n%7];
  const pair=s=>s+'<g transform="translate(240 0) scale(-1 1)">'+s+'</g>';
  const wing=['M118 52Q37 56 54 13Q96 4 118 52','M121 15Q45 8 29 83L87 67 120 89Z','M79 84Q-8 -10 19 102L43 93 34 138Q72 126 79 84','M92 98L6 40 27 120 44 97 66 140ZM92 70Q36 28 66 5L102 53','M88 61Q24 61 34 3Q-2 61 58 90L15 71 34 123 73 149Z'][k];
@@ -3743,6 +3948,77 @@ function fittingCard(x,id){
  const preview={...x,avatar,wear:slot==='Avatar'?x.wear:[...x.wear.filter(n=>goods[n][0]!==slot),id]};
  const lives=y=>endless(y)?'∞':stock(y);
  return '<section class="tradeLook" data-item="'+id+'"><div id="mirror" class="'+equipClass(preview)+'">'+loadout(preview)+'</div><div id="fitName">'+badgeName(preview,avatar)+'</div></section><div class="tradeStats"><span>♥ Lives　'+lives(x)+' → '+lives(preview)+'</span><span>⚔ Auto-slashes　'+bladePower(x)+' → '+bladePower(preview)+'</span></div>'
+}
+
+const stones41=[
+ ['Amber lure',2500,'10% Legendary',10],['Siren compass',5500,'20% Legendary',20],['Phoenix beacon',10000,'35% Legendary',35],['Crown of the hunt',20000,'50% Legendary',50],
+ ['Miner’s prism',2500,'+15% gems',0,15],['Star mine',5500,'+30% gems',0,30],['Dragon hoard',10000,'+50% gems',0,50],['Midas sun',20000,'+100% gems',0,100]
+];
+function stone41(i){return stones41[i-(goods.length-stones41.length)]}
+function stoneArt41(i){
+ const j=i-goods.length+8,c=['#82fadc','#79c6ff','#fa61cf','#ffe35d'][j%4];
+ return '<svg class="jewel" viewBox="0 0 100 100"><path stroke="'+c+'" stroke-width="4" fill="#221340" d="M50 4L66 21L94 17L82 54L90 69L50 96L10 69L18 54L6 17L34 21Z"/><path fill="'+c+'" d="'+(j<4?'M10 48Q50 3 90 48Q50 96 10 48ZM50 25Q21 50 50 73Q79 50 50 25Z':'M14 40L32 21H68L86 40L50 82Z')+'"/><path stroke="#fff" stroke-width="3" fill="none" d="'+(j<4?'M50 37L54 48L50 60L46 48Z':'M14 40H86M32 21L50 82L68 21')+'"/>'+Array.from({length:1+j%4},(_,k)=>'<circle cx="'+(50+(k-j%4/2)*11)+'" cy="13" r="4" fill="#fff3bb"/>').join('')+'</svg>'
+}
+function bossGoal41(x){return x.prestige>=50?5:3}
+function bossWins41(x){return Math.min(bossGoal41(x),x.roundWins??Math.max(0,x.bosses-3*x.prestige))}
+const sigBuffs41=[
+ ['gem',10],['rare',5],['cool',30],['life',1],['slash',1],['crit',25],['boss',40],
+ ['gem',25],['rare',12],['cool',30],['life',1],['slash',1],['crit',50],['damage',1],
+ ['rare',10],['boss',60],['cool',30],['crit',40],['gem',50],
+ ['damage',1],['boss',100],['crit',75],['rare',20]
+];
+function sigText41(i){
+ const [k,n]=sigBuffs41[i];return {gem:'+'+n+'% gems',rare:'+'+n+'% Legendary chance',cool:'30% shorter pet cooldown',life:'+1 life',slash:'+1 auto-slash',crit:'+'+n+'% critical gems',boss:'+'+n+'% boss gems',damage:'+1 boss damage'}[k]
+}
+function relicText41(kind,i){return kind==='Wings'?'+'+i*10+'% attack speed':['','Stun on first miss','+25% gems','+50% boss gems · stun on first miss','Infinite lives · toggle in Prestige'][Math.min(4,i)]}
+function buff41(x){
+ const z={life:0,slash:0,damage:0,crit:0,gem:0,rare:0,boss:0,cool:0,speed:1+(x.wings||0)*.1,stun:[1,3].includes(x.aura)};
+ const sig=sigBuffs41[x.sigil],ch=stone41(gearId(x,'Charm'));
+ if(sig)z[sig[0]]=sig[1];
+ z.gem+=(ch?.[4]||0)+(x.aura===2?25:0);
+ if(x.aura===3)z.boss+=50;
+ z.rare=Math.min(100,z.rare+(ch?.[3]||0)+(x.pet===12?15:0)||1);
+ return z
+}
+function loot41(base,b,boss,shiny,gold,level,mult){
+ return coins(base*(gold?2:1)*(1+.25*level)*(shiny?3:1)*(1+b.gem/100)*(boss?1+b.boss/100:1)*mult*(mult>1?1+b.crit/100:1))
+}
+function berryBar41(nest){
+ const v=campaign(),x=hunter();
+ const bar=document.createElement('div');bar.className='berries41';
+ bar.innerHTML='<strong>🍓 '+v.foods+' berries</strong><input type="number" inputmode="numeric" aria-label="Berries to sell" min="1" max="'+v.foods+'" value="1"><button>Sell</button><small>1 berry = 1 gem · '+x.wallet+' gems</small>';
+ nest.before(bar);
+ const btn=bar.querySelector('button'),count=bar.querySelector('input');
+ (count.oninput=()=>btn.disabled=!count.checkValidity()||!count.value)();
+ btn.onclick=()=>{
+  const n=+count.value;if(!Number.isInteger(n)||n<1||n>v.foods||$('hatch')?.textContent==='Hatching…')return;
+  const old=x.wallet;v.foods-=n;x.wallet=coins(x.wallet+n);save();
+  if(!saved){v.foods+=n;x.wallet=old;bar.lastChild.textContent='Save failed · berries kept';return}
+  hatchery($('collection').getAttribute('aria-pressed')==='true')
+ }
+}
+function turnPet41(talent,cool){
+ const size={slash:1,twin:2,triple:3}[talent]||0;
+ const clock={pending:0,wait:0,turns:0};
+ function roll(){
+  if(clock.pending||clock.wait)return;
+  if(talent==='luck'){clock.wait=cool(3);clock.pending=+!!random(2)}
+  else if(talent==='storm')clock.pending=+(random(100)<30);
+  else clock.pending=size
+ }
+ clock.step=fromPet=>{
+  clock.turns++;
+  if(fromPet)clock.pending--;
+  if(size&&fromPet){if(!clock.pending)clock.wait=cool(10);return}
+  clock.wait=Math.max(0,clock.wait-1);roll()
+ };
+ roll();return clock
+}
+function trailInfo41(x){
+ const b=buff41(x),gold=x.pet===10,level=x.pet<0?0:evolution(campaign(x).bond[x.pet]);
+ const info=[x.pet>=0?petBook[x.pet][0]+' · +'+25*level+'% evolution gems':'',gold?'2× pet gems':'',b.gem?'+'+b.gem+'% bonus gems':'',b.crit?'+'+b.crit+'% critical gems':'',b.boss?'+'+b.boss+'% boss gems':'',b.damage?'+1 boss damage':'',b.stun?'First miss stuns':'',b.cool?'30% shorter pet cooldown':'',x.wings?'+'+x.wings*10+'% attack speed':''].filter(Boolean);
+ const table=rarity.map((r,j)=>'<div class="line flex" style="color:'+tints[j]+'"><span>'+r+' · '+(j===4?b.rare:coins(odds[j]*(100-b.rare)/99))+'%</span><small>'+loot41(drops[j],b,false,false,gold,level,1)+' gems</small></div>').join('');
+ return '<div class="perks41">'+info.map(t=>'<span>'+t+'</span>').join('')+'</div><p>Current drops per monster, before critical bonuses. Shiny monsters and bosses pay 3×.</p>'+table
 }
 
 const goods=[
@@ -3759,7 +4035,7 @@ const goods=[
  ['Charm','Heart of Ash',2500,'','heart1'],['Charm','Tidal heart',5500,'','heart2'],['Charm','Rose heart',10000,'','heart3'],['Charm','Immortal heart',20000,'','heart5'],
  ['Sword','Frostbite',200,'','hit1'],['Sword','Hellsplitter',500,'','hit2'],['Sword','Nightfall',5000,'','hit3'],
  ['Frame','Mint halo',35,'','circle'],['Frame','Copper crest',90,'','hex'],['Frame','Glacier',220,'','iceframe'],['Frame','Ruby guard',650,'','ruby'],
- ['Frame','First light',0,'','firstFrame'],['Frame','Thunder seal',0,'','stormFrame'],['Frame','Crimson crest',0,'','redFrame'],['Frame','Sun throne',0,'','sunFrame'],['Frame','Void crown',0,'','voidFrame'],...vaultStock
+ ['Frame','First light',0,'','firstFrame'],['Frame','Thunder seal',0,'','stormFrame'],['Frame','Crimson crest',0,'','redFrame'],['Frame','Sun throne',0,'','sunFrame'],['Frame','Void crown',0,'','voidFrame'],...vaultStock,...stones41.map(([name,cost],i)=>['Charm',name,cost,'','stone'+i])
 ];
 const honors=[
  ['Tone Deaf','Miss your first encounter.',x=>x.first>0],
@@ -3784,27 +4060,28 @@ const honors=[
  ['Wildhearted','Hatch 5 different pets.',x=>x.pets.length>=5],
  ['Stage Legend','Finish 20 lessons.',x=>db.course?.done?.length>=20],
  ['Spirit Walker','Defeat a new spirit.',x=>Object.entries(x.seen).some(([id,v])=>+id>=3125&&v[1])],
- ['Chapel Hunter','Defeat an epic Gargoyle.',x=>Object.entries(x.seen).some(([id,v])=>+id>=3125&&rankOf(+id)===3&&v[1])],
- ['The Undertaker','Defeat a legendary Dirge.',x=>Object.entries(x.seen).some(([id,v])=>+id>=3125&&rankOf(+id)===4&&v[1])],
+ ['Chapel Hunter','Defeat an epic Gargoyle.',x=>Object.entries(x.seen).some(([id,v])=>+id>=3125&&+id<3335&&rankOf(+id)===3&&v[1])],
+ ['The Undertaker','Defeat a legendary Dirge.',x=>Object.entries(x.seen).some(([id,v])=>+id>=3125&&+id<3335&&rankOf(+id)===4&&v[1])],
  ['Cathedral of Ash','Own Black requiem, Last rites and Hollow moon.',x=>[52,57,61].every(i=>x.owned.includes(i))]
 
 ];
 function longest(x){return Math.max(0,...Object.entries(db.records||{}).filter(([k])=>k.startsWith('hunt-')).map(e=>e[1]),...Object.values(x.best))}
 const petTiers=['Common','Rare','Epic','Mythical'],petOdds=[60,29,10,1],petColors=['#96eed0','#6bcaff','#e3a0ff','#ffda68'];
 const petBook=[
- ['Sprig',0,'slash','Leaf cutter','Adds one slash every 10 turns.'],
- ['Pogo',0,'slash','Hop strike','Adds one slash every 10 turns.'],
- ['Pipkin',0,'slash','Shell bash','Adds one slash every 10 turns.'],
+ ['Sprig',0,'slash','Leaf cutter','Starts with one slash. Recharges after 10 turns.'],
+ ['Pogo',0,'slash','Hop strike','Starts with one slash. Recharges after 10 turns.'],
+ ['Pipkin',0,'slash','Shell bash','Starts with one slash. Recharges after 10 turns.'],
  ['Lumen',1,'hint','Whisper','Get a clue once every 10 turns.'],
  ['Riff',1,'swap','Remix','Swap the question for a new one once every 10 turns.'],
  ['Inky',1,'cut','Ink blot','Hide 30% of wrong choices, rounded to the nearest option, once every 10 turns.'],
- ['Scythe',2,'twin','Twin blades','Adds two slashes every 10 turns.'],
+ ['Scythe',2,'twin','Twin blades','Starts with two slashes. Recharges after 10 turns.'],
  ['Bastion',2,'guard','Aegis','Blocks a miss, then recharges for 10 turns.'],
  ['Jinx',2,'luck','Coin flip','Every 3 turns, a 50% chance of one extra slash.'],
  ['Sola',2,'heal','Second wind','Revives you with up to two lives once per hunt.'],
  ['Aurelion',3,'gold','Midas touch','Doubles all hunt gem drops, including boss chests.'],
- ['Noctyra',3,'triple','Eclipse fang','Adds three guaranteed slashes every 10 turns.'],
- ['Seraphel',3,'rebirth','Rebirth','Restores all your lives on defeat once per hunt.']
+ ['Noctyra',3,'triple','Eclipse fang','Starts with three guaranteed slashes. Recharges after 10 turns.'],
+ ['Seraphel',3,'rebirth','Rebirth','Restores all lives once per hunt. At least 15% Legendary encounters.'],
+ ['Voltra',3,'storm','Storm pulse','30% chance to slash each turn, including automatic turns.']
 ];
 function petArt(i){
  const ink='#160e32',gold='#ffcf57',ivory='#fff5d7';
@@ -3828,6 +4105,7 @@ function petArt(i){
  case 9:d=M('<g class="petWing">'+ P('M52 95Q5 83 6 48L42 56Q6 19 29 16L58 41Z','#ff9350')+'</g>')+O(60,65,34,ivory)+P('M47 48Q32 23 66 4Q57 23 82 22L68 45Z','#ff7043')+cute(45,66)+P('M60 109Q29 86 50 84L60 90L69 84Q92 86 60 109','#ff465c');break;
  case 10:d=O(60,54,47,'#9d4519',gold)+O(60,54,40,'#50284b','#fff49c')+M('<g class="petWing">'+ P('M41 83L12 62L1 17L39 42L20 6L57 28Z',gold)+P('M39 59L12 35L20 58L44 73Z','#ff8c1b')+'</g>')+P('M60 16L96 44L86 85L60 111L34 85L24 44Z','#ffb625')+M('<g class="petLid">'+ P('M31 48L56 61L44 69Z',ink)+'</g>')+P('M60 14L71 34L60 53L49 34Z','#8ffffb')+P('M47 73H73L60 96Z',ivory)+star(60,32)+star(20,84)+star(102,15);break;
  case 11:d=M('<g class="petWing">'+ P('M51 90L31 103L29 76L5 86L13 56L2 28L36 38L22 3L57 32Z','#331042','#c54bff')+P('M31 62L12 37L48 54L35 16L59 43Z','#8627fa','none')+'</g>')+P('M60 8L78 42L99 33L90 77L60 111L30 77L21 33L42 42Z','#120d26','#da84ff')+M('<g class="petLid">'+ P('M29 49L55 61L50 71L37 65Z','#ff3bb9','none')+'</g>'+P('M40 76L53 82L49 95Z',ivory))+star(60,38,13)+star(16,91,7)+star(106,23,8);break;
+ case 13:d=O(60,58,48,'#160e39','#4bdefe')+M('<g class="petWing">'+P('M51 81L23 106L26 78L3 87L15 62L1 27L30 42L14 7L57 35Z','#473091','#52f9ff')+P('M7 33L34 54L24 55L48 75L12 54L20 53Z','#c5fffc','none')+'</g>')+P('M60 15L74 44L101 32L88 84L60 109L32 84L19 32L46 44Z','#121331','#ae71ff')+M('<g class="petLid">'+P('M29 51L54 63L43 71Z','#61ffff','none')+'</g>'+P('M48 79L53 91L55 79Z',ivory))+P('M65 3L47 37H58L53 56L76 26H64L74 3Z',gold)+star(99,87)+star(21,18);break;
  case 12:d=O(60,42,35,'#72328e','#ffdf88')+M('<g class="petWing">'+ P('M53 94Q10 94 4 57L23 64Q3 49 4 19L34 40L21 5Q50 24 58 47Z','#fff6e7','#d68944')+P('M57 96L15 64L40 71L18 42L51 63Z','#ffaadd','none')+'</g>')+P('M60 10L72 35Q110 66 60 112Q10 66 48 35Z','#ff7189','#ffe494')+P('M60 35Q90 58 60 91Q30 58 60 35Z',ivory)+M('<g class="petLid">'+ P('M45 55L56 60L48 64Z',ink)+'</g>')+star(60,22,14)+star(60,83,14)+star(14,22,8)+star(103,90,8)
  }
  return '<svg class="familiar" viewBox="0 0 120 120" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">'+d+'</svg>'
@@ -3843,7 +4121,7 @@ function petBuddy(i=hunter().pet){
 function petChime(tier,crack=false,id=-1){
  stop();garden.unlock();const ctx=ac,v=mixValue('fx');if(!ctx||!v)return;
  const notes=crack?[43,48,55]:[[55,62,67],[55,59,62,69],[48,55,60,64,67],[48,55,60,64,67,71,74,79]][tier];
- bus=ctx.createGain();bus.gain.value=v/100;bus.connect(ctx.destination);
+ bus=ctx.createGain();bus.gain.value=v/100;bus.connect(mixOut(ctx));
  if(id>=0)paintSound(ctx,bus).pet(id,ctx.currentTime+.24);
  notes.forEach((n,k)=>voice(ctx,bus,n,ctx.currentTime+.025+k*(crack?.21:.104),crack?.26:.65,.13,k%2,75))
 }
@@ -3852,7 +4130,7 @@ function hatchery(journal=false){
  renderLearn(lessonBar('Pet sanctuary')+'<div class="flex petTabs"><button id="nursery" aria-pressed="'+!journal+'">Hatchery</button><button id="collection" aria-pressed="'+journal+'">Pet bestiary</button></div><div id="nest"></div>');
  $('prev').onclick=lodge;$('tag').textContent='Hunter Camp';
  $('nursery').onclick=()=>hatchery();$('collection').onclick=()=>hatchery(true);
- const nest=$('nest');
+ const nest=$('nest');berryBar41(nest);
  const tabs=locked=>{$('nursery').disabled=$('collection').disabled=$('prev').disabled=locked};
  function equip(id){x.pet=x.pet===id?-1:id;save()}
  function action(i){return x.pet===i?'Unequip':'Equip '+petBook[i][0]}
@@ -3861,7 +4139,7 @@ function hatchery(journal=false){
  return '<div class="petInfo" style="--shine:'+petColors[t]+'"><small>'+petTiers[t]+'</small><h2>'+name+'</h2><strong>'+skill+'</strong><p>'+desc+'</p></div>'
  }
  if(journal){
- nest.innerHTML='<div class="flex"><h2>Pet bestiary</h2><strong>'+x.pets.length+' / '+petBook.length+'</strong></div>'+bar(x.pets.length,petBook.length)+'<p class="sub">Tap a pet to see its talent. One equipped pet fights beside you. Every submitted answer counts as one turn.</p>'+petTiers.map((name,t)=>'<h3 style="color:'+petColors[t]+'">'+name+' · '+petOdds[t]+'%</h3><div class="petShelf">'+petBook.map(([label,tier,,skill],i)=>t===tier?'<button class="'+(x.pets.includes(i)?'':'locked35')+'" data-pet="'+i+'" style="--shine:'+petColors[t]+'" aria-pressed="'+(x.pet===i)+'">'+petLook(i)+'<strong>'+(campaign().pets.includes(i)?'✦ ':'')+label+'</strong><small>'+skill+'</small><em>'+(x.pet===i?'Equipped':x.pets.includes(i)?'Owned':'Undiscovered')+'</em></button>':'').join('')+'</div>').join('');
+ nest.innerHTML='<div class="flex"><h2>Pet bestiary</h2><strong>'+x.pets.length+' / '+petBook.length+'</strong></div>'+bar(x.pets.length,petBook.length)+'<p class="sub">Tap a pet to see its talent. One equipped pet fights beside you. Answers, weapon strikes and pet attacks all count as turns. Evolutions give +25% and +50% gems.</p>'+petTiers.map((name,t)=>'<h3 style="color:'+petColors[t]+'">'+name+' · '+petOdds[t]+'%</h3><div class="petShelf">'+petBook.map(([label,tier,,skill],i)=>t===tier?'<button class="'+(x.pets.includes(i)?'':'locked35')+'" data-pet="'+i+'" style="--shine:'+petColors[t]+'" aria-pressed="'+(x.pet===i)+'">'+petLook(i)+'<strong>'+(campaign().pets.includes(i)?'✦ ':'')+label+'</strong><small>'+skill+'</small><em>'+(x.pet===i?'Equipped':x.pets.includes(i)?'Owned':'Undiscovered')+'</em></button>':'').join('')+'</div>').join('');
  nest.querySelectorAll('[data-pet]').forEach(el=>el.onclick=()=>{
  const i=+el.dataset.pet,t=petBook[i][1],at=window.scrollY;
  openSheet('Pet bestiary','<div class="petBio" style="--shine:'+petColors[t]+'">'+petLook(i)+card(i)+'<p class="sub">Hatch chance · '+petOdds[t]+'% ÷ '+petBook.filter(a=>a[1]===t).length+' '+petTiers[t]+' pets</p>'+(x.pets.includes(i)?'<button class="main" id="partner">'+action(i)+'</button>':'<p>Undiscovered</p>')+'</div>');
@@ -3892,7 +4170,7 @@ function hatchery(journal=false){
  if(found)journeyPet.pets.push(i);
  const prev=x.wallet,last=x.pet;
  x.wallet=coins(prev-50+refund);
- if(!dupe){x.pets.push(i);if(x.pets.length===1)x.pet=i}
+ if(!dupe)x.pets.push(i)
  save();
  if(!saved){x.wallet=prev;x.pet=last;if(found)journeyPet.pets.pop();if(!dupe)x.pets.pop();tabs(false);status();result.textContent='Could not save. Your gems were returned.';return}
  go.textContent='Hatching…';result.textContent='';box.className='cracking';box.innerHTML=egg;box.style.removeProperty('--shine');
@@ -3922,15 +4200,16 @@ function campaign(x=hunter()){
   const clears=Array(7).fill(0);
   for(let [code,row] of Object.entries(x.seen))clears[+code%7]+=row[1];
   for(let [code,row] of Object.entries(x.royals))clears[(+code%3125)%7]+=row[1];
-  x.voyage={clears,rift:Array(7).fill(0),gates:[0,0,0,0],wins:[0,0,0,0],bond:Array(13).fill(0),form:Array(13).fill(-1),petting:Array(13).fill(1),foods:0,shiny:[],royal:[],pets:[],plain:[],master:{},chords:0,melodies:0,perfect:0,critical:0,land:0,dark:false};
+  x.voyage={clears,rift:Array(7).fill(0),gates:[0,0,0,0],wins:[0,0,0,0],bond:Array(petBook.length).fill(0),form:Array(petBook.length).fill(-1),petting:Array(petBook.length).fill(1),foods:0,shiny:[],royal:[],pets:[],plain:[],master:{},chords:0,melodies:0,perfect:0,critical:0,land:0,dark:false};
  }
  return x.voyage
 }
 function verifyVoyage(x,map,int,check){
  const v=x.voyage;if(v===undefined){check(x.sigil===undefined||x.sigil===-1);return}
  check(map(v));const nums=(k,len,max)=>check(Array.isArray(v[k])&&v[k].length===len&&v[k].every(n=>int(n,max)));
- nums('clears',7);nums('rift',7);nums('gates',4,1);nums('wins',4);nums('bond',13);nums('petting',13,1);
- check(Array.isArray(v.form)&&v.form.length===13&&v.form.every((n,i)=>n===-1||int(n,evolution(v.bond[i]))));
+ nums('clears',7);nums('rift',7);nums('gates',4,1);nums('wins',4);if(['bond','petting','form'].every(k=>Array.isArray(v[k])&&v[k].length===13)){v.bond.push(0);v.petting.push(1);v.form.push(-1)}
+ nums('bond',petBook.length);nums('petting',petBook.length,1);
+ check(Array.isArray(v.form)&&v.form.length===petBook.length&&v.form.every((n,i)=>n===-1||int(n,evolution(v.bond[i]))));
  for(const k of ['foods','chords','melodies','perfect','critical'])check(int(v[k]));
  check(int(v.land,6)&&typeof v.dark==='boolean'&&map(v.master)&&Object.entries(v.master).every(([k,val])=>x.owned.includes(+k)&&goods[+k]?.[0]==='Sword'&&int(val)));
  for(const k of ['shiny','royal','pets','plain']){
@@ -3964,7 +4243,7 @@ function crest29(id){
 }
 function prizeButton(id){
  const [name,on,,goal]=sigils()[id];
- return '<button class="prize29" data-prize="'+id+'" '+(on?'':'disabled')+'>'+crest29(id)+'<span>'+name+'<small>'+(on?hunter().sigil===id?'Equipped · tap to remove':'Equip sigil':goal)+'</small></span></button>'
+ return '<button class="prize29" data-prize="'+id+'" '+(on?'':'disabled')+'>'+crest29(id)+'<span>'+name+'<small>'+sigText41(id)+'</small><small>'+(on?hunter().sigil===id?'Equipped · tap to remove':'Equip sigil':goal)+'</small></span></button>'
 }
 function prizeEvents(host,back){
  host.querySelectorAll('[data-prize]').forEach(b=>b.onclick=()=>{const id=+b.dataset.prize;if(!sigils()[id][1])return;hunter().sigil=hunter().sigil===id?-1:id;save();back()})
@@ -4008,7 +4287,7 @@ function care29(i,back){
  const v=campaign(),bond=v.bond[i],tier=evolution(bond);
  if(!hunter().pets.includes(i))return;
  const shiny=v.pets.includes(i);
- openSheet('Pet bond','<div class="nursery29"><button id="petPlay" aria-label="Pet your companion" class="nap29">'+petLook(i)+'</button><h2>'+petBook[i][0]+'</h2><small>'+stages29[tier]+' · '+bond+' bond</small>'+bar(Math.min(bond,tier?150:35),tier?150:35)+'</div><div class="callRow"><button id="pat29">Pet ♥</button><button id="feed29">Feed · '+v.foods+' berries</button></div><p id="notice29" role="status"></p><p>Earn 1 bond per correct hunt answer together. Pet once between correct answers for +2. Feed a berry for +5. Every fifth regional win drops one.</p><label>Appearance<select id="evo29"><option value="-1">Newest evolution</option>'+stages29.map((s,k)=>'<option value="'+k+'" '+(k>tier?'disabled':'')+'>'+s+' · '+[0,35,150][k]+' bond</option>').join('')+'</select></label>'+(shiny?'<button class="unit" id="shiny29">'+(v.plain.includes(i)?'Wear shiny colors':'Wear original colors')+'</button>':'')+'<button id="done29" class="main">Done</button>');
+ openSheet('Pet bond','<p>Gem bonus +'+(25*tier)+'% · +25% per evolution</p>'+'<div class="nursery29"><button id="petPlay" aria-label="Pet your companion" class="nap29">'+petLook(i)+'</button><h2>'+petBook[i][0]+'</h2><small>'+stages29[tier]+' · '+bond+' bond</small>'+bar(Math.min(bond,tier?150:35),tier?150:35)+'</div><div class="callRow"><button id="pat29">Pet ♥</button><button id="feed29">Feed · '+v.foods+' berries</button></div><p id="notice29" role="status"></p><p>Earn 1 bond per correct hunt answer together. Pet once between correct answers for +2. Feed a berry for +5. Every fifth regional win drops one.</p><label>Appearance<select id="evo29"><option value="-1">Newest evolution</option>'+stages29.map((s,k)=>'<option value="'+k+'" '+(k>tier?'disabled':'')+'>'+s+' · '+[0,35,150][k]+' bond</option>').join('')+'</select></label>'+(shiny?'<button class="unit" id="shiny29">'+(v.plain.includes(i)?'Wear shiny colors':'Wear original colors')+'</button>':'')+'<button id="done29" class="main">Done</button>');
  const finish=()=>{closeSheet();back()};modal.requestExit=finish;$('done29').onclick=finish;
  $('evo29').value=v.form[i];$('evo29').onchange=e=>{v.form[i]=+e.target.value;save();care29(i,back)};
  if(shiny)$('shiny29').onclick=()=>{v.plain=v.plain.includes(i)?v.plain.filter(n=>n!==i):v.plain.concat(i);save();care29(i,back)};
@@ -4074,7 +4353,7 @@ function finisher(stage,mult,kill,weapon,activePet,won){
   tweenActor(stage.querySelector('.encounter'),['none','scale(1.045)','scale(1.045)','none'],406);
   const veil=sceneFx(stage,'veil29','',480);veil.animate([{opacity:0},{opacity:.68,offset:.4},{opacity:0}],{duration:455})
  }
- if(won&&mult>1)sceneFx(stage,'perfect29',mult===2?'PERFECT ×2':'CRITICAL ×1.5',940);
+ if(won&&mult>1)flash41(stage,mult);
  if(kill&&weapon!=null&&masteryLevel(weapon)===5){
   const echo=sceneFx(stage,'echo29',stage.querySelector('.walker').outerHTML,860);
   echo.style.cssText=stage.querySelector('.traveler').style.cssText;
@@ -4185,16 +4464,17 @@ function hunter(){
  return db.quest
 }
 function verifyHunter(x,map,int,check){
- check(x?.scene36===undefined||int(x.scene36,3));
+ check(x?.scene36===undefined||int(x.scene36,campScenes36.length-1));
  check(x?.rim38===undefined||int(x.rim38,rims38.length-1));
  check(x?.tone38===undefined||int(x.tone38,tones38.length-1));
  check(map(x)&&Number.isFinite(x.wallet)&&x.wallet>=0&&x.wallet<=1e12&&coins(x.wallet)===x.wallet&&(x.infinite===undefined||typeof x.infinite==='boolean')&&['kills','bosses','first','sharps'].every(k=>int(x[k]))&&typeof x.auto==='boolean');
- check(map(x.seen)&&Object.entries(x.seen).every(([k,v])=>/^\d{1,4}$/.test(k)&&+k<3335&&Array.isArray(v)&&v.length===3&&/^\d{4}-\d\d-\d\d$/.test(v[0])&&int(v[1])&&int(v[2])&&v[1]<=v[2]));
+ check(map(x.seen)&&Object.entries(x.seen).every(([k,v])=>/^\d{1,4}$/.test(k)&&+k<3510&&Array.isArray(v)&&v.length===3&&/^\d{4}-\d\d-\d\d$/.test(v[0])&&int(v[1])&&int(v[2])&&v[1]<=v[2]));
  if(!('pets' in x))x.pets=[];if(!('pet' in x))x.pet=-1;
  check(Array.isArray(x.pets)&&x.pets.length<=petBook.length&&x.pets.every(i=>int(i,petBook.length-1))&&new Set(x.pets).size===x.pets.length&&(x.pet===-1||x.pets.includes(x.pet)));
  if(!('royals' in x))x.royals={};
  if(!('prestige' in x))x.prestige=0;
  check(int(x.prestige,Math.floor(x.bosses/3)));
+ check(x.roundWins===undefined||int(x.roundWins,bossGoal41(x)));
  x.aura??=0;x.wings??=0;
  check(int(x.aura,Math.floor(x.prestige/25))&&int(x.wings,Math.min(4,Math.floor(x.prestige/25))));
  check(x.title<16||x.title>=20||x.prestige>=(x.title-15)*25);
@@ -4203,18 +4483,20 @@ function verifyHunter(x,map,int,check){
  x.practice??={};
  check(map(x.practice)&&Object.entries(x.practice).every(([k,v])=>Object.hasOwn(x.errors,k)&&int(v)));
  check(map(x.errors)&&Object.entries(x.errors).every(([k,v])=>/^(?:[0-9]|1[01])-(?:[0-9]|1[01])$/.test(k)&&int(v)));
- check(Array.isArray(x.recent)&&x.recent.length<=30&&x.recent.every(n=>int(n,3334)));
+ check(Array.isArray(x.recent)&&x.recent.length<=30&&x.recent.every(n=>int(n,3509)));
  check([x.owned,x.wear].every(a=>Array.isArray(a)&&a.length<=goods.length&&a.every(n=>int(n,goods.length-1))&&new Set(a).size===a.length)&&x.wear.every(n=>x.owned.includes(n)));
  check(x.owned.every(i=>gift(i)<=x.prestige));
  milestones.forEach((v,j)=>{if(x.prestige>=v&&!x.owned.includes(37+j))x.owned.push(37+j)});
- verifyVoyage(x,map,int,check);check(x.title===-1||int(x.title,honors.length-1));if(x.fit!==undefined)check(validFit(x.fit,x));
+ verifyVoyage(x,map,int,check);
+ for(const key of Object.keys(goals41))check(!lock41(key,x[key],x));
+ check(x.title===-1||int(x.title,honors.length-1));if(x.fit!==undefined)check(validFit(x.fit,x));
  return x
 }
 function huntBest(mode,l,k){return (mode?hunter().best[mode+'-'+l+'-'+k]:db.records?.['hunt-'+l+'-'+k])||0}
 const habitats=biomes.map(()=>rarity.map(()=>[]));
 function rankOf(code){if(code>=3125)return Math.floor((code-3125)/7)%5;const p=(Math.floor(code/7)*173+code%7*31)%447;return p<268?0:p<380?1:p<425?2:p<443?3:4}
 for(let code=0;code<3125;code++)habitats[code%7][rankOf(code)].push(code);
-function drawRarity(){const n=random(100);return n<60?0:n<85?1:n<95?2:n<99?3:4}
+function drawRarity(chance=1){const roll=random(100);if(roll<chance)return 4;const n=random(99);return n<60?0:n<85?1:n<95?2:3}
 function foeName(code){if(code>=3125)return spiritName(code);
  const syll=['Lu','Pi','Mor','Ta','Ki','No','Bo','Sa','Rin','Yu','Flo','Pe','Zo','Mi','Va','Ne','Fu','Ro','Ka','Ce','Fi','To','Gi','Wyn','Lo'];
  return syll[Math.floor(code/125)]+syll[Math.floor(code/5)%25].toLowerCase()+['puff','pip','ling','bun','wisp'][code%5]
@@ -4339,6 +4621,7 @@ function retaliation(stage,blocked,revive,fatal){
 // Refresh the look in place, without discarding the current exercise or its handlers.
 function repaint35(actor){
  if(!actor.isConnected)return;
+ if(actor.parentElement.classList.contains('compact40'))return compactCard40(actor.parentElement);
  const host=actor.parentElement,stage=actor.closest('.huntStage');
  const template=document.createElement('template');
  template.innerHTML=loadout(stage?{pet:-1}:{});
@@ -4480,13 +4763,16 @@ function vista32(place,wide=false){
  <g class="sparks32">${repeat(26,i=>`<circle cx="${i*53%220-12}" cy="${140-i*33%101}" r="${i%3*.5+.7}" fill="${light}"/>`)}</g></svg>`;
 }
 
-const campScenes36=['Moonrise Keep','Sakura Shrine','Northern Lights','Void Eclipse'];
+const campScenes36=['Moonrise Keep','Sakura Shrine','Northern Lights','Void Eclipse','Ember Peak','Sky Isles','Crystal Rain'];
 function landscape36(n=0,tag='card'){
  const [night,sky,sun,far,mid,near,spark]=[
   ['#181447','#674899','#ffad83','#824878','#39295d','#191335','#ffe395'],
   ['#43174c','#d75285','#ffc580','#c14a61','#702759','#321332','#ffd1e5'],
   ['#071734','#165393','#3abacf','#3661a2','#183b74','#081e41','#98fff2'],
-  ['#120c2b','#59157b','#f45ae1','#661e86','#331055','#130c27','#efa6ff']
+  ['#120c2b','#59157b','#f45ae1','#661e86','#331055','#130c27','#efa6ff'],
+  ['#380e38','#ff5745','#ffa630','#9a3047','#571634','#220c2d','#fffac5'],
+  ['#021f55','#188d9e','#84fbf4','#2f71a3','#133455','#05133a','#d1fffe'],
+  ['#150049','#9060fc','#ff98f2','#6156bc','#363774','#170e41','#cbffff']
  ][n];
  const repeat=(num,f)=>Array.from({length:num},(_,i)=>f(i)).join('');
  const id='art36'+tag+n;
@@ -4496,7 +4782,7 @@ function landscape36(n=0,tag='card'){
  const tower=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="${mid}" d="M-10 76V0H-15L0 -36L15 0H10V76Z"/><path fill="${near}" d="M-10 76V0H-15L0 -36L-3 -1H1V76Z"/><path fill="${spark}" d="M3 6H6V15H3ZM3 22H6V29H3ZM-5 6H-2V15H-5Z"/><path d="M0 -33V-49L21 -44L1 -39" fill="${voided?'#ff6afe':'#ff6c75'}" stroke="${mid}"/></g>`;
  const peaks=`<path fill="${far}" d="M0 93L52 56L112 98L177 36L222 84L265 61L298 87L356 40L414 95V140H0Z"/><path fill="${ice?'#bdeaff':'#fff1d9'}" opacity="${ice?.92:.37}" d="M132 79L177 36L211 72L177 55L164 68L168 57ZM322 68L356 40L390 74L356 57L352 65L343 58Z"/>`;
  let feature='';
- if(castle||voided){
+ if(n>=4)feature=sceneArt41(n);else if(castle||voided){
   feature=tower(177,86,.59)+tower(205,67,1.04)+tower(228,84,.62)+tower(246,90,.45)+
   `<path fill="${mid}" d="M165 120V98H174V93H183V98H192V87H216V93H229V90H240V96H251V123Z"/><path fill="${spark}" d="M200 113V99Q205 88 210 99V113Z"/>`;
   if(voided)feature+=repeat(8,i=>`<g transform="translate(${140+i*34} ${40+i*29%59}) rotate(21)"><path fill="#231040" stroke="#d762fe" stroke-width=".7" d="M0 -13L6 0L0 12L-5 0Z"/><path fill="#8138bc" d="M0 -13L6 0L0 5Z"/></g>`);
@@ -4558,18 +4844,18 @@ function setup36(){
 }
 
 function campMarkup(x){
- const ready=x.bosses>=3*(x.prestige+1),v=campaign(x);
+ const ready=bossWins41(x)>=bossGoal41(x),v=campaign(x);
  return '<div class="lodge"><section class="campHero card36 '+equipClass()+'">'+landscape36(x.scene36)+loadout()+'<small>HUNTER CAMP</small>'+badgeName()+'<p>'+crystal+' '+x.wallet+' gems · '+x.kills+' slain</p><div class="bubble36"><button id="campFit">'+campArt('closet')+'Closet</button><button id="changeScene36" aria-label="Change player card scene"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="1.5" y="3" width="21" height="18" rx="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="9" r="2" fill="#ffe276"/><path d="M3 18L9 12L12 15L17 9L22 18Z" fill="#b9fff0"/></svg>Scenes</button></div></section>'+
  '<div class="loadStats"><span>♥ '+(endless(x)?'∞':stock(x))+(stock(x)===1?' life':' lives')+'</span><span>⚔ '+bladePower(x)+(bladePower(x)===1?' auto-slash':' auto-slashes')+'</span><span id="scorePreview"></span></div>'+
  '<div class="launch30"><button class="main" id="begin">Start hunt →<small id="run30"></small></button></div>'+
- '<div class="dest30"><button id="nestLink">'+vista32('nest')+'Hatchery<small>50 gems</small></button><button id="tavern">'+vista32('inn')+'Tavern<small>Test your luck</small></button><button id="prestige" class="'+(ready?'ready':'')+'">'+vista32('royal')+medal(x.prestige)+'Prestige<small>'+(ready?'Claim level '+(x.prestige+1):(x.bosses-x.prestige*3)+'/3 bosses')+'</small></button></div>'+
+ '<div class="dest30"><button id="nestLink">'+vista32('nest')+'Hatchery<small>50 gems</small></button><button id="tavern">'+vista32('inn')+'Tavern<small>Test your luck</small></button><button id="prestige" class="'+(ready?'ready':'')+'">'+vista32('royal')+medal(x.prestige)+'Prestige<small>'+(ready?'Claim level '+(x.prestige+1):bossWins41(x)+'/'+bossGoal41(x)+' bosses')+'</small></button></div>'+
  '<button id="store">'+vista32('shop')+'<span>Shop<small>Weapons, outfits &amp; more</small></span>›</button>'+
  '<div id="extra30"></div><div class="links30"><button id="petList">Pet bestiary · '+x.pets.length+'/'+petBook.length+'</button><button id="seeRelics">Prestige rewards</button></div><button id="trainer" class="ghost">♫ Practice weak notes</button>'
 }
 
 function lodge(){
  const x=hunter();
- renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map &amp; drop rates</summary><p>A miss costs one life. All lives refill each hunt. Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest. Only defeated monsters count toward your best.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+rarity.map((r,j)=>'<div class="line flex" style="color:'+tints[j]+'"><span>'+r+' · '+odds[j]+'%</span><small>'+drops[j]+' gems</small></div>').join('')+'</details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
+ renderLearn(lessonBar('Monster Hunt')+campMarkup(x)+'<details class="campBox"><summary>Trail map · '+buff41(x).rare+'% Legendary · Bonuses</summary><p>A miss costs one life. All lives refill each hunt. Every tenth monster has three hearts. A boss drops its usual gems plus a five-gem chest. Only defeated monsters count toward your best.</p>'+biomes.map((n,i)=>'<div class="line flex"><span>'+n+'</span><small>'+(i*5+1)+(i===6?'+':'–'+(i*5+5))+'</small></div>').join('')+trailInfo41(x)+'</details><div class="campNav"><button id="dex">'+campArt('book')+'Bestiary</button><button id="badges">'+campArt('titles')+'Titles</button></div></div>');
  campLinks();
  function refreshCamp(){
   const top=window.scrollY;lodge();window.scrollTo(0,top)
@@ -4584,7 +4870,7 @@ function lodge(){
  $('begin').onclick=setup36;$('seeRelics').onclick=()=>wardrobe();$('prestige').onclick=prestigeRoom;$('dex').onclick=()=>bestiary();$('store').onclick=()=>shop();$('badges').onclick=()=>titleRoom();$('trainer').onclick=()=>training()
 }
 function bestiary(royal=false){
- const data=hunter(),x=royal?{seen:data.royals,recent:[]}:data,seen=Object.keys(x.seen).length,total=royal?6250:3335;
+ const data=hunter(),x=royal?{seen:data.royals,recent:[]}:data,seen=Object.keys(x.seen).length,total=royal?6250:3510;
  const entryRank=royal?bossRank:rankOf,iconFor=royal?royalArt:beastIcon,nameFor=royal?royalName:foeName;
  renderLearn(lessonBar('Bestiary')+'<section class="campBox"><div id="bossTabs"><button id="normals" aria-pressed="'+!royal+'">Monsters</button><button id="royals" aria-pressed="'+royal+'">♛ Bosses</button></div><h2>'+(royal?'Boss archive':'Field journal')+'</h2><p>'+seen+' / '+total.toLocaleString('en-US')+' discovered · '+(seen*100/total).toFixed(2)+'%</p>'+bar(seen,total)+'<div class="duo"><select aria-label="Show monsters" id="filter"><option>Discovered</option><option>All entries</option><option>Undiscovered</option></select><select aria-label="Rarity" id="tier"><option>All rarities</option>'+rarity.map(s=>'<option>'+s+'</option>').join('')+'</select></div></section><div id="catalog"></div><div class="flex"><button id="older">‹</button><small id="folio"></small><button id="newer">›</button></div>');
  $('tag').textContent='Hunter Camp';$('prev').onclick=lodge;
@@ -4681,7 +4967,7 @@ function shop(initial='Sword'){
  $('gearPreview').innerHTML='<div class="campHero '+equipClass()+'">'+vista32('shop',true)+loadout()+badgeName()+'<small>YOUR WALLET</small><h2>'+crystal+' '+x.wallet+' gems</h2></div>';
  picker.querySelector('strong').textContent=filter;
  list.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(filter===el.textContent)));
-  $('gearHint').textContent=({'Night market':'Rare Void Collection · Preview every piece in Closet.',Nameplate:'Wear a username frame alongside your avatar frame.',Outfit:'One outfit stacks with one equipped charm. Unequipping it removes its bonus next hunt.',Sword:'A correct kill triggers auto-slashes. Each takes one boss heart. Free kills don’t chain.',Charm:'Equip one heart charm for extra lives each hunt.',Frame:'Choose a profile border. Prestige frames unlock automatically.'})[filter]||'';
+  $('gearHint').textContent=({'Night market':'Rare Void Collection · Preview every piece in Closet.',Nameplate:'Wear a username frame alongside your avatar frame.',Outfit:'One outfit stacks with one equipped charm. Unequipping it removes its bonus next hunt.',Sword:'A correct kill triggers auto-slashes. Pet strikes go first. Automatic kills don’t refill your sword.',Charm:'Equip one charm for lives, Legendary encounters or bigger gem drops. Pet and sigil bonuses stack.',Frame:'Choose a profile border. Prestige frames unlock automatically.'})[filter]||'';
  page.querySelector('.goods').innerHTML=goods.map(([type,label,cost],i)=> (filter==='Night market'?!darkStock(i):type!==filter)?'':'<button data-id="'+i+'" class="'+(x.owned.includes(i)?'':'locked35 ')+(darkStock(i)?'vaultDark ':'')+(powerLabel(i)?'blessed':gift(i)?'gifted':cost>=150?'mythic':'')+'" aria-pressed="'+active(i)+'"><div class="displayCase">'+icon(i)+'</div>'+(darkStock(i)?'<span class="vaultTag">✦ NOCTURNE</span>':'')+label+powerLabel(i)+'<em>'+(active(i)?'Remove':x.owned.includes(i)?'Equip':gift(i)?'Prestige '+gift(i):cost.toLocaleString('en-US')+' gems')+'</em></button>').join('');
  page.querySelectorAll('.goods button').forEach(b=>b.onclick=()=>{
  const i=+b.dataset.id,[category,label,price]=goods[i];
@@ -4692,8 +4978,8 @@ function shop(initial='Sword'){
  save();draw()
  }
  if(x.owned.includes(i))return equip();if(gift(i))return prestigeRoom();
- openSheet('Gem shop',(['Avatar','Sword','Outfit','Frame','Nameplate','Charm'].includes(category)?fittingCard(x,i):'<div class="displayCase large">'+icon(i)+'</div>')+'<h2>'+label+'</h2>'+powerLabel(i)+'<p>'+price.toLocaleString('en-US')+' gems · '+x.wallet+' available</p><button class="main" id="buy" '+(x.wallet<price?'disabled':'')+'>'+(x.wallet<price?(price-x.wallet)+' more gems needed':'Buy &amp; equip')+'</button>');
- $('buy').onclick=()=>{if(x.wallet<price||x.owned.includes(i))return;x.wallet=coins(x.wallet-price);x.owned.push(i);closeSheet();equip()}
+ openSheet('Gem shop',(['Avatar','Sword','Outfit','Frame','Nameplate','Charm'].includes(category)?fittingCard(x,i):'<div class="displayCase large">'+icon(i)+'</div>')+'<h2>'+label+'</h2>'+powerLabel(i)+'<p>'+price.toLocaleString('en-US')+' gems · '+x.wallet+' available</p><button class="main" id="buy" '+(x.wallet<price?'disabled':'')+'>'+(x.wallet<price?(price-x.wallet)+' more gems needed':'Buy')+'</button>');
+ $('buy').onclick=()=>{if(x.wallet<price||x.owned.includes(i))return;x.wallet=coins(x.wallet-price);x.owned.push(i);closeSheet();save();draw()}
  })
  }draw()
 }
@@ -4743,17 +5029,21 @@ function huntRun(mode,key,l){
  const v=campaign(x),weapon=gearId(x,'Sword'),startZone=v.land,corrupt=v.dark;
  let bonusText='',shiny=false,shadow=false;
  let stage,score=0,earned=0,code=-1,rank,boss,hp,zone,miss=null,streak=0;
- const runPet=x.pet,runMax=stock(x);
- let lives=runMax,charges=0,petCharges=0;const power=bladePower(x);
+ const runPet=x.pet,runMax=stock(x),bonus=buff41(x),cool=n=>Math.max(1,Math.round(n*(1-bonus.cool/100))),pace=n=>n/bonus.speed;
+ let stun=bonus.stun;
+ const damage=()=>boss?1+bonus.damage:1;
+ const payout=m=>loot41(drops[rank]+(boss?5:0),bonus,boss,shiny,runPet===10,runPet<0?0:evolution(v.bond[runPet]),m);
+ let lives=runMax,blade=0;const power=bladePower(x);
   const ally=petBook[runPet],talent=ally?.[2],manual=['hint','swap','cut'].includes(talent);
+ const clock=turnPet41(talent,cool), queued=()=>clock.pending+blade;
  let turns=0,readyAt=0,revived=false;
  function petStatus(){
  if(!ally)return;
- const wait=Math.max(0,readyAt-turns),period=talent==='luck'?3:10;
- const state=manual||talent==='guard'?(wait?wait+' turns':'Ready'):talent==='gold'?'2× gems':['heal','rebirth'].includes(talent)?(revived?'Used':lives===Infinity?'∞ active':'Ready'):period-turns%period+' to go';
+ const wait=Math.max(0,readyAt-turns);
+ const state=manual||talent==='guard'?(wait?wait+' turns':'Ready'):talent==='gold'?'2× gems':['heal','rebirth'].includes(talent)?(revived?'Used':lives===Infinity?'∞ active':'Ready'):talent==='storm'?'30%':clock.pending?'Ready':clock.wait+' to go';
  $('talent').innerHTML=petLook(runPet)+'<span>'+ally[0]+' · '+ally[3]+'</span><strong>'+state+'</strong>';
  $('talent').disabled=manual&&wait>0;
- $('talent').onclick=()=>openSheet(ally[0],'<h2>'+ally[3]+'</h2><p>'+ally[4]+'</p><p>Turn '+(turns+1)+' · '+state+'</p>')
+ $('talent').onclick=()=>openSheet(ally[0],'<h2>'+ally[3]+'</h2><p>'+ally[4]+'</p><p>Evolution · +'+25*evolution(v.bond[runPet])+'% gems</p>'+(bonus.cool?'<p>Sigil active · '+cool(10)+' turns instead of 10</p>':'')+'<p>Turn '+(turns+1)+' · '+state+'</p>')
  }
  function petFeedback(){petMove(stage,manual?talent:'attack')}
  const runLabel=hunts[mode]+' · '+levels[l]+' · '+huntPoolName(mode,key);
@@ -4762,14 +5052,14 @@ function huntRun(mode,key,l){
   $('retry').onclick=()=>huntRun(mode,key,l);$('leave').onclick=()=>menu(0);$('toCamp').onclick=lodge;if(miss)$('redemption').onclick=()=>training(miss)
  }
  function encounter(oldStage){
-  zone=Math.min(6,startZone+Math.floor(score/5));shadow=corrupt&&v.clears[zone]>=5;rank=drawRarity();boss=(score+1)%10===0;hp=boss?3:1;
-  const pool=!boss&&random(4)===0?Array.from({length:6},(_,j)=>3125+35*j+rank*7+(zone+7-3125%7)%7):habitats[zone][rank];let next=pool[random(pool.length)];if(next===code)next=pool[(pool.indexOf(next)+1)%pool.length];code=boss&&random(2)?next+3125:next;
+  zone=Math.min(6,startZone+Math.floor(score/5));shadow=corrupt&&v.clears[zone]>=5;rank=drawRarity(bonus.rare);boss=(score+1)%10===0;hp=boss?3:1;
+  const pool=!boss&&random(3)===0?Array.from({length:11},(_,j)=>3125+35*j+rank*7+(zone+7-3125%7)%7):habitats[zone][rank];let next=pool[random(pool.length)];if(next===code)next=pool[(pool.indexOf(next)+1)%pool.length];code=boss&&random(2)?next+3125:next;
   const log=boss?x.royals:x.seen,fresh=!log[code];log[code]??=[today(),0,0];log[code][2]++;shiny=rollOpal(boss?500:250);
   const alts=boss?v.royal:v.shiny;if(shiny&&!alts.includes(code))alts.push(code);
   if(!boss)x.recent=[code,...x.recent.filter(n=>n!==code)].slice(0,30);save();
   if(!oldStage){
    renderLearn(lessonBar(hunts[mode]+' Hunt')+'<div class="huntHud"><span class="bank">'+crystal+'<strong id="gemCount">0</strong></span><span id="kills">0 slain</span><span id="hpLeft"></span><span id="edge"></span><span>Best <strong id="gemBest">'+before+'</strong></span></div><section class="ask center huntStage '+equipClass()+'">'+huntPanel(code,score)+'</section><div class="flex zoneRow"><strong id="locationName"></strong><span id="hearts"></span></div><div id="questionBox">'+(ally?'<button id="talent" class="'+(manual?'activeSkill':'')+'"></button><div id="petClue" aria-live="polite"></div>':'')+'<p id="challengeText"></p><button class="main" id="listen">▷ Play sound</button><div id="lineUp"></div><div id="pickNotes"></div></div><div id="review" aria-live="polite"></div><button class="main" hidden id="advance"></button>');
-   stage=page.querySelector('.huntStage');stage.dataset.runPet=runPet;
+   stage=page.querySelector('.huntStage');stage.dataset.runPet=runPet;stage.dataset.speed=bonus.speed;stage.dataset.dmg=1+bonus.damage;
    stage.insertAdjacentHTML('beforeend','<button id="emote" aria-label="Emote">☺</button>');
    $('emote').onclick=()=>emote(x.wear.find(i=>goods[i][0]==='Emote')??-1);
    $('gear').hidden=false;$('tag').textContent='Hunt settings';
@@ -4780,37 +5070,38 @@ function huntRun(mode,key,l){
   delete stage.dataset.power;stage.dataset.zone=zone;stage.dataset.track=boss?7:rank===4?8:zone;stage.style.setProperty('--rare',tints[rank]);
   stage.classList.toggle('elite',rank>=2);stage.classList.toggle('boss',boss);stage.classList.toggle('legend',rank===4);
   dressScene(stage,code);scenery(stage,zone);
-  $('locationName').textContent=(shadow?'☾ ':'')+biomes[zone];$('hearts').textContent=boss?'♥ ♥ ♥':(fresh?'New · ':'')+drops[rank]*(talent==='gold'?2:1)+' gem'+(rank||talent==='gold'?'s':'');
+  $('locationName').textContent=(shadow?'☾ ':'')+biomes[zone];$('hearts').textContent=boss?'♥ ♥ ♥':(fresh?'New · ':'')+payout(1)+' gems'+(shiny?' · ✦3×':'');
   $('hearts').style.color=boss?'#ff91ac':tints[rank];garden.sync();
   const arrive=()=>{
    if(!reduce()&&boss){
     const ring=sceneFx(stage,'landingV','',460);ring.style.left='53%';ring.style.width='34%';ring.style.borderColor=attackTints[+stage.dataset.family];
     ring.animate([{transform:'scale(.38)',opacity:0},{transform:'scale(.85)',opacity:.8,offset:.3},{transform:'scale(1.32)',opacity:0}],{duration:445,fill:'both'})
    }
-   if(!reduce()&&!charges&&(boss||rank===4))stage.querySelector('.foe').animate([{transform:'scale(.89)',filter:'brightness(1.6)'},{transform:'scale(1.04)',offset:.6},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});
-   if(!charges&&!x.auto&&!modal.open)sampleCall(code,false,boss);
-   hud();if(charges)freeHit();else question()
+   if(!reduce()&&!queued()&&(boss||rank===4))stage.querySelector('.foe').animate([{transform:'scale(.89)',filter:'brightness(1.6)'},{transform:'scale(1.04)',offset:.6},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});
+   if(!queued()&&!x.auto&&!modal.open)sampleCall(code,false,boss);
+   hud();petStatus();if(queued())freeHit();else question()
   };
   if(oldStage)nextEncounter(stage,code,score,arrive);else arrive()
  }
  function hud(){
  $('hpLeft').textContent='♥ '+(lives===Infinity?'∞':lives);
- $('edge').textContent=power?'⚔ ×'+power:''
+ $('edge').textContent=queued()?'⚔ '+blade+' · 🐾 '+clock.pending:power?'⚔ ×'+power:''
  }
  function loot(mult=1,fromPet=false){
  bonusText=routeWin(x,zone,shadow,weapon,fromPet);
- const prize=(drops[rank]+(boss?5:0))*(talent==='gold'?2:1)*mult;
- score++;earned+=prize;x.wallet=coins(x.wallet+prize);x.kills++;(boss?x.royals:x.seen)[code][1]++;if(boss)x.bosses++;
+ const prize=payout(mult);
+ score++;earned=coins(earned+prize);x.wallet=coins(x.wallet+prize);x.kills++;(boss?x.royals:x.seen)[code][1]++;if(boss){x.roundWins=Math.min(bossGoal41(x),bossWins41(x)+1);x.bosses++}
  if(mode)x.best[rk]=Math.max(x.best[rk]||0,score);
  else{db.records??={};const keyName='hunt-'+l+'-'+key;db.records[keyName]=Math.max(db.records[keyName]||0,score)}
  $('kills').textContent=score+' slain';return prize
  }
  function freeHit(){
- if(!stage.isConnected||!charges)return;
- if(modal.open||document.hidden){setTimeout(freeHit,250);return}
+ if(!stage.isConnected||!queued())return;
+ if(modal.open||document.hidden||$("reward41")){setTimeout(freeHit,250);return}
  $('questionBox').hidden=true;$('advance').hidden=true;
  const was=honors.map(row=>row[2](x));
- const fromPet=petCharges>0;if(fromPet)petCharges--;charges--;hp--;const dead=hp===0;
+ const fromPet=clock.pending>0;if(!fromPet)blade--;clock.step(fromPet);turns++;petStatus();hud();
+ hp=Math.max(0,hp-damage());const dead=hp===0;
  if(boss){phaseChange(stage,hp);$('hearts').textContent='♥ '.repeat(hp)+'♡ '.repeat(3-hp)}
  const prize=dead?loot(1,fromPet):0;if(dead&&talent==='gold')petMove(stage,'gold');
  if(dead)save();
@@ -4819,19 +5110,20 @@ function huntRun(mode,key,l){
  if(dead&&bonusText)$('review').insertAdjacentHTML('beforeend','<p class="mint">'+bonusText+'</p>');
  if(dead&&!fromPet)finisher(stage,1,true,weapon,-1,true);
  combat(stage,Math.max(streak,3),dead,boss,fromPet?'pet':'blade');cue(true,true,{pet:runPet,n:code,boss,source:fromPet?'pet':'blade',slain:dead,assist:dead&&talent==='gold'});
- if(dead){
+ accelerate41(stage);if(dead){
  stage.querySelector('.loot strong').textContent='+'+prize;
  strike(stage,true,earned,huntBest(mode,l,key));
  $('advance').disabled=false;
- travel(encounter,performance.now()+1280)
+ travel(encounter,performance.now()+pace(1280))
  }else{
- const next=()=>{if(stage.isConnected){if(charges)freeHit();else question()}};
- if(reduce())next();else setTimeout(next,600)
+ const next=()=>{if(stage.isConnected){if(queued())freeHit();else question()}};
+ setTimeout(next,reduce()?30:pace(600))
  }
  }
 
  function question(old=null){
   if(!stage.isConnected)return;
+  if(modal.open||document.hidden||$('reward41')){setTimeout(()=>question(old),240);return}
   hud();
   let item=huntQuestion(old?old.skill:mode,old&&mode===5&&[1,2].includes(old.skill)?0:key,l);
   if(old){
@@ -4870,7 +5162,7 @@ function huntRun(mode,key,l){
      if(locked||turns<readyAt)return;
      if(!played){$('petClue').textContent='Play the sound first.';return}
      if(talent==='swap'){
-      locked=true;readyAt=turns+10;petFeedback();sampleCall(runPet,true,false,true);question(item);return
+      locked=true;readyAt=turns+cool(10);petFeedback();sampleCall(runPet,true,false,true);question(item);return
      }
      if(talent==='hint'){
       const j=mel?item.target.findIndex((v,i)=>entry[i]!==v):0;
@@ -4886,7 +5178,7 @@ function huntRun(mode,key,l){
       wrong.slice(0,count).forEach(i=>{buttons[i].classList.add('inked');buttons[i].disabled=true});
       $('petClue').textContent=count+' wrong choice'+(count===1?'':'s')+' crossed out.'
      }
-     petFeedback();sampleCall(runPet,true,false,true);readyAt=turns+10;b.disabled=true;b.querySelector('strong').textContent='Used'
+     petFeedback();sampleCall(runPet,true,false,true);readyAt=turns+cool(10);b.disabled=true;b.querySelector('strong').textContent='Used'
     }
    }
   }
@@ -4897,14 +5189,15 @@ function huntRun(mode,key,l){
    const ok=JSON.stringify(answer)===JSON.stringify(item.target),note=item.skill===0?item.target:undefined;
    const previous=honors.map(row=>row[2](x));
    let message='',revive=null;
-   const blocked=!ok&&talent==='guard'&&turns>=readyAt;
-   if(blocked){readyAt=turns+10;message='Blocked the attack'}
+   const stunned=!ok&&stun,blocked=!ok&&!stunned&&talent==='guard'&&turns>=readyAt;
+   if(stunned){stun=false;message='Aura stun · no damage';stage.querySelector('.foe').animate?.([{filter:'brightness(1.9)'},{filter:'none'}],reduce()?0:490)}
+   if(blocked){readyAt=turns+cool(10);message='Blocked the attack'}
    turns++;
-   if(ok){streak++;hp--;if(note!==undefined&&flat[note])x.sharps++}
+   clock.step(false);if(ok){streak++;hp=Math.max(0,hp-damage());if(note!==undefined&&flat[note])x.sharps++}
    else{
-    if(!blocked)lives--;
+    if(!blocked&&!stunned)lives--;
     if(!lives&&!revived&&(talent==='heal'||talent==='rebirth')){
-     revive=talent;revived=true;lives=talent==='heal'?Math.min(runMax,2):runMax;message='Revived · '+lives+' lives'
+     revive=talent;revived=true;lives=talent==='heal'?Math.min(runMax,2):runMax;message='Revived · '+lives+(lives===1?' life':' lives')
     }
     streak=0;hud();if(!score&&!lives)x.first++;
     if(note!==undefined){miss=[note,answer];const key=miss.join('-');x.errors[key]=(x.errors[key]||0)+1}
@@ -4917,11 +5210,12 @@ function huntRun(mode,key,l){
    }
    stage.querySelector('.taunt')?.remove();const slain=ok&&!hp,prize=slain?loot(mult):0;
    finisher(stage,mult,slain,weapon,runPet,ok);
-   const extra=!lives?0:talent==='luck'&&turns%3===0&&random(2)===1?1:turns%10===0?({slash:1,twin:2,triple:3}[talent]||0):0;
-   petCharges=extra;charges=(slain?power:0)+extra;
-   if(extra)message='+'+extra+' pet slash'+(extra===1?'':'es');
-   if(!ok)retaliation(stage,blocked,revive,!lives);
+   blade=slain?power:0;
+   const extra=lives?clock.pending:0;
+   if(extra)message+=(message?' · ':'')+'+'+extra+' pet slash'+(extra===1?'':'es');
+   if(!ok&&!stunned)retaliation(stage,blocked,revive,!lives);
    else if(extra)petFeedback();
+   petStatus();hud();
    if(slain&&talent==='gold')petMove(stage,'gold');
    if(mode)x.best[rk]=Math.max(x.best[rk]||0,score);
    record('hunt-'+l+'-'+(mode?0:key),score,+ok,1,note,mode!==0);
@@ -4929,19 +5223,19 @@ function huntRun(mode,key,l){
    const best=huntBest(mode,l,key);
    $('questionBox').hidden=true;$('listen').hidden=true;
    if(boss){phaseChange(stage,hp);$('hearts').textContent='♥ '.repeat(hp)+'♡ '.repeat(3-hp)}
-   const ready=performance.now()+1250;
+   const ready=performance.now()+pace(1250);
    if(ok){stage.dataset.combo=streak;combat(stage,streak,slain,boss)}
-   cue(ok,true,{pet:runPet,n:code,boss,source:'hunter',slain,assist:blocked||revive||extra||slain&&talent==='gold',blocked});
+   cue(ok,true,{pet:runPet,n:code,boss,source:'hunter',critical:ok&&mult>1,stunned,slain,assist:blocked||revive||extra||slain&&talent==='gold',blocked});
    if((!ok&&!lives)||slain){stage.querySelector('.loot strong').textContent='+'+prize;strike(stage,ok,earned,best)}
-   if(slain)$('kills').textContent=score+' slain';
+   if(ok)accelerate41(stage);if(slain)$('kills').textContent=score+' slain';
    let solution=mel?item.target.map(n=>names[n]).join(' '):note!==undefined?letter(item.seq[0][0]):item.label(item.target);
-   $('review').innerHTML=(message?'<div class="petNotice">'+ally[0]+' · '+message+'</div>':'')+'<strong>'+(!ok?(lives?'Miss · '+(lives===Infinity?'∞':lives)+' left':'Run over'):!slain?'Boss hit · '+hp+' hearts left':(boss?'Boss chest · +':'Victory · +')+prize+' gems')+'</strong><p>'+solution+(ok?' · '+streak+' combo':' · You picked '+(mel?answer.map(n=>names[n]).join(' '):item.label(answer)))+'</p>'+(boss&&slain&&x.bosses%3===0?'<p style="color:#ffde77">★ Prestige ready in Hunter Camp!</p>':'')+(newly.length?'<p class="mint">Title unlocked · '+newly.join(' · ')+'</p>':'')+'<div class="duo"><button id="rightSound">▷ Answer</button>'+(ok?'':'<button id="mySound">▷ Your pick</button>')+'</div>';
-   if(ok&&(mult>1||slain&&bonusText))$('review').insertAdjacentHTML('beforeend','<p class="mint">'+[mult===2?'Perfect'+(slain?' · ×2 gems':''):mult===1.5?'Critical'+(slain?' · ×1.5 gems':''):'',slain?bonusText:''].filter(Boolean).join(' · ')+'</p>');
+   $('review').innerHTML=(message?'<div class="petNotice">'+(stunned?'✦':ally?.[0]||'')+' · '+message+'</div>':'')+'<strong>'+(!ok?(lives?'Miss · '+(lives===Infinity?'∞':lives)+' left':'Run over'):!slain?'Boss hit · '+hp+' hearts left':(boss?'Boss chest · +':'Victory · +')+prize+' gems')+'</strong><p>'+solution+(ok?' · '+streak+' combo':' · You picked '+(mel?answer.map(n=>names[n]).join(' '):item.label(answer)))+'</p>'+(boss&&slain&&x.bosses%3===0?'<p style="color:#ffde77">★ Prestige ready in Hunter Camp!</p>':'')+(newly.length?'<p class="mint">Title unlocked · '+newly.join(' · ')+'</p>':'')+'<div class="duo"><button id="rightSound">▷ Answer</button>'+(ok?'':'<button id="mySound">▷ Your pick</button>')+'</div>';
+   if(ok&&(mult>1||slain&&bonusText))$('review').insertAdjacentHTML('beforeend','<p class="mint">'+[mult>1?(mult===2?'Perfect':'Critical')+(slain?' · ×'+coins(mult*(1+bonus.crit/100))+' gems':''):'',slain?bonusText:''].filter(Boolean).join(' · ')+'</p>');
    $('rightSound').onclick=()=>sound(item.seq,item.step);if(!ok)$('mySound').onclick=()=>sound(...item.alternative(answer));
-   const adv=$('advance');adv.hidden=false;adv.textContent=!ok?(lives?'Continue →':'See results →'):slain?(charges?'Auto-slash ×'+charges+' →':'Next monster →'):'Next heart →';
-   if(!reduce()&&!slain){adv.disabled=true;setTimeout(()=>{if(adv.isConnected)adv.disabled=false},ok?550:1250)}
-   if(charges&&!slain)adv.textContent='Pet slash ×'+charges+' →';
-   adv.onclick=!ok&&!lives?finish:slain?()=>travel(encounter,ready):()=>{stop();if(charges){adv.disabled=true;freeHit()}else question()};
+   const adv=$('advance');adv.hidden=false;adv.textContent=!ok?(lives?'Continue →':'See results →'):slain?(queued()?'Auto-slash ×'+queued()+' →':'Next monster →'):'Next heart →';
+   if(!reduce()&&!slain){adv.disabled=true;setTimeout(()=>{if(adv.isConnected)adv.disabled=false},ok?pace(550):1250)}
+   if(queued()&&!slain&&lives)adv.textContent='Pet slash ×'+queued()+' →';
+   adv.onclick=!ok&&!lives?finish:slain?()=>travel(encounter,ready):()=>{stop();if(queued()){adv.disabled=true;freeHit()}else question()};
    stage.scrollIntoView({block:'nearest'})
   }
  }
@@ -5109,7 +5403,7 @@ async function clickRun(index,notes,speed){
  if(!pad.isConnected)return;
  let frame,first=0,good=0,combo=0,best=0,wrong=0,met=0,active=true;
  const ctx=ac,start=ctx.currentTime+2/speed,time=()=> (ctx.currentTime-start)*speed;
- const output=ctx.createGain();output.connect(ctx.destination);
+ const output=ctx.createGain();output.connect(mixOut(ctx));
  const stars=notes.map(([at,m])=>({at,m,el:null})),windowSize=.115;
  function clean(){
   cancelAnimationFrame(frame);active=false;output.gain.setTargetAtTime(0,ctx.currentTime,.006);document.removeEventListener('keydown',space);document.removeEventListener('visibilitychange',hide);closeTrack=null
@@ -5223,7 +5517,84 @@ function installNoteTrails(){
 }
 installNoteTrails();
 
-restoreLocal();
+const rewards41=new Map();
+let seen41=null,wait41;
+function available41(){
+ const x=hunter(),v=campaign(x),m=new Map();
+ const add=(type,i,label,wear,tip='')=>m.set(type+i,{type,label,wear,tip});
+ for(const i of x.owned){
+  const [type,name]=goods[i];add(type,i,name,()=>{if(type==='Avatar')db.player={...player(),avatar:goodAvatar(i)};
+   else x.wear=[...x.wear.filter(j=>goods[j][0]!==type),i]
+  },stone41(i)?.[2])
+ }
+ honors.forEach(([name,,ok],i)=>{if(ok(x))add('Title',i,name,()=>x.title=i)});
+ sigils().forEach(([name,on],i)=>{if(on)add('Sigil',i,name,()=>x.sigil=i,sigText41(i))});
+ for(const key in goals41)for(const [i,,ready] of goals41[key])if(ready(x))add({rim38:'Card shape',tone38:'Frame color',scene36:'Scenery'}[key],i,key==='scene36'?campScenes36[i]:(key==='rim38'?rims38:tones38)[i][0],()=>x[key]=i);
+ for(const i of x.pets){
+  add('Pet',i,petBook[i][0],()=>x.pet=i,petBook[i][3]);
+  for(let j=1;j<=evolution(v.bond[i]);j++)add('Evolution',i+'-'+j,petBook[i][0]+' · '+stages29[j],()=>{x.pet=i;v.form[i]=-1},'+'+25*j+'% gems automatically');
+  if(v.pets.includes(i))add('Shiny',i,petBook[i][0],()=>{x.pet=i;v.plain=v.plain.filter(n=>n!==i)})
+ }
+ for(const [key,count] of Object.entries(v.master)){
+  const i=+key,t=masteryLevel(i);
+  if(t)add('Mastery',i+'-'+t,goods[i][1]+' · '+perks29[t-1],()=>x.wear=[...x.wear.filter(j=>goods[j][0]!=='Sword'),i])
+ }
+ for(let i=2;i<5;i++)if(!finishLock(i,x))add('Finish',i,finishes[i],()=>x.fit={...fitBase,...x.fit,mitt:i,shoe:i},'Gloves and boots');
+ for(let j=0;j<4;j++)if(x.prestige>=(j+1)*25){
+  const [avatar,,a,w]=relics[j];add('Avatar',6+j,avatar,()=>db.player={...player(),avatar:j+6});
+  add('Aura',j,a,()=>x.aura=j+1,relicText41('Aura',j+1));add('Wings',j,w,()=>x.wings=j+1,relicText41('Wings',j+1))
+ }
+ if(x.prestige>=125){let t=Math.floor(x.prestige/25);add('Aura',t,'Eclipse '+t*25,()=>x.aura=t)}
+ return m
+}
+function resetRewards41(){
+ clearTimeout(wait41);wait41=null;$('reward41')?.remove();rewards41.clear();seen41=available41()
+}
+function detect41(){
+ if(!seen41)return;
+ const next=available41();
+ for(const [id,row] of next)if(!seen41.has(id))rewards41.set(id,row);
+ seen41=next;
+ if(rewards41.size&&!wait41)wait41=setTimeout(showRewards41,230)
+}
+function fanfare41(){
+ if(!mixValue('fx')||document.hidden)return;
+ garden.unlock();if(!ac)return;
+ const out=ac.createGain();out.gain.value=mixValue('fx')/100;out.connect(mixOut(ac));
+ const fx=paintSound(ac,out),t=ac.currentTime+.03;
+ [392,494,587,784,988].forEach((f,i)=>{fx.arc(t+i*.079,f*.99,f,.43,.077);fx.arc(t+i*.079,f/2,f/2,.35,.036,'triangle')});
+ setTimeout(()=>out.disconnect(),1200)
+}
+function showRewards41(){
+ wait41=null;if(!rewards41.size||$('reward41'))return;
+ const hunt=page.querySelector('.huntStage');
+ if(document.hidden||modal.open||$('savePrompt')||$('backupPrompt')||document.querySelector('.black41')||$('incubator')?.classList.contains('cracking')||hunt&&(!$('advance')||$('advance').hidden||$('advance').disabled)||page.querySelector('#pickNotes button:not(:disabled)')&&!hunt){
+  wait41=setTimeout(showRewards41,400);return
+ }
+ const dlg=document.createElement('dialog');dlg.id='reward41';dlg.setAttribute('aria-label','New rewards');
+ const entries=[...rewards41];rewards41.clear();
+ dlg.innerHTML='<small>✦ REWARD UNLOCKED ✦</small><h2>Equip now?</h2>'+(hunt?'<p>Combat bonuses apply next hunt.</p>':'')+'<div>'+entries.map(([id,row],i)=>'<section><small>'+row.type+'</small><strong>'+row.label+'</strong>'+(row.tip?'<p>'+row.tip+'</p>':'')+'<div class="duo"><button class="main">Yes</button><button>No</button></div></section>').join('')+'</div>';
+ document.body.append(dlg);
+ const done=()=>{
+  dlg.close();dlg.remove();
+  if($('gearPreview'))$('gearPreview').refreshShop35();
+  if($('nest'))hatchery($('collection').getAttribute('aria-pressed')==='true');
+  else if($('hub'))menu(5);
+  else if(page.querySelector('.lodge'))lodge();
+  else if($('statsFit'))menu(2);
+  else if(page.querySelector('.compact40'))compactCard40(page.querySelector('.compact40'));
+  else if(page.querySelector('.campHero.card36 .traveler'))repaint35(page.querySelector('.campHero.card36 .traveler'));
+  if(rewards41.size)showRewards41()
+ };
+ dlg.oncancel=e=>{e.preventDefault();done()};
+ dlg.querySelectorAll('section').forEach((group,i)=>group.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{
+  if(!j){entries[i][1].wear();save()}
+  group.remove();if(!dlg.querySelector('section'))done()
+ }));
+ dlg.showModal();fanfare41()
+}
+
+restoreLocal();resetRewards41();
 function refreshDay(){
  if(!document.hidden&&!modal.open&&!$('dock').hidden&&[1,5].includes(Number(page.dataset.tab))&&page.dataset.day!==today())menu(Number(page.dataset.tab))
 }
@@ -5275,6 +5646,52 @@ function firstVisit37(){
  }
 }
 
+function reminderSwitch(){
+ return '<label class="flex line">Backup reminder every 10 min<input type="checkbox" class="toggle" id="remindToggle" '+(db.saveReminder!==false?'checked':'')+'></label>'
+}
+const reminderPeriod=600000;
+let reminderTimer,reminderStart=null,remainingTime=reminderPeriod;
+function setReminder(on){
+ if(on===(db.saveReminder!==false))return;
+ db.saveReminder=on;resetReminder()
+}
+function resetReminder(){remainingTime=reminderPeriod;reminderStart=null;planReminder()}
+function planReminder(){
+ clearTimeout(reminderTimer);
+ if(document.hidden||db.saveReminder===false||$('backupPrompt'))return;
+ reminderStart=performance.now();
+ reminderTimer=setTimeout(offerBackup,remainingTime)
+}
+function offerBackup(){
+ remainingTime=0;reminderStart=null;
+ if(document.hidden||db.saveReminder===false||$('backupPrompt'))return;
+ const waiting=page.querySelector('#advance:not([hidden]):enabled');
+ const busy=closeTrack||page.querySelector('.black41,.walking,.cracking,.playing')||$('pop')||
+  (session&&state!=='done'&&state!=='graded')||
+  (page.querySelector('.huntStage,.ask,#pickNotes')&&!waiting)||
+  (page.querySelector('#listen')&&!waiting&&state!=='graded');
+ if(busy||document.querySelector('dialog[open]')||rewards41.size||performance.now()<ends29){
+  reminderTimer=setTimeout(offerBackup,1500);return
+ }
+ const dlg=document.createElement('dialog');
+ dlg.id='backupPrompt';dlg.setAttribute('aria-labelledby','backupHeading');
+ dlg.innerHTML=cat+'<small class="mint">10 MINUTE REMINDER</small><h2 id="backupHeading">Back up your progress?</h2><p>'+(saved?'Your progress saves on this device. Download a copy to keep in Files.':'This session isn’t saving locally. Download a copy before you leave.')+'</p><button id="backupNow" class="main">Download backup</button><button id="backupLater">Remind me in 10 min</button><button id="noReminders">Turn off reminders</button>';
+ document.body.append(dlg);
+ function finish(){dlg.close();dlg.remove();resetReminder()}
+ dlg.oncancel=e=>{e.preventDefault();finish()};
+ $('backupLater').onclick=finish;
+ $('backupNow').onclick=()=>{download();finish()};
+ $('noReminders').onclick=()=>{setReminder(false);save();finish()};
+ dlg.showModal()
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  clearTimeout(reminderTimer);
+  if(reminderStart!==null)remainingTime=Math.max(0,remainingTime-(performance.now()-reminderStart));
+  reminderStart=null
+ }else planReminder()
+});
+resetReminder();
 menu(5);
 if(firstStep37)firstVisit37();
 </script></html>
